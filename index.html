@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="description" content="Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies." />
+    <title>PulseGrow — Social growth, simplified</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="bg-night font-sans text-white antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-lime focus:px-4 focus:py-3 focus:font-bold focus:text-night">Skip to content</a>
+    <div class="min-h-screen overflow-hidden">
+      <!-- Navigation -->
+      <header class="site-header sticky top-0 z-50">
+        <nav class="nav-inner site-container flex items-center justify-between" aria-label="Main navigation">
+          <a href="#home" class="flex items-center gap-2.5" aria-label="PulseGrow home">
+            <span class="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-[#07110d]">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
+                <path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9M5 5.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M5 5.5h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span>
+          </a>
+
+          <div class="hidden items-center gap-8 text-[13px] font-medium text-slate-300 md:flex">
+            <a class="nav-link transition" href="#home">Home</a>
+            <a class="nav-link transition" href="#services">Services</a>
+            <a class="nav-link transition" href="#pricing">Pricing</a>
+            <a class="nav-link transition" href="#api">API</a>
+            <a class="nav-link transition" href="#blog">Blog</a>
+            <a class="nav-link transition" href="#faq">FAQ</a>
+          </div>
+
+          <div class="hidden items-center gap-3 md:flex">
+            <a href="#signup" data-account-mode="login" class="px-3 py-2 text-[13px] font-semibold text-slate-200 transition">Log in</a>
+            <a href="#signup" data-account-mode="signup" class="btn-primary min-h-10 rounded-lg px-4 text-[13px]">Sign up <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu site-container pb-4 md:hidden" hidden>
+          <div class="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="#home">Home</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="#services">Services</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="#pricing">Pricing</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="#api">API</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="#blog">Blog</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="#faq">FAQ</a>
+            <div class="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+              <a href="#signup" data-account-mode="login" class="btn-secondary min-h-10 rounded-lg px-3 text-xs">Log in</a>
+              <a href="#signup" data-account-mode="signup" class="btn-primary min-h-10 rounded-lg px-3 text-xs">Sign up <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- Hero -->
+        <section id="home" class="relative bg-hero-radial">
+          <div class="hero-grid pointer-events-none absolute inset-0"></div>
+          <div class="hero-orb pointer-events-none absolute -right-36 top-24 h-[420px] w-[420px] rounded-full"></div>
+          <div class="site-container relative grid items-center gap-14 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:min-h-[660px] lg:grid-cols-[.92fr_1.08fr] lg:gap-10 lg:pb-24 lg:pt-16">
+            <div class="relative z-10 max-w-[620px]">
+              <div data-intro-order="1" class="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-slate-200 shadow-[0_4px_24px_rgba(0,0,0,.16)]">
+                <span class="hero-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path class="hero-badge-axis" d="M4 19.5h16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect class="hero-badge-bar hero-badge-bar-one" x="5" y="13" width="2.8" height="5.5" rx="1" fill="currentColor"/><rect class="hero-badge-bar hero-badge-bar-two" x="10.6" y="9.5" width="2.8" height="9" rx="1" fill="currentColor"/><rect class="hero-badge-bar hero-badge-bar-three" x="16.2" y="6" width="2.8" height="12.5" rx="1" fill="currentColor"/><path class="hero-badge-trend" d="m4.5 11 4-3.2 3.7 2.3 6.6-6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><circle class="hero-badge-signal" cx="18.8" cy="4.1" r="1.5" fill="currentColor"/></svg></span>
+                <span>SMM panel · social growth</span>
+              </div>
+              <h1 data-intro-order="2" class="hero-intro-item max-w-[650px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.25rem]">The best &amp; most affordable <span class="bg-gradient-to-r from-lime to-mint bg-clip-text text-transparent">SMM panel.</span></h1>
+              <p data-intro-order="3" class="hero-intro-item mt-6 max-w-[520px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8">Grow your social presence without the guesswork. Get reliable services, transparent pricing and a dashboard that keeps every order easy to track.</p>
+              <div data-intro-order="4" class="hero-intro-item mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#signup" class="btn-primary min-h-[52px] px-6">Create free account <svg viewBox="0 0 20 20" class="h-4 w-4 transition" fill="none" aria-hidden="true"><path d="M4.2 10h11.6m-4.7-4.7 4.7 4.7-4.7 4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a href="#services" class="btn-secondary min-h-[52px] px-6">Explore services <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+              <div data-intro-order="5" class="hero-intro-item mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
+                <div class="flex -space-x-2" aria-label="A community of social media creators">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-night bg-[#c58c67] text-[11px] font-bold text-white">AM</span>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-night bg-[#6f8da9] text-[11px] font-bold text-white">JL</span>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-night bg-[#b27586] text-[11px] font-bold text-white">RK</span>
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-night bg-[#9b9a5c] text-[11px] font-bold text-white">+</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1 text-[11px] text-lime" aria-label="Rated 4.9 out of 5">★★★★★ <span class="ml-1 text-[11px] font-semibold text-white">4.9/5</span></div>
+                  <p class="mt-0.5 text-[11px] text-muted">Loved by creators &amp; agencies</p>
+                </div>
+                <span class="hidden h-8 w-px bg-white/10 sm:block"></span>
+                <p class="text-[11px] text-muted"><span class="font-semibold text-white">32k+</span> happy customers</p>
+              </div>
+            </div>
+
+            <!-- Abstract hero image -->
+            <div id="hero-visual-stage" data-parallax-scope class="hero-visual-stage relative mx-auto w-full max-w-[600px] lg:ml-auto">
+              <img id="hero-visual" class="hero-visual-image relative block w-full rounded-[28px]" src="./assets/pulsegrow-hero-art.png" width="1200" height="896" alt="Abstract emerald glass growth signal encircled by fine mint light trails." loading="eager" fetchpriority="high" decoding="async" />
+              <div class="hero-campaign-motion" aria-hidden="true">
+                <svg class="hero-campaign-svg" viewBox="0 0 600 448" preserveAspectRatio="none" focusable="false">
+                  <defs>
+                    <linearGradient id="hero-campaign-path" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#47dfa0" stop-opacity=".12"/><stop offset=".6" stop-color="#47dfa0" stop-opacity=".48"/><stop offset="1" stop-color="#bdff4a" stop-opacity=".72"/></linearGradient>
+                    <radialGradient id="hero-campaign-halo"><stop stop-color="#bdff4a" stop-opacity=".18"/><stop offset="1" stop-color="#47dfa0" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <path class="hero-campaign-route-glow" d="M112 317C165 272 218 284 264 246S337 194 371 197 421 147 477 117"/>
+                  <path class="hero-campaign-route" d="M112 317C165 272 218 284 264 246S337 194 371 197 421 147 477 117"/>
+                  <g transform="translate(142 256)"><g class="hero-campaign-float hero-campaign-heart">
+                    <circle class="hero-campaign-bubble" r="22"/><path class="hero-campaign-icon" d="M0 9s-9-5.5-9-11a4.5 4.5 0 0 1 9-2.1 4.5 4.5 0 0 1 9 2.1C9 3.5 0 9 0 9Z"/>
+                  </g></g>
+                  <g transform="translate(384 197)"><g class="hero-campaign-float hero-campaign-chat">
+                    <circle class="hero-campaign-bubble" r="21"/><path class="hero-campaign-icon" d="M-9-6h18v11H1l-6 4V5h-4z"/><circle class="hero-campaign-dot" cx="-3.5" cy="-.5" r="1"/><circle class="hero-campaign-dot" cy="-.5" r="1"/><circle class="hero-campaign-dot" cx="3.5" cy="-.5" r="1"/>
+                  </g></g>
+                  <g transform="translate(270 112)"><g class="hero-campaign-float hero-campaign-people">
+                    <circle class="hero-campaign-bubble" r="20"/><circle class="hero-campaign-icon" cx="-4" cy="-4" r="3"/><circle class="hero-campaign-icon" cx="5" cy="-2" r="2.5"/><path class="hero-campaign-icon" d="M-10 8c.7-3.5 2.5-5.2 6-5.2S1.3 4.5 2 8m1-2c.6-2.5 2-3.7 4.5-3.7 2.1 0 3.5 1 4 3"/>
+                  </g></g>
+                  <g transform="translate(475 117)"><g class="hero-campaign-float hero-campaign-plane">
+                    <circle class="hero-campaign-plane-halo" r="38"/><circle class="hero-campaign-bubble hero-campaign-plane-bubble" r="23"/><path class="hero-campaign-icon" d="m-13-2 28-11-10 27-5-10zM0 4l15-17"/>
+                  </g></g>
+                  <circle class="hero-campaign-signal hero-campaign-signal-one" cx="477" cy="117" r="4"/>
+                  <circle class="hero-campaign-signal hero-campaign-signal-two" cx="264" cy="246" r="3"/>
+                  <path class="hero-campaign-spark" d="m205 159 2.4 6.1 6.1 2.4-6.1 2.4-2.4 6.1-2.4-6.1-6.1-2.4 6.1-2.4z"/>
+                  <path class="hero-campaign-spark hero-campaign-spark-two" d="m430 298 1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/>
+                </svg>
+              </div>
+              <div class="dashboard-float dashboard-float-order absolute -right-3 z-20 hidden rounded-2xl border border-mint/20 bg-[#11251a] px-4 py-3 shadow-card sm:block">
+                <div class="flex items-center gap-3"><span class="flex h-9 w-9 items-center justify-center rounded-xl bg-lime/10 text-lime"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M12 3v18m5-13.5c-.6-1-2.2-1.5-4.5-1.5-2.5 0-4.5 1.1-4.5 3s1.6 2.7 4.1 3.1l1.8.3c2.5.4 4.1 1.3 4.1 3.1s-2 3-5 3c-2.2 0-4.1-.6-5-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><p class="text-[11px] text-muted">Orders today</p><p class="mt-0.5 text-sm font-bold text-white">+<span id="orders-today-count">1,284</span> <span class="text-[11px] font-semibold text-mint"><svg class="inline h-3 w-3" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 11 6 7l2.5 2.5L14 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 4H14v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 18.6%</span></p></div></div>
+              </div>
+              <div class="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-mint/[0.06] blur-3xl"></div>
+            </div>
+            <a id="scroll-hint" href="#stats" class="scroll-hint absolute bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[11px] font-medium text-muted transition lg:flex" aria-label="Scroll to explore"><span class="scroll-mouse flex h-5 w-3.5 items-start justify-center rounded-full border border-white/25 pt-1"><span class="h-1 w-px rounded bg-mint"></span></span>Scroll to explore</a>
+          </div>
+        </section>
+
+        <!-- Trust numbers -->
+        <section id="stats" class="site-container pb-12 sm:pb-16" aria-label="PulseGrow at a glance">
+          <div class="stats-ribbon grid grid-cols-2 overflow-hidden rounded-2xl border border-white/[0.075] sm:grid-cols-4">
+            <div class="stat-item border-b border-r border-white/[0.075] px-5 py-5 sm:border-b-0 sm:px-7 sm:py-6"><p class="text-2xl font-semibold tracking-[-.04em] sm:text-3xl"><span aria-hidden="true"><span class="count-value" data-target="2.4" data-decimals="1">2.4</span><span class="text-lime">M+</span></span><span class="sr-only">2.4 million plus</span></p><p class="mt-1.5 text-xs text-muted">Orders delivered</p></div>
+            <div class="stat-item border-b border-white/[0.075] px-5 py-5 sm:border-b-0 sm:border-r sm:px-7 sm:py-6"><p class="text-2xl font-semibold tracking-[-.04em] sm:text-3xl"><span aria-hidden="true"><span class="count-value" data-target="32" data-decimals="0">32</span><span class="text-lime">k+</span></span><span class="sr-only">32 thousand plus</span></p><p class="mt-1.5 text-xs text-muted">Active customers</p></div>
+            <div class="stat-item border-r border-white/[0.075] px-5 py-5 sm:px-7 sm:py-6"><p class="text-2xl font-semibold tracking-[-.04em] sm:text-3xl"><span aria-hidden="true"><span class="count-value" data-target="1200" data-decimals="0">1,200</span><span class="text-lime">+</span></span><span class="sr-only">1,200 plus</span></p><p class="mt-1.5 text-xs text-muted">Social services</p></div>
+            <div class="px-5 py-5 sm:px-7 sm:py-6"><p class="flex items-center gap-2 text-2xl font-semibold tracking-[-.04em] sm:text-3xl">24<span class="text-lime">/7</span><span class="flex h-2 w-2 rounded-full bg-mint shadow-[0_0_10px_rgba(71,223,160,.8)]"></span></p><p class="mt-1.5 text-xs text-muted">Human support</p></div>
+          </div>
+        </section>
+
+        <!-- Recent orders social proof -->
+        <div class="activity-marquee overflow-hidden border-y border-white/[0.055] bg-[#0a1510] py-3.5" aria-label="Recent order activity">
+          <div class="activity-track flex items-center text-[11px] text-muted">
+            <div class="activity-group">
+              <span class="activity-item" data-handle="@marco.creates" data-service="Instagram Likes" data-quantity="+2,000"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span><b>@marco.creates</b> ordered Instagram Likes <strong>+2,000</strong></span>
+              <span class="activity-item" data-handle="@studio_north" data-service="TikTok Views" data-quantity="+15,000"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span><b>@studio_north</b> ordered TikTok Views <strong>+15,000</strong></span>
+              <span class="activity-item" data-handle="@dailyframes" data-service="YouTube Likes" data-quantity="+500"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span><b>@dailyframes</b> ordered YouTube Likes <strong>+500</strong></span>
+              <span class="activity-item" data-handle="@juneandco" data-service="Telegram Members" data-quantity="+1,000"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span><b>@juneandco</b> ordered Telegram Members <strong>+1,000</strong></span>
+            </div>
+            <div class="activity-group" aria-hidden="true">
+              <span class="activity-item"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span><b>@marco.creates</b> ordered Instagram Likes <strong>+2,000</strong></span>
+              <span class="activity-item"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span><b>@studio_north</b> ordered TikTok Views <strong>+15,000</strong></span>
+              <span class="activity-item"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span><b>@dailyframes</b> ordered YouTube Likes <strong>+500</strong></span>
+              <span class="activity-item"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span><b>@juneandco</b> ordered Telegram Members <strong>+1,000</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <section id="services" class="relative isolate overflow-hidden ghost-section section-space site-container">
+          <span class="ghost-heading" data-ghost-text="SERVICES" aria-hidden="true">SERVICES</span>
+          <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div><p class="mb-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.18em] text-mint"><span class="text-lime">01</span><span class="h-px w-8 bg-mint/40"></span>Services for every platform</p><h2 class="section-title">One panel. <span class="hand-underline">Everywhere<svg viewBox="0 0 172 13" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7.8C44 10.8 108 10.8 168 7.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span> your audience is.</h2></div>
+            <p class="section-copy mt-0 max-w-sm sm:pb-1">Choose a platform, compare options, and see the starting price before you order.</p>
+          </div>
+          <div class="service-picker premium-card mt-9 rounded-2xl border border-white/[0.08] bg-[#0b1711]/90 p-4 sm:p-5" data-service-picker>
+            <div class="mb-3 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div><p class="text-[10px] font-bold uppercase tracking-[.16em] text-mint">Choose a platform</p><p class="mt-1 text-[11px] text-muted">Select a network to explore its example services.</p></div>
+              <span class="service-picker-total">12 <span>PLATFORMS</span></span>
+            </div>
+            <div class="service-picker-tabs" role="tablist" aria-label="Choose a platform" aria-orientation="horizontal">
+                  <button id="service-tab-youtube" type="button" role="tab" aria-selected="true" aria-controls="service-picker-panel" tabindex="0" class="service-picker-tab is-active" data-service-tab="youtube"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></span><span class="service-picker-tab-name">YouTube</span><span class="service-picker-index" aria-hidden="true">01</span></button>
+                  <button id="service-tab-facebook" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="facebook"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7v1.9h-3v3.2h3V21z"/></svg></span><span class="service-picker-tab-name">Facebook</span><span class="service-picker-index" aria-hidden="true">02</span></button>
+                  <button id="service-tab-instagram" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="instagram"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.4" cy="6.8" r="1.1" fill="currentColor"/></svg></span><span class="service-picker-tab-name">Instagram</span><span class="service-picker-index" aria-hidden="true">03</span></button>
+                  <button id="service-tab-tiktok" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="tiktok"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 3v11.1a4 4 0 1 1-3.2-3.9M14.5 3c.4 3.1 2.1 4.8 5 5.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="service-picker-tab-name">TikTok</span><span class="service-picker-index" aria-hidden="true">04</span></button>
+                  <button id="service-tab-telegram" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="telegram"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 4 3.5 10.8c-.9.4-.8 1 .1 1.3l4.4 1.4 1.7 5.1c.2.6.1.8.7.8.4 0 .7-.2 1-.5l2.1-2 4.1 3c.7.5 1.2.2 1.4-.6L22 5.2c.2-1-.4-1.5-1-1.2ZM9 13l8.8-5.5c.4-.2.6-.1.3.2l-7.2 6.7-.3 3.1z" fill="currentColor"/></svg></span><span class="service-picker-tab-name">Telegram</span><span class="service-picker-index" aria-hidden="true">05</span></button>
+                  <button id="service-tab-x" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="x"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 4 14 16M19 4 5 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="service-picker-tab-name">X / Twitter</span><span class="service-picker-index" aria-hidden="true">06</span></button>
+                  <button id="service-tab-linkedin" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="linkedin"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 9.2h3v9.3h-3zM7 5.4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM11 9.2h2.9v1.3c.5-.9 1.4-1.6 2.8-1.6 2.8 0 3.3 1.8 3.3 4.1v5.5h-3v-4.9c0-1.2 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.4v5h-3z" fill="currentColor"/></svg></span><span class="service-picker-tab-name">LinkedIn</span><span class="service-picker-index" aria-hidden="true">07</span></button>
+                  <button id="service-tab-discord" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="discord"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 6.1a17 17 0 0 1 9.6 0l2.6 10.1a13 13 0 0 1-4 2.1l-.9-1.4a9 9 0 0 0 1.6-.7 13 13 0 0 1-8.2 0 9 9 0 0 0 1.6.7l-.9 1.4a13 13 0 0 1-4-2.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="9" cy="12.2" r="1.1" fill="currentColor"/><circle cx="15" cy="12.2" r="1.1" fill="currentColor"/></svg></span><span class="service-picker-tab-name">Discord</span><span class="service-picker-index" aria-hidden="true">08</span></button>
+                  <button id="service-tab-spotify" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="spotify"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 9.5c3.8-1.1 7.9-.7 11 1M7.3 12.5c3-.8 6.5-.5 9.1.9M8 15.3c2.3-.5 4.6-.2 6.8.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="service-picker-tab-name">Spotify</span><span class="service-picker-index" aria-hidden="true">09</span></button>
+                  <button id="service-tab-twitch" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="twitch"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h16v11l-4.3 4.1h-3.8L10 22v-2.9H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M11 8v5m4-5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="service-picker-tab-name">Twitch</span><span class="service-picker-index" aria-hidden="true">10</span></button>
+                  <button id="service-tab-soundcloud" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="soundcloud"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 14.5v3m3-5.5v5.5m3-9v9m3-12v12m3-8v8h3a3 3 0 0 0 0-6 3.6 3.6 0 0 0-6.6-1.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="service-picker-tab-name">SoundCloud</span><span class="service-picker-index" aria-hidden="true">11</span></button>
+                  <button id="service-tab-traffic" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="traffic"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16v-4m4 4V9m4 7V6m4 10V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m5 9 5-3 4 1 5-4m-3 0h3v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="service-picker-tab-name">Website Traffic</span><span class="service-picker-index" aria-hidden="true">12</span></button>
+            </div>
+            <div id="service-picker-panel" class="service-picker-panel mt-4" role="tabpanel" aria-labelledby="service-tab-youtube" tabindex="0">
+              <div class="service-panel-header">
+                <div class="service-panel-copy-block">
+                  <p class="service-panel-kicker"><span class="service-panel-kicker-dot"></span>Platform spotlight <span class="service-panel-kicker-separator">/</span> <span id="service-picker-category">Video</span></p>
+                  <div class="service-panel-title-row"><span id="service-picker-icon" class="service-panel-icon" aria-hidden="true">YT</span><div class="min-w-0"><h3 id="service-picker-title" class="text-lg font-semibold tracking-tight text-white">YouTube services</h3><p id="service-picker-copy" class="mt-1.5 max-w-md text-xs leading-5 text-muted">Compare example options for channels, videos and engagement.</p></div></div>
+                </div>
+                <div class="service-panel-graphic" aria-hidden="true"><svg viewBox="0 0 220 140" fill="none"><path d="M14 112h192M14 78h192M14 44h192" stroke="rgba(210,255,230,.08)" stroke-width="1"/><path d="M34 110V84h22v26M77 110V67h22v43M120 110V53h22v57M163 110V31h22v79" fill="url(#service-chart-bars)"/><path d="M20 88c25 1 29-20 56-16s33 7 50-7 31-5 48-25" stroke="url(#service-chart-line)" stroke-width="3" stroke-linecap="round"/><circle cx="174" cy="40" r="4" fill="#bdff4a"/><defs><linearGradient id="service-chart-bars" x1="14" y1="36" x2="206" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#47dfa0" stop-opacity=".2"/><stop offset="1" stop-color="#bdff4a" stop-opacity=".04"/></linearGradient><linearGradient id="service-chart-line" x1="20" y1="88" x2="174" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#47dfa0"/><stop offset="1" stop-color="#bdff4a"/></linearGradient></defs></svg></div>
+              </div>
+              <div class="service-panel-rates-head"><span>Popular examples</span><span>Example rate · USD / 1k</span></div>
+              <ul id="service-picker-list" class="service-panel-rates" aria-label="Popular example rates for YouTube">
+                <li class="service-rate-item"><span>Subscribers</span><strong>$0.32 <small>/ 1k</small></strong></li>
+                <li class="service-rate-item"><span>Views</span><strong>$0.44 <small>/ 1k</small></strong></li>
+                <li class="service-rate-item"><span>Likes</span><strong>$0.60 <small>/ 1k</small></strong></li>
+              </ul>
+              <div class="service-panel-footer"><p>Example prices only · confirm details in the catalogue.</p><a id="service-picker-link" href="#pricing"><span id="service-picker-link-label">View pricing options</span><span aria-hidden="true">↗</span></a></div>
+            </div>
+          </div>
+          <div class="platform-feature-card mt-11 overflow-hidden rounded-3xl border border-white/[0.08]">
+            <div class="platform-feature-art"><img src="./assets/pulsegrow-platform-showcase.png" alt="" width="1024" height="1024" loading="lazy" decoding="async" /></div>
+            <div class="platform-feature-copy">
+              <p class="platform-feature-kicker"><span class="platform-feature-kicker-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="M10 2.5v15M2.5 10h15M4.7 4.7l10.6 10.6m0-10.6L4.7 15.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>One catalogue · 12 platforms</p>
+              <h3 class="mt-4 text-2xl font-semibold leading-tight tracking-[-.045em] text-white sm:text-3xl">Find the right services for every channel.</h3>
+              <p class="mt-4 max-w-lg text-sm leading-7 text-muted">Explore social, video, messaging, music, streaming and website-traffic options in one place. Compare the examples, then open the catalogue for full service details.</p>
+              <a href="#pricing" class="btn-primary mt-6 min-h-11 px-5 text-xs">Browse full catalogue <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Why us / Features -->
+        <section id="features" class="relative border-y border-white/[0.055] bg-[#09140f]">
+          <div class="site-container section-space grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16">
+            <div>
+              <span class="section-kicker"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span> Why PulseGrow</span>
+              <h2 class="section-title">Built for growth.<br /><span class="text-mint">Designed for ease.</span></h2>
+              <p class="section-copy">All the tools you need to run smooth, confident campaigns — without the busywork.</p>
+              <div class="mt-7 space-y-3.5">
+                <div class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">✓</span><p class="text-sm text-slate-300"><b class="font-semibold text-white">Simple from day one</b> — clean dashboard, no learning curve.</p></div>
+                <div class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">✓</span><p class="text-sm text-slate-300"><b class="font-semibold text-white">Clear before you order</b> — service details and pricing upfront.</p></div>
+                <div class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">✓</span><p class="text-sm text-slate-300"><b class="font-semibold text-white">People when you need them</b> — real support, around the clock.</p></div>
+              </div>
+              <a href="#signup" class="btn-secondary mt-8 min-h-11 px-4 text-xs">See how it works <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+              <article class="feature-card premium-card soft-card feature-glow p-5 sm:p-6"><span class="mini-icon"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M5 13.2 9.4 17 19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12a7 7 0 1 1-4.5-6.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><h3 class="mt-4 text-sm font-semibold">A quick start estimate</h3><p class="mt-2 text-xs leading-6 text-muted">Many services list a 5–30 minute start window; each service shows its own estimate.</p></article>
+              <article class="feature-card premium-card soft-card p-5 sm:p-6"><span class="mini-icon"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5-2-5.5-5.5-2L10 9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg></span><h3 class="mt-4 text-sm font-semibold">Rates shown upfront</h3><p class="mt-2 text-xs leading-6 text-muted">Compare every rate per 1,000 before you set a campaign budget.</p></article>
+              <article class="feature-card premium-card soft-card p-5 sm:p-6"><span class="mini-icon"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M12 3 19 6v5.1c0 4.4-3 7.7-7 9.9-4-2.2-7-5.5-7-9.9V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 class="mt-4 text-sm font-semibold">Clear top-ups</h3><p class="mt-2 text-xs leading-6 text-muted">See each balance change and top-up in your account activity.</p></article>
+              <article class="feature-card premium-card soft-card p-5 sm:p-6"><span class="mini-icon"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M8 8 4 12l4 4m8-8 4 4-4 4m-2-11-4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 class="mt-4 text-sm font-semibold">API for repeat orders</h3><p class="mt-2 text-xs leading-6 text-muted">Send an order in one JSON request, then check its status from your app.</p></article>
+              <article class="feature-card premium-card soft-card p-5 sm:p-6"><span class="mini-icon"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4 4.5V9h4.5M12 8v4l2.7 1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3 class="mt-4 text-sm font-semibold">Refill window listed</h3><p class="mt-2 text-xs leading-6 text-muted">Check each service’s refill period before you place an order.</p></article>
+              <article class="feature-card premium-card soft-card p-5 sm:p-6"><span class="mini-icon"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 18.5V12m5 6.5V6m5 12.5v-9m5 9V3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3 20.5h18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><h3 class="mt-4 text-sm font-semibold">One order history</h3><p class="mt-2 text-xs leading-6 text-muted">Keep order IDs, quantities and status changes together for easier support.</p></article>
+            </div>
+          </div>
+        </section>
+
+        <!-- How it works -->
+        <section id="how-it-works" class="relative isolate overflow-hidden ghost-section section-space site-container">
+          <span class="ghost-heading" data-ghost-text="THE PROCESS" aria-hidden="true">THE PROCESS</span>
+          <div class="max-w-2xl"><p class="eyebrow-line mb-4"><span class="text-lime">02</span><span class="h-px w-8 bg-mint/40"></span>How it works</p><h2 class="section-title">Start with one <span class="text-lime">simple order.</span></h2><p class="section-copy">Choose a service, add your link and follow the order from your dashboard.</p></div>
+          <div class="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="step-line absolute left-[12%] right-[12%] top-7 hidden h-px lg:block"><span id="step-line-fill"></span></div>
+            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">01</div><h3 class="mt-5 text-base font-semibold">Create your account</h3><p class="mt-2 text-xs leading-6 text-muted">Sign up in seconds. No setup fee, no commitments.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">Start free <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">02</div><h3 class="mt-5 text-base font-semibold">Add funds securely</h3><p class="mt-2 text-xs leading-6 text-muted">Top up your balance using a payment method you prefer.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">Flexible options <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">03</div><h3 class="mt-5 text-base font-semibold">Choose a service</h3><p class="mt-2 text-xs leading-6 text-muted">Find your platform and review service details before you order.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">1,200+ choices <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
+            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">04</div><h3 class="mt-5 text-base font-semibold">Place your order</h3><p class="mt-2 text-xs leading-6 text-muted">Add your link, confirm the quantity, and track it from your dashboard.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">That's it <span>✓</span></span></article>
+          </div>
+        </section>
+
+        <!-- Pricing table -->
+        <section id="pricing" class="section-divider border-y border-white/[0.055] bg-[#09140f]">
+          <div class="relative isolate overflow-hidden ghost-section site-container section-space">
+            <span class="ghost-heading" data-ghost-text="PRICING" aria-hidden="true">PRICING</span>
+            <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div><p class="eyebrow-line mb-4"><span class="text-lime">03</span><span class="h-px w-8 bg-mint/40"></span>Popular services</p><h2 class="section-title">Pricing you can <span class="hand-underline">compare<svg viewBox="0 0 172 13" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7.8C44 10.8 108 10.8 168 7.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>.</h2><p class="section-copy">Compare minimums, delivery estimates and rates before you place an order.</p></div>
+              <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter popular services">
+                <button class="price-tab rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[11px] font-semibold text-slate-300 transition" role="tab" aria-controls="pricing-rows" aria-selected="true" data-filter="all">All services</button>
+                <button class="price-tab rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[11px] font-semibold text-slate-300 transition" role="tab" aria-controls="pricing-rows" aria-selected="false" data-filter="instagram">Instagram</button>
+                <button class="price-tab rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[11px] font-semibold text-slate-300 transition" role="tab" aria-controls="pricing-rows" aria-selected="false" data-filter="youtube">YouTube</button>
+                <button class="price-tab rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[11px] font-semibold text-slate-300 transition" role="tab" aria-controls="pricing-rows" aria-selected="false" data-filter="tiktok">TikTok</button>
+                <button class="price-tab rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-2 text-[11px] font-semibold text-slate-300 transition" role="tab" aria-controls="pricing-rows" aria-selected="false" data-filter="telegram">Telegram</button>
+              </div>
+            </div>
+
+            <div class="pricing-search mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <label class="relative block w-full sm:max-w-sm"><span class="sr-only">Search services</span><svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.7" stroke="currentColor" stroke-width="1.5"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><input id="service-search" type="search" placeholder="Search services..." class="w-full rounded-xl border border-white/[0.09] bg-[#0b1711] py-3 pl-10 pr-4 text-xs text-white outline-none placeholder:text-slate-400 focus:border-mint/45 focus:ring-2 focus:ring-mint/10" autocomplete="off" /></label>
+              <p id="pricing-result-count" class="text-[11px] text-muted" aria-live="polite">5 services</p>
+            </div>
+
+            <div id="price-calculator" class="calc-card mt-5 rounded-2xl border border-mint/15 bg-[#0d1b13] p-4 sm:p-5">
+              <div class="grid gap-5 lg:grid-cols-[.9fr_1.1fr_.72fr] lg:items-end">
+                <div><p class="text-[11px] font-bold uppercase tracking-[.15em] text-mint">Quick estimate</p><label for="calculator-service" class="mb-2 mt-3 block text-[11px] font-semibold text-slate-200">Choose a service</label><select id="calculator-service" class="w-full rounded-xl border border-white/10 bg-[#07110d] px-3.5 py-3 text-xs text-white outline-none focus:border-mint/45 focus:ring-2 focus:ring-mint/10"><option value="instagram-followers" data-rate="1.20" data-min="100" data-max="50000">Instagram Followers — $1.20 / 1k</option><option value="instagram-likes" data-rate="0.19" data-min="50" data-max="100000">Instagram Likes — $0.19 / 1k</option><option value="youtube-views" data-rate="0.44" data-min="100" data-max="1000000">YouTube Views — $0.44 / 1k</option><option value="tiktok-views" data-rate="0.21" data-min="100" data-max="500000">TikTok Views — $0.21 / 1k</option><option value="telegram-members" data-rate="0.29" data-min="100" data-max="100000">Telegram Members — $0.29 / 1k</option></select></div>
+                <div><div class="flex items-center justify-between gap-3"><label for="calculator-quantity" class="text-[11px] font-semibold text-slate-200">Quantity</label><span id="calculator-limits" class="text-[11px] text-muted">100–50,000</span></div><div class="mt-2 flex items-center gap-3"><input id="calculator-quantity" type="number" min="100" max="50000" step="50" value="1000" inputmode="numeric" class="w-28 rounded-xl border border-white/10 bg-[#07110d] px-3 py-2.5 text-xs text-white outline-none focus:border-mint/45 focus:ring-2 focus:ring-mint/10" aria-describedby="calculator-message"/><input id="calculator-slider" type="range" min="100" max="50000" step="50" value="1000" class="min-w-0 flex-1 accent-[#bdff4a]" aria-label="Adjust order quantity" /></div><p id="calculator-message" class="mt-2 min-h-4 text-[11px] text-muted" aria-live="polite">Enter a quantity within this service’s range.</p></div>
+                <div class="flex items-end justify-between gap-4 border-t border-white/[0.07] pt-4 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0"><div><p class="text-[11px] text-muted">Estimated total</p><p id="calculator-total" class="mt-1 text-2xl font-semibold tracking-tight text-lime" aria-live="polite">$0.19</p></div><button id="calculator-order" type="button" class="btn-primary min-h-11 shrink-0 px-4 text-xs">Order this <span aria-hidden="true">↗</span></button></div>
+              </div>
+            </div>
+
+            <div class="table-scroll mt-6 overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0b1711]">
+              <table class="w-full min-w-[780px] border-collapse text-left" aria-label="Popular service pricing">
+                <thead><tr class="border-b border-white/[0.08] bg-white/[0.025] text-[11px] uppercase tracking-[.14em] text-muted"><th class="px-5 py-4 font-semibold sm:px-6">Service name</th><th id="rate-column" class="px-4 py-4 font-semibold" aria-sort="none"><button id="sort-rates" type="button" class="flex items-center gap-2 text-left text-[11px] font-semibold uppercase tracking-[.12em] text-muted transition" aria-label="Sort by rate, currently unsorted" aria-pressed="false">Rate / 1,000<svg id="sort-icon" class="h-3.5 w-3.5 transition-transform" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m4 6 4-4 4 4M12 10l-4 4-4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th><th class="px-4 py-4 font-semibold">Min</th><th class="px-4 py-4 font-semibold">Max</th><th class="px-4 py-4 font-semibold">Estimated start</th><th class="px-5 py-4 text-right font-semibold sm:px-6"><span class="sr-only">Order</span></th></tr></thead>
+                <tbody id="pricing-rows" class="divide-y divide-white/[0.06]">
+                  <tr data-category="instagram" data-rate="1.20" data-min="100" data-max="50000" class="pricing-row"><td class="px-5 py-4 sm:px-6"><div class="price-cell-content"><div class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#d86185]/15 text-[11px] font-bold text-[#ff9ab7]">IG</span><div><p class="text-xs font-semibold">Instagram Followers</p><p class="mt-1 text-[11px] text-muted">Standard · Refill eligible</p></div></div></div></td><td class="px-4 py-4 text-xs font-semibold text-lime"><div class="price-cell-content">$1.20</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">100</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">50,000</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">0–30 min</div></td><td class="px-5 py-4 text-right sm:px-6"><div class="price-cell-content"><a href="#signup" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-white transition">Order now <svg class="h-3.5 w-3.5 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></td></tr>
+                  <tr data-category="instagram" data-rate="0.19" data-min="50" data-max="100000" class="pricing-row"><td class="px-5 py-4 sm:px-6"><div class="price-cell-content"><div class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-[#d86185]/15 text-[11px] font-bold text-[#ff9ab7]">IG</span><div><p class="text-xs font-semibold">Instagram Likes</p><p class="mt-1 text-[11px] text-muted">Standard · Fast start</p></div></div></div></td><td class="px-4 py-4 text-xs font-semibold text-lime"><div class="price-cell-content">$0.19</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">50</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">100,000</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">0–10 min</div></td><td class="px-5 py-4 text-right sm:px-6"><div class="price-cell-content"><a href="#signup" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-white transition">Order now <svg class="h-3.5 w-3.5 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></td></tr>
+                  <tr data-category="youtube" data-rate="0.44" data-min="100" data-max="1000000" class="pricing-row"><td class="px-5 py-4 sm:px-6"><div class="price-cell-content"><div class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/[0.07] text-[11px] font-bold text-slate-200">YT</span><div><p class="text-xs font-semibold">YouTube Views</p><p class="mt-1 text-[11px] text-muted">Standard · Gradual delivery</p></div></div></div></td><td class="px-4 py-4 text-xs font-semibold text-lime"><div class="price-cell-content">$0.44</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">100</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">1,000,000</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">0–60 min</div></td><td class="px-5 py-4 text-right sm:px-6"><div class="price-cell-content"><a href="#signup" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-white transition">Order now <svg class="h-3.5 w-3.5 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></td></tr>
+                  <tr data-category="tiktok" data-rate="0.21" data-min="100" data-max="500000" class="pricing-row"><td class="px-5 py-4 sm:px-6"><div class="price-cell-content"><div class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/[0.07] text-[11px] font-bold text-slate-200">TT</span><div><p class="text-xs font-semibold">TikTok Views</p><p class="mt-1 text-[11px] text-muted">Standard · Fast start</p></div></div></div></td><td class="px-4 py-4 text-xs font-semibold text-lime"><div class="price-cell-content">$0.21</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">100</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">500,000</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">0–15 min</div></td><td class="px-5 py-4 text-right sm:px-6"><div class="price-cell-content"><a href="#signup" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-white transition">Order now <svg class="h-3.5 w-3.5 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></td></tr>
+                  <tr data-category="telegram" data-rate="0.29" data-min="100" data-max="100000" class="pricing-row"><td class="px-5 py-4 sm:px-6"><div class="price-cell-content"><div class="flex items-center gap-3"><span class="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white/[0.07] text-[11px] font-bold text-slate-200">TG</span><div><p class="text-xs font-semibold">Telegram Members</p><p class="mt-1 text-[11px] text-muted">Standard · Public channels</p></div></div></div></td><td class="px-4 py-4 text-xs font-semibold text-lime"><div class="price-cell-content">$0.29</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">100</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">100,000</div></td><td class="px-4 py-4 text-xs text-slate-300"><div class="price-cell-content">0–45 min</div></td><td class="px-5 py-4 text-right sm:px-6"><div class="price-cell-content"><a href="#signup" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-white transition">Order now <svg class="h-3.5 w-3.5 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></td></tr>
+                  <tr id="pricing-empty" hidden><td colspan="6" class="px-6 py-10 text-center text-sm text-muted"><div class="price-cell-content">No services match that. Try another keyword.</div></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-[11px] leading-5 text-muted">Rates and service limits vary by order type. Review the current service details before checkout.</p>
+          </div>
+        </section>
+
+        <!-- Payment methods -->
+        <section id="payments" class="payment-section relative isolate overflow-hidden py-16 sm:py-20">
+          <div class="payment-section-glow pointer-events-none absolute -right-24 top-0 h-[420px] w-[420px] rounded-full" aria-hidden="true"></div>
+          <div class="site-container relative z-10">
+            <div class="grid items-center gap-10 lg:grid-cols-[.78fr_1.22fr] lg:gap-14">
+              <div class="max-w-md">
+                <p class="eyebrow-line mb-4"><span class="text-lime">04</span><span class="h-px w-8 bg-mint/40"></span>Payments, made simple</p>
+                <h2 class="section-title">Easy ways to <span class="text-lime">top up.</span></h2>
+                <p class="section-copy">Choose a method that suits your workflow. Available options and processing times can vary by region.</p>
+                <p class="mt-5 text-[11px] leading-5 text-slate-400">Payment labels shown as design examples; confirm supported providers before launch.</p>
+              </div>
+              <div class="payment-map-wrap relative" data-parallax-scope>
+                <div class="payment-map relative mx-auto aspect-[1.9/1] w-full max-w-[700px] overflow-hidden" aria-hidden="true">
+                  <svg class="payment-dot-map absolute inset-0 h-full w-full" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" focusable="false">
+                    <defs>
+                      <pattern id="payment-dot-pattern" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.65" fill="#8ce9ba"/></pattern>
+                      <mask id="payment-land-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="420">
+                        <rect width="800" height="420" fill="black"/>
+                        <path d="M83 104 110 77l45-12 30 15 12 24 31 12 10 29-23 21-7 31-22 13-10 39-27-8-5-30-22-17-5-28-27-18-14-21-25-8-8-15 14-20-13-20Z" fill="white"/>
+                        <path d="m235 234 27 9 22 24-3 31-18 26-3 30-18 33-17-17 5-28-17-31 3-27-12-18 14-32Z" fill="white"/>
+                        <path d="m353 98 24-25 40 2 16 15 34-9 25 18 43-3 27 21 31-6 29 18 32 6 24 20-4 18-40 2-14 18-31-4-18 19-26-2-16 24-18 5-8 31-19 12-18-17-7-31-16-12-7-33-19-13-12-30-16-13-19 2-15-27-24 12-17-10-20 10-27-14-25 5-11-17 21-11Z" fill="white"/>
+                        <path d="m402 207 32-18 37 7 22 20 10 32-14 29-3 33-20 37-23 25-21-6-11-29-16-24 8-25-17-20 6-29-15-22 25-10Z" fill="white"/>
+                        <path d="m578 284 27-15 42 8 32 21 8 25-24 18-42-7-27-19-26-9 10-22Z" fill="white"/>
+                        <path d="m674 112 27-9 25 14 13 22-17 16-31-6-19-16 2-21Z" fill="white"/>
+                        <path d="m325 130 12-7 10 8-5 10-14 2-3-13Z" fill="white"/>
+                      </mask>
+                    </defs>
+                    <rect width="800" height="420" fill="url(#payment-dot-pattern)" mask="url(#payment-land-mask)" opacity=".82"/>
+                  </svg>
+                  <span class="payment-map-line payment-map-line-one"></span><span class="payment-map-line payment-map-line-two"></span>
+                  <span class="payment-marker payment-marker-one" style="--marker-x:24%;--marker-y:35%"></span>
+                  <span class="payment-marker payment-marker-two" style="--marker-x:52%;--marker-y:31%"></span>
+                  <span class="payment-marker payment-marker-three" style="--marker-x:69%;--marker-y:56%"></span>
+                  <span class="payment-marker payment-marker-four" style="--marker-x:80%;--marker-y:44%"></span>
+                  <span class="payment-map-badge payment-map-badge-one" data-depth="0.22">bKash</span>
+                  <span class="payment-map-badge payment-map-badge-two" data-depth="0.35">VISA</span>
+                  <span class="payment-map-badge payment-map-badge-three" data-depth="0.28">Nagad</span>
+                  <span class="payment-map-badge payment-map-badge-four" data-depth="0.18">USDT</span>
+                </div>
+              </div>
+            </div>
+            <div class="payment-marquees mt-7">
+              <div class="payment-marquee" role="group" aria-label="Example payment options">
+                <div class="payment-marquee-row" role="group" tabindex="0" aria-label="Payment options, first row">
+                  <div class="payment-marquee-track payment-track-forward">
+                    <div class="payment-marquee-group"><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span><span class="payment-badge payment-badge-visa">VISA</span><span class="payment-badge">Mastercard</span><span class="payment-badge">USDT</span><span class="payment-badge">Bank transfer</span><span class="payment-badge">Wallet</span></div>
+                    <div class="payment-marquee-group" aria-hidden="true"><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span><span class="payment-badge payment-badge-visa">VISA</span><span class="payment-badge">Mastercard</span><span class="payment-badge">USDT</span><span class="payment-badge">Bank transfer</span><span class="payment-badge">Wallet</span></div>
+                  </div>
+                </div>
+                <div class="payment-marquee-row" role="group" tabindex="0" aria-label="Payment options, second row">
+                  <div class="payment-marquee-track payment-track-reverse">
+                    <div class="payment-marquee-group"><span class="payment-badge">Card</span><span class="payment-badge">Mobile pay</span><span class="payment-badge">Local bank</span><span class="payment-badge">International transfer</span><span class="payment-badge">Digital wallet</span><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span></div>
+                    <div class="payment-marquee-group" aria-hidden="true"><span class="payment-badge">Card</span><span class="payment-badge">Mobile pay</span><span class="payment-badge">Local bank</span><span class="payment-badge">International transfer</span><span class="payment-badge">Digital wallet</span><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- API feature -->
+        <section id="api" class="site-container pb-20 sm:pb-24">
+          <div class="relative overflow-hidden rounded-[28px] border border-mint/15 bg-[#0d1b13] p-6 sm:p-9 lg:p-12">
+            <div class="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full bg-mint/[0.08] blur-3xl"></div>
+            <div class="relative grid items-center gap-10 lg:grid-cols-[.9fr_1.1fr] lg:gap-14">
+              <div><span class="section-kicker"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span> For resellers &amp; developers</span><h2 class="section-title text-[2rem] sm:text-4xl">Your services.<br /><span class="text-mint">One API.</span></h2><p class="section-copy">Connect your store to PulseGrow. Create orders in JSON and check balances or order status from your own app.</p><div class="mt-6 flex flex-wrap gap-3"><a href="#signup" class="btn-primary min-h-11 px-4 text-xs">Explore API docs <span>↗</span></a><a href="#faq" class="btn-secondary min-h-11 px-4 text-xs">Talk to our team</a></div><div class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] text-slate-300"><span class="flex items-center gap-1.5"><span class="text-mint">✓</span> Simple JSON responses</span><span class="flex items-center gap-1.5"><span class="text-mint">✓</span> Clear documentation</span></div></div>
+              <div class="api-frame overflow-hidden rounded-2xl border border-white/[0.09] bg-[#08120d] shadow-card">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-4 py-3">
+                  <div class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#ff6f66]"></span><span class="h-2 w-2 rounded-full bg-[#eabf4d]"></span><span class="h-2 w-2 rounded-full bg-[#52d68a]"></span><span id="api-filename" class="ml-3 text-[11px] text-muted">create-order.js</span></div>
+                  <button id="copy-code" class="copy-code-button flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1.5 text-[11px] font-semibold text-slate-300 transition" type="button" aria-label="Copy JavaScript API example"><svg id="copy-icon" viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><rect x="5" y="2" width="8" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M3 5v8a1 1 0 0 0 1 1h6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><svg id="copy-success-icon" viewBox="0 0 16 16" class="copy-success-icon h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="m3 8.5 3.1 3.1L13 4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="copy-label" aria-live="polite">Copy</span></button>
+                </div>
+                <div class="api-tabs flex gap-1 overflow-x-auto border-b border-white/[0.06] px-3 pt-2" role="tablist" aria-label="API example language">
+                  <button class="api-language-tab" type="button" role="tab" aria-controls="api-code-panel" aria-selected="true" data-api-language="javascript" data-filename="create-order.js">JavaScript</button>
+                  <button class="api-language-tab" type="button" role="tab" aria-controls="api-code-panel" aria-selected="false" data-api-language="php" data-filename="create-order.php">PHP</button>
+                  <button class="api-language-tab" type="button" role="tab" aria-controls="api-code-panel" aria-selected="false" data-api-language="python" data-filename="create_order.py">Python</button>
+                  <button class="api-language-tab" type="button" role="tab" aria-controls="api-code-panel" aria-selected="false" data-api-language="curl" data-filename="create-order.sh">cURL</button>
+                </div>
+                <pre id="api-code-panel" class="api-code overflow-x-auto p-4 text-[11px] leading-6 sm:p-6 sm:text-xs" tabindex="0" role="tabpanel" aria-label="JavaScript API example"><code id="api-code"><span class="syntax-keyword">const</span> <span class="syntax-variable">response</span> <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> <span class="syntax-method">fetch</span>(<span class="syntax-string">"https://api.pulsegrow.com/v1/orders"</span>, {
+                    <span class="syntax-property">method</span>: <span class="syntax-string">"POST"</span>,
+                    <span class="syntax-property">headers</span>: { <span class="syntax-string">"Authorization"</span>: <span class="syntax-string">"Bearer YOUR_API_KEY"</span>, <span class="syntax-string">"Content-Type"</span>: <span class="syntax-string">"application/json"</span> },
+                    <span class="syntax-property">body</span>: <span class="syntax-method">JSON.stringify</span>({
+                    <span class="syntax-property">service</span>: <span class="syntax-string">"instagram-followers"</span>,
+                    <span class="syntax-property">link</span>: <span class="syntax-string">"https://instagram.com/yourpage"</span>,
+                    <span class="syntax-property">quantity</span>: <span class="syntax-number">1000</span>
+})
+                  });</code></pre>
+                <template id="snippet-javascript"><span class="syntax-keyword">const</span> <span class="syntax-variable">response</span> <span class="syntax-operator">=</span> <span class="syntax-keyword">await</span> <span class="syntax-method">fetch</span>(<span class="syntax-string">"https://api.pulsegrow.com/v1/orders"</span>, {
+                  <span class="syntax-property">method</span>: <span class="syntax-string">"POST"</span>,
+                  <span class="syntax-property">headers</span>: { <span class="syntax-string">"Authorization"</span>: <span class="syntax-string">"Bearer YOUR_API_KEY"</span>, <span class="syntax-string">"Content-Type"</span>: <span class="syntax-string">"application/json"</span> },
+                  <span class="syntax-property">body</span>: <span class="syntax-method">JSON.stringify</span>({
+                  <span class="syntax-property">service</span>: <span class="syntax-string">"instagram-followers"</span>,
+                  <span class="syntax-property">link</span>: <span class="syntax-string">"https://instagram.com/yourpage"</span>,
+                  <span class="syntax-property">quantity</span>: <span class="syntax-number">1000</span>
+})
+                });</template>
+                <template id="snippet-php"><span class="syntax-keyword">&lt;?php</span>
+                  <span class="syntax-variable">$response</span> <span class="syntax-operator">=</span> <span class="syntax-method">file_get_contents</span>(<span class="syntax-string">"https://api.pulsegrow.com/v1/orders"</span>, <span class="syntax-keyword">false</span>,
+                  <span class="syntax-method">stream_context_create</span>([
+                  <span class="syntax-string">"http"</span> =&gt; [
+                  <span class="syntax-property">"method"</span> =&gt; <span class="syntax-string">"POST"</span>,
+                  <span class="syntax-property">"header"</span> =&gt; <span class="syntax-string">"Authorization: Bearer YOUR_API_KEY\r\nContent-Type: application/json"</span>,
+                  <span class="syntax-property">"content"</span> =&gt; <span class="syntax-method">json_encode</span>([
+                  <span class="syntax-property">"service"</span> =&gt; <span class="syntax-string">"instagram-followers"</span>,
+                  <span class="syntax-property">"link"</span> =&gt; <span class="syntax-string">"https://instagram.com/yourpage"</span>,
+                  <span class="syntax-property">"quantity"</span> =&gt; <span class="syntax-number">1000</span>
+])
+]
+                ]));</template>
+                <template id="snippet-python"><span class="syntax-keyword">import</span> <span class="syntax-variable">requests</span>
+
+                  <span class="syntax-variable">response</span> <span class="syntax-operator">=</span> <span class="syntax-method">requests.post</span>(
+                  <span class="syntax-string">"https://api.pulsegrow.com/v1/orders"</span>,
+                  <span class="syntax-property">headers</span>={<span class="syntax-string">"Authorization"</span>: <span class="syntax-string">"Bearer YOUR_API_KEY"</span>},
+                  <span class="syntax-property">json</span>={
+                  <span class="syntax-string">"service"</span>: <span class="syntax-string">"instagram-followers"</span>,
+                  <span class="syntax-string">"link"</span>: <span class="syntax-string">"https://instagram.com/yourpage"</span>,
+                  <span class="syntax-string">"quantity"</span>: <span class="syntax-number">1000</span>
+}
+                );</template>
+                <template id="snippet-curl"><span class="syntax-method">curl</span> <span class="syntax-operator">-X</span> <span class="syntax-string">POST</span> <span class="syntax-string">"https://api.pulsegrow.com/v1/orders"</span> \
+                  <span class="syntax-operator">-H</span> <span class="syntax-string">"Authorization: Bearer YOUR_API_KEY"</span> \
+                  <span class="syntax-operator">-H</span> <span class="syntax-string">"Content-Type: application/json"</span> \
+                  <span class="syntax-operator">-d</span> <span class="syntax-string">'{"service":"instagram-followers","link":"https://instagram.com/yourpage","quantity":1000}'</span></template>
+                <div class="flex items-center gap-2 border-t border-white/[0.07] px-4 py-2.5 text-[11px] text-muted"><span class="h-1.5 w-1.5 rounded-full bg-mint"></span> POST <span class="font-mono text-slate-300">/v1/orders</span> <span class="ml-auto">JSON · HTTPS</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section id="reviews" class="section-divider border-y border-white/[0.055] bg-[#09140f]">
+          <div class="relative isolate overflow-hidden ghost-section site-container section-space">
+            <span class="ghost-heading" data-ghost-text="REAL STORIES" aria-hidden="true">REAL STORIES</span>
+            <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"><div><p class="eyebrow-line mb-4"><span class="text-lime">05</span><span class="h-px w-8 bg-mint/40"></span>Customer notes</p><h2 class="section-title">What customers <span class="text-lime">value.</span></h2></div><div class="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3"><span class="text-xl font-semibold">4.9</span><div><div class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</div><p class="mt-1 text-[11px] text-muted">Average rating</p></div></div></div>
+                        <div class="review-marquee-pair mt-9 hidden gap-3 lg:grid" role="group" aria-label="Customer review marquee">
+              <div class="review-marquee-row review-marquee-top" tabindex="0" aria-label="Customer reviews, first row">
+                <div class="review-marquee-track">
+                  <div class="review-marquee-group">
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</span><span class="review-platform">Instagram</span></div><blockquote>“The dashboard is clear, and I can track client orders in one place. It has saved me a few hours every week.”</blockquote><p><span class="review-initials">AM</span>Ava M. <small>Social media manager</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</span><span class="review-platform">YouTube</span></div><blockquote>“The support team gets back to me, and the order history makes it easy to check what’s running during a launch.”</blockquote><p><span class="review-initials review-initials-blue">JL</span>Jonah L. <small>Agency founder</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</span><span class="review-platform">Agency</span></div><blockquote>“I started with a small test, checked the delivery notes, then scaled the services that fit my clients.”</blockquote><p><span class="review-initials review-initials-pink">RK</span>Riya K. <small>Content creator</small></p></article>
+                  </div>
+                  <div class="review-marquee-group" aria-hidden="true">
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime">★★★★★</span><span class="review-platform">Instagram</span></div><blockquote>“The dashboard is clear, and I can track client orders in one place. It has saved me a few hours every week.”</blockquote><p><span class="review-initials">AM</span>Ava M. <small>Social media manager</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime">★★★★★</span><span class="review-platform">YouTube</span></div><blockquote>“The support team gets back to me, and the order history makes it easy to check what’s running during a launch.”</blockquote><p><span class="review-initials review-initials-blue">JL</span>Jonah L. <small>Agency founder</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime">★★★★★</span><span class="review-platform">Agency</span></div><blockquote>“I started with a small test, checked the delivery notes, then scaled the services that fit my clients.”</blockquote><p><span class="review-initials review-initials-pink">RK</span>Riya K. <small>Content creator</small></p></article>
+                  </div>
+                </div>
+              </div>
+              <div class="review-marquee-row review-marquee-bottom" aria-hidden="true">
+                <div class="review-marquee-track">
+                  <div class="review-marquee-group">
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</span><span class="review-platform">Agency</span></div><blockquote>“I started with a small test, checked the delivery notes, then scaled the services that fit my clients.”</blockquote><p><span class="review-initials review-initials-pink">RK</span>Riya K. <small>Content creator</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</span><span class="review-platform">Instagram</span></div><blockquote>“The dashboard is clear, and I can track client orders in one place. It has saved me a few hours every week.”</blockquote><p><span class="review-initials">AM</span>Ava M. <small>Social media manager</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</span><span class="review-platform">YouTube</span></div><blockquote>“The support team gets back to me, and the order history makes it easy to check what’s running during a launch.”</blockquote><p><span class="review-initials review-initials-blue">JL</span>Jonah L. <small>Agency founder</small></p></article>
+                  </div>
+                  <div class="review-marquee-group" aria-hidden="true">
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime">★★★★★</span><span class="review-platform">Agency</span></div><blockquote>“I started with a small test, checked the delivery notes, then scaled the services that fit my clients.”</blockquote><p><span class="review-initials review-initials-pink">RK</span>Riya K. <small>Content creator</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime">★★★★★</span><span class="review-platform">Instagram</span></div><blockquote>“The dashboard is clear, and I can track client orders in one place. It has saved me a few hours every week.”</blockquote><p><span class="review-initials">AM</span>Ava M. <small>Social media manager</small></p></article>
+                    <article class="marquee-review-card premium-card"><div class="flex items-center justify-between"><span class="text-[11px] tracking-[.12em] text-lime">★★★★★</span><span class="review-platform">YouTube</span></div><blockquote>“The support team gets back to me, and the order history makes it easy to check what’s running during a launch.”</blockquote><p><span class="review-initials review-initials-blue">JL</span>Jonah L. <small>Agency founder</small></p></article>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="review-carousel" class="review-carousel mt-9 lg:hidden" aria-label="Customer reviews" tabindex="0">
+              <article class="review-card premium-card soft-card p-5 sm:p-6"><div class="flex items-center justify-between"><div class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</div><span class="review-platform">Instagram</span></div><blockquote class="mt-5 text-sm leading-7 text-slate-200">“The dashboard is clear, and I can track client orders in one place. It has saved me a few hours every week.”</blockquote><div class="mt-6 flex items-center gap-3 border-t border-white/[0.07] pt-4"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#385f4a] text-[11px] font-bold text-lime">AM</span><div><p class="text-xs font-semibold">Ava M.</p><p class="mt-1 text-[11px] text-muted">Social media manager</p></div></div></article>
+              <article class="review-card premium-card soft-card p-5 sm:p-6"><div class="flex items-center justify-between"><div class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</div><span class="review-platform">YouTube</span></div><blockquote class="mt-5 text-sm leading-7 text-slate-200">“The support team gets back to me, and the order history makes it easy to check what’s running during a launch.”</blockquote><div class="mt-6 flex items-center gap-3 border-t border-white/[0.07] pt-4"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#344d72] text-[11px] font-bold text-[#a9c8ff]">JL</span><div><p class="text-xs font-semibold">Jonah L.</p><p class="mt-1 text-[11px] text-muted">Agency founder</p></div></div></article>
+              <article class="review-card premium-card soft-card p-5 sm:p-6"><div class="flex items-center justify-between"><div class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</div><span class="review-platform">Agency</span></div><blockquote class="mt-5 text-sm leading-7 text-slate-200">“I started with a small test, checked the delivery notes, then scaled the services that fit my clients.”</blockquote><div class="mt-6 flex items-center gap-3 border-t border-white/[0.07] pt-4"><span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#714653] text-[11px] font-bold text-[#ffd0dc]">RK</span><div><p class="text-xs font-semibold">Riya K.</p><p class="mt-1 text-[11px] text-muted">Content creator</p></div></div></article>
+            </div>
+            <div class="review-controls mt-5 flex items-center justify-between md:hidden">
+              <div class="flex items-center gap-2"><button id="review-prev" type="button" class="carousel-arrow" aria-label="Previous review" aria-controls="review-carousel"><svg viewBox="0 0 20 20" class="h-4 w-4 rotate-180" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="review-next" type="button" class="carousel-arrow" aria-label="Next review" aria-controls="review-carousel"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+              <div class="flex items-center gap-2" role="group" aria-label="Choose a review"><button class="review-dot is-active" type="button" data-review-dot="0" aria-label="Show review 1" aria-current="true"></button><button class="review-dot" type="button" data-review-dot="1" aria-label="Show review 2"></button><button class="review-dot" type="button" data-review-dot="2" aria-label="Show review 3"></button></div>
+              <span id="review-position" class="text-[11px] text-muted" aria-live="polite">1 / 3</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Blog / latest posts -->
+        <section id="blog" class="site-container section-space">
+          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p class="eyebrow-line mb-4"><span class="text-lime">06</span><span class="h-px w-8 bg-mint/40"></span>Growth journal</p><h2 class="section-title">Ideas for your next <span class="text-lime">campaign.</span></h2></div><a href="#blog" class="hidden items-center gap-2 pb-1 text-xs font-semibold text-slate-300 transition sm:inline-flex">View all articles <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+          <div class="mt-9 grid gap-4 md:grid-cols-3">
+            <a href="#blog" class="soft-card group overflow-hidden"><div class="blog-art-one relative h-44 overflow-hidden"><div class="absolute inset-x-7 bottom-0 h-24 rounded-t-[24px] border border-white/10 bg-[#0c1912]/70 backdrop-blur-sm"><div class="p-4"><div class="h-2 w-20 rounded-full bg-lime/60"></div><div class="mt-3 h-2 w-32 rounded-full bg-white/25"></div><div class="mt-2 h-2 w-24 rounded-full bg-white/10"></div></div></div><span class="absolute left-4 top-4 rounded-full border border-white/15 bg-night/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">Instagram</span></div><div class="p-5"><div class="flex items-center gap-2 text-[11px] text-muted"><span>Growth guide</span><span>·</span><span>6 min read</span></div><h3 class="mt-3 text-sm font-semibold leading-6 transition">A better way to plan your next Instagram campaign</h3><span class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+            <a href="#blog" class="soft-card group overflow-hidden"><div class="blog-art-two relative h-44 overflow-hidden"><div class="absolute left-1/2 top-7 flex h-24 w-16 -translate-x-1/2 rotate-[-10deg] items-center justify-center rounded-[14px] border border-white/15 bg-[#13291d]/75 shadow-card"><div class="h-8 w-8 rounded-full border border-mint/35 bg-mint/10"></div></div><div class="absolute left-[58%] top-11 flex h-24 w-16 rotate-[12deg] items-center justify-center rounded-[14px] border border-white/15 bg-[#15271d]/85 shadow-card"><div class="h-8 w-8 rounded-full border border-lime/35 bg-lime/10"></div></div><span class="absolute left-4 top-4 rounded-full border border-white/15 bg-night/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">For resellers</span></div><div class="p-5"><div class="flex items-center gap-2 text-[11px] text-muted"><span>Playbook</span><span>·</span><span>4 min read</span></div><h3 class="mt-3 text-sm font-semibold leading-6 transition">How to build a simple, profitable reseller workflow</h3><span class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+            <a href="#blog" class="soft-card group overflow-hidden"><div class="blog-art-three relative h-44 overflow-hidden"><div class="absolute inset-0 flex items-center justify-center"><div class="relative flex h-28 w-40 items-center justify-center rounded-2xl border border-white/10 bg-[#102118]/70 shadow-card"><div class="absolute -left-3 top-4 h-16 w-16 rounded-xl border border-mint/20 bg-mint/[0.08]"></div><div class="absolute -right-3 bottom-4 h-16 w-16 rounded-xl border border-lime/20 bg-lime/[0.07]"></div><div class="relative flex items-end gap-2"><span class="h-8 w-5 rounded-t-md bg-mint/35"></span><span class="h-14 w-5 rounded-t-md bg-mint/55"></span><span class="h-11 w-5 rounded-t-md bg-lime/65"></span><span class="h-20 w-5 rounded-t-md bg-lime"></span></div></div></div><span class="absolute left-4 top-4 rounded-full border border-white/15 bg-night/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">Social strategy</span></div><div class="p-5"><div class="flex items-center gap-2 text-[11px] text-muted"><span>Insights</span><span>·</span><span>5 min read</span></div><h3 class="mt-3 text-sm font-semibold leading-6 transition">Meaningful metrics to watch as your audience grows</h3><span class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+          </div>
+          <a href="#blog" class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-300 transition sm:hidden">View all articles <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="border-y border-white/[0.055] bg-[#09140f]">
+          <div class="site-container section-space grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
+            <div><p class="eyebrow-line mb-4"><span class="text-lime">07</span><span class="h-px w-8 bg-mint/40"></span>Support</p><h2 class="section-title">Good to know <span class="text-lime">before you order.</span></h2><p class="section-copy">Need a hand with a service or order? Send our team a note.</p><a href="mailto:support@pulsegrow.com" class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-mint">Contact support <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+            <div class="space-y-2.5" id="faq-list">
+              <article class="faq-item rounded-2xl border border-white/[0.08] bg-[#0d1a13] px-5 sm:px-6" data-open="true"><h3><button class="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold" aria-expanded="true" aria-controls="faq-a1"><span>How soon will my order start?</span><span class="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-lg font-normal text-slate-300 transition">+</span></button></h3><div id="faq-a1" class="faq-answer" aria-hidden="false"><div><p class="pb-5 pr-10 text-xs leading-6 text-muted">Start times vary by service. Many orders begin within a few minutes, while some can take longer during busy periods. Each service listing includes an estimated start time before you place an order.</p></div></div></article>
+              <article class="faq-item rounded-2xl border border-white/[0.08] bg-[#0d1a13] px-5 sm:px-6" data-open="false"><h3><button class="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold" aria-expanded="false" aria-controls="faq-a2"><span>Is it safe to use the services?</span><span class="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-lg font-normal text-slate-300 transition">+</span></button></h3><div id="faq-a2" class="faq-answer" aria-hidden="true"><div><p class="pb-5 pr-10 text-xs leading-6 text-muted">Service characteristics differ, so always read the description and platform guidelines before ordering. Never share your account password; we only need a public link where applicable. Use services thoughtfully and at your own discretion.</p></div></div></article>
+              <article class="faq-item rounded-2xl border border-white/[0.08] bg-[#0d1a13] px-5 sm:px-6" data-open="false"><h3><button class="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold" aria-expanded="false" aria-controls="faq-a3"><span>What if an order doesn't complete?</span><span class="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-lg font-normal text-slate-300 transition">+</span></button></h3><div id="faq-a3" class="faq-answer" aria-hidden="true"><div><p class="pb-5 pr-10 text-xs leading-6 text-muted">If an order is not completed as described, contact support with your order ID. Eligible services may be covered by a refill window. Refunds and adjustments are handled according to the service terms and account balance policy.</p></div></div></article>
+              <article class="faq-item rounded-2xl border border-white/[0.08] bg-[#0d1a13] px-5 sm:px-6" data-open="false"><h3><button class="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold" aria-expanded="false" aria-controls="faq-a4"><span>Can I get a refund on my balance?</span><span class="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-lg font-normal text-slate-300 transition">+</span></button></h3><div id="faq-a4" class="faq-answer" aria-hidden="true"><div><p class="pb-5 pr-10 text-xs leading-6 text-muted">Please review the refund policy before adding funds. In general, completed or partially used services are not refundable; if you think there has been an error, contact support and we'll review the transaction.</p></div></div></article>
+              <article class="faq-item rounded-2xl border border-white/[0.08] bg-[#0d1a13] px-5 sm:px-6" data-open="false"><h3><button class="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold" aria-expanded="false" aria-controls="faq-a5"><span>Do you support reseller API orders?</span><span class="faq-chevron flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-lg font-normal text-slate-300 transition">+</span></button></h3><div id="faq-a5" class="faq-answer" aria-hidden="true"><div><p class="pb-5 pr-10 text-xs leading-6 text-muted">Yes. The API section shows an example request. API access, available endpoints and usage limits depend on your account and the active panel configuration.</p></div></div></article>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="signup" class="site-container py-16 sm:py-20">
+          <div class="cta-surface relative overflow-hidden rounded-[28px] border border-mint/15 px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+            <div class="pointer-events-none absolute -right-5 top-1/2 hidden h-64 w-64 -translate-y-1/2 rounded-full border border-white/[0.06] sm:block"></div><div class="pointer-events-none absolute -right-7 top-1/2 hidden h-40 w-40 -translate-y-1/2 rounded-full border border-white/[0.06] sm:block"></div>
+            <div class="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between"><div><span class="inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.07] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-lime"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span> Make your next move</span><h2 class="mt-5 max-w-2xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-5xl">Ready to grow? <span class="text-lime">Let's get started.</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-slate-300">Create your free account and find the right services for your next campaign.</p></div><div class="flex shrink-0 flex-col gap-3 sm:flex-row"><a href="#signup" data-account-mode="signup" class="btn-primary min-h-[52px] px-6">Create your free account <span aria-hidden="true">↗</span></a><a href="#pricing" class="btn-secondary min-h-[52px] px-6">Explore pricing</a></div></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer id="footer" class="footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]">
+        <div class="footer-wordmark" aria-hidden="true">PULSE<span>GROW</span></div>
+        <div class="site-container relative z-10 py-12 sm:py-14">
+          <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
+            <div><a href="#home" class="inline-flex items-center gap-2.5"><span class="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-[#07110d]"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span></a><p class="mt-4 max-w-xs text-xs leading-6 text-muted">Thoughtful tools for creators, brands and agencies ready to grow their social presence.</p><div class="mt-5 flex gap-2"><a href="#footer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="14.8" cy="5.5" r=".8" fill="currentColor"/></svg></a><a href="#footer" aria-label="TikTok" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M11.6 2.5v9.9a3.2 3.2 0 1 1-2.7-3.1m2.7-6.8c.5 2.8 2.2 4.2 4.1 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a href="#footer" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M18 3.3c.2-.9-.6-1.3-1.4-1L2.8 7.5c-.9.3-.9.9-.1 1.1l3.4 1.1 1.3 4.1c.2.5.1.6.6.6.4 0 .6-.2.8-.4l1.6-1.6 3.4 2.4c.6.4 1 .2 1.2-.5zM8 9l6.7-4.1c.3-.2.5-.1.3.2l-5.5 5.1-.3 2.4z"/></svg></a></div></div>
+            <div><h3 class="text-xs font-semibold text-white">Explore</h3><ul class="mt-4 space-y-3 text-xs text-muted"><li><a href="#services" class="transition">Services</a></li><li><a href="#pricing" class="transition">Pricing</a></li><li><a href="#api" class="transition">API docs</a></li><li><a href="#blog" class="transition">Growth journal</a></li></ul></div>
+            <div><h3 class="text-xs font-semibold text-white">Help &amp; support</h3><ul class="mt-4 space-y-3 text-xs text-muted"><li><a href="#faq" class="transition">FAQ</a></li><li><a href="mailto:support@pulsegrow.com" class="transition">Contact support</a></li><li><a href="#footer" class="transition">Terms of service</a></li><li><a href="#footer" class="transition">Privacy policy</a></li></ul></div>
+            <div><h3 class="text-xs font-semibold text-white">Stay in the loop</h3><p class="mt-4 text-xs leading-5 text-muted">Occasional ideas for your next big move. No spam.</p><form id="newsletter-form" class="mt-3 flex gap-2"><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" required placeholder="Your email address" class="min-w-0 flex-1 rounded-xl border border-white/[0.09] bg-white/[0.035] px-3 py-2.5 text-[11px] text-white outline-none placeholder:text-slate-400 focus:border-mint/40"/><button id="newsletter-submit" type="submit" class="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition" aria-label="Subscribe"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form><p id="newsletter-message" class="mt-2 min-h-4 text-[11px] text-mint" aria-live="polite"></p></div>
+          </div>
+          <div class="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between"><p>© <span id="year">2026</span> PulseGrow. All rights reserved.</p><div class="flex flex-wrap items-center gap-4"><span>Made for creators who keep moving</span><a href="#home" class="inline-flex items-center gap-1.5 transition">Back to top <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
+          <p class="mt-4 max-w-4xl text-[11px] leading-5 text-slate-400">PulseGrow is a concept site. Service names, prices, statistics, payment options and reviews are examples; replace them with verified panel details before launch. Follow the terms and policies of each social platform.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Account dialog: a front-end demo that can be connected to an auth backend -->
+    <div id="account-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" aria-hidden="true">
+      <div class="relative w-full max-w-[430px] rounded-[24px] border border-white/10 bg-[#0c1912] p-6 shadow-[0_30px_100px_rgba(0,0,0,.55)] sm:p-8" role="dialog" aria-modal="true" aria-labelledby="account-title" aria-describedby="account-description">
+        <button id="account-close" type="button" class="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 text-slate-300 transition" aria-label="Close account dialog"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <a href="#home" class="inline-flex items-center gap-2 text-sm font-bold tracking-[-.04em]"><span class="brand-mark flex h-8 w-8 items-center justify-center rounded-[10px] text-night"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>pulse<span class="-ml-2 text-lime">grow</span></a>
+        <div class="mt-7 grid grid-cols-2 rounded-xl border border-white/[0.08] bg-white/[0.025] p-1" role="group" aria-label="Account access">
+          <button type="button" data-mode-tab="signup" aria-pressed="true" class="account-mode rounded-lg bg-lime px-3 py-2.5 text-xs font-bold text-night transition">Create account</button>
+          <button type="button" data-mode-tab="login" aria-pressed="false" class="account-mode rounded-lg px-3 py-2.5 text-xs font-semibold text-muted transition">Log in</button>
+        </div>
+        <h2 id="account-title" class="mt-6 text-2xl font-semibold tracking-[-.045em]">Create your account</h2>
+        <p id="account-description" class="mt-2 text-xs leading-6 text-muted">Start your next campaign with a free PulseGrow account.</p>
+        <form id="account-form" class="mt-6 space-y-4">
+          <div><label for="account-email" class="mb-2 block text-[11px] font-semibold text-slate-200">Email address</label><input id="account-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" class="w-full rounded-xl border border-white/10 bg-[#07110d] px-3.5 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-mint/45 focus:ring-2 focus:ring-mint/10" /></div>
+          <div><label for="account-password" class="mb-2 block text-[11px] font-semibold text-slate-200">Password</label><input id="account-password" name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters" class="w-full rounded-xl border border-white/10 bg-[#07110d] px-3.5 py-3 text-sm text-white outline-none placeholder:text-slate-400 focus:border-mint/45 focus:ring-2 focus:ring-mint/10" /></div>
+          <label id="terms-row" class="flex items-start gap-2.5 text-[11px] leading-5 text-muted"><input type="checkbox" required class="mt-1 accent-[#bdff4a]" /> I agree to the <a href="#footer" class="font-semibold text-mint">Terms of Service</a> and <a href="#footer" class="font-semibold text-mint">Privacy Policy</a>.</label>
+          <button id="account-submit" type="submit" class="btn-primary w-full">Create free account <span aria-hidden="true">↗</span></button>
+        </form>
+        <p id="account-message" class="mt-3 min-h-5 text-[11px] leading-5 text-mint" aria-live="polite"></p>
+        <p class="mt-2 text-center text-[11px] leading-5 text-slate-400">Demo form only — connect your authentication service before launch.</p>
+      </div>
+    </div>
+
+    <!-- Floating support shortcut -->
+    <a href="mailto:support@pulsegrow.com" class="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night" aria-label="Email PulseGrow support" title="Contact support">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </a>
+
+    <div id="order-toast" class="order-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span class="toast-pulse" aria-hidden="true"></span>
+      <div class="min-w-0 flex-1"><p class="text-[11px] font-semibold uppercase tracking-[.12em] text-mint">Recent order</p><p id="order-toast-copy" class="mt-1 text-xs leading-5 text-white"></p><p class="mt-1 text-[11px] text-muted">2 min ago</p></div>
+      <button id="order-toast-close" type="button" class="toast-close" aria-label="Dismiss recent order notification"><svg viewBox="0 0 16 16" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <button id="back-to-top" class="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+      <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# PulseGrow — Premium Overlay Layer
+
+## Changes
+
+- **3.1 Hero:** Replaced the dashboard screenshot with an abstract emerald-glass growth illustration, retaining the separate live **Orders today** overlay. Added a campaign-launch SVG motif (paper plane, engagement bubbles, and a pulsing route), animated analytics badge glyph, and gentle artwork float.
+- **3.2 Cards:** Added distinct low-contrast, category-matched backgrounds for service, feature, process, review, blog, and FAQ cards. Pointer-triggered hover treatments were later removed; keyboard focus styling remains.
+- **3.3 Section depth:** Added four `aria-hidden` ghost headings with small scroll parallax offsets.
+- **3.4 Payments:** Replaced the static strip with an inline-SVG dotted map, decorative location markers and neutral badges, plus one two-row payment marquee moving in opposite directions.
+- **3.5 Reviews:** Added one two-row desktop review marquee with hover/focus pause; retained the existing small-screen carousel and controls.
+- **3.6 Timeline:** Added active-step pulses and a scroll-filled progress line.
+- **3.7 Service picker:** Added keyboard-operable platform tabs with click, arrow-key, Home/End navigation and an updating example-rate panel; expanded to 12 platform options in the latest pass.
+- **3.8 Footer:** Added an oversized, low-contrast PulseGrow wordmark without changing the existing logo lockup.
+- **3.9 Stats strip:** Replaced the per-cell patterns with a unified deep-green gradient, soft mint glow, and restrained inset/shadow depth.
+- **3.10 Platform browser:** Expanded the picker to 12 responsive platform tabs with monochrome inline glyphs, a dynamic detail/rates panel, and click plus arrow/Home/End keyboard support. Added an original emerald-green image-and-copy CTA beneath it; reference colors/artwork were not reused.
+- **Finishing touches:** Added a once-per-session hero intro, rolling stat digits, motion tokens, and hidden-tab pause behavior. Pointer-triggered visual hover effects were removed while keyboard focus styling and marquee pause behavior remain. Existing mobile menu, account modal, pricing/search/calculator, API copy/tabs, FAQ, newsletter, and other interactions remain in place.
+
+## Baseline and verification
+
+- The referenced `UI_IMPROVEMENT_BRIEF.md` was not in the workspace; implementation proceeded using the existing UI work as the P0 baseline, as authorized.
+- `npm run build:css` completed; `node --check app.js` passed; static HTML checks found no duplicate IDs or broken in-page links. The hero image returns HTTP 200.
+- No items from sections 3.1–3.8 were skipped. Browser-based visual review, 375px overflow testing, reduced-motion interaction testing, console/layout-shift checks, and a performance trace were not available in this workspace and still need a browser QA pass.
