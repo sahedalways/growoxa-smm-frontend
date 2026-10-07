@@ -2,6 +2,10 @@
 
 ## Changes
 
+- **3.14 Final CTA:** Expanded the closing callout with clearer campaign benefits and a custom, optimized glass-dashboard illustration; rebalanced the panel into a responsive copy-and-art layout.
+- **3.13 How it works:** Rebuilt the four order steps as a responsive vertical timeline with alternating desktop cards, a single-rail mobile layout, circular milestones, and scroll-filled progress.
+- **3.12 Growth journal:** Replaced CSS-only blog thumbnails with three optimized WebP campaign, reseller-workflow, and social-metrics images. Added a section intro and fuller article summaries, with aligned card layouts and accessible image treatment.
+- **3.11 Services showcase:** Reworked the platform selector into a polished 12-platform switcher with a crisp active state, animated icon feedback, and accessible keyboard focus. Added a live example-rate panel with a hand-built animated growth chart, staggered service cards, platform-specific rates, and a contextual pricing link; animations respect reduced-motion preferences.
 - **3.1 Hero:** Replaced the dashboard screenshot with an abstract emerald-glass growth illustration, retaining the separate live **Orders today** overlay. Added a campaign-launch SVG motif (paper plane, engagement bubbles, and a pulsing route), animated analytics badge glyph, and gentle artwork float.
 - **3.2 Cards:** Added distinct low-contrast, category-matched backgrounds for service, feature, process, review, blog, and FAQ cards. Pointer-triggered hover treatments were later removed; keyboard focus styling remains.
 - **3.3 Section depth:** Added four `aria-hidden` ghost headings with small scroll parallax offsets.

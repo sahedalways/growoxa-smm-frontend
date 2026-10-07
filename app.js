@@ -23,7 +23,7 @@ function initPage() {
   initToasts(reduceMotion);
   initPricing(reduceMotion);
   initCalculator(openAccount);
-  initServicePicker();
+  initServicePicker(reduceMotion);
   initApiTabs(reduceMotion);
   initFaq(reduceMotion);
   initCarousel(reduceMotion);
@@ -141,7 +141,7 @@ function initReveal(reduceMotion) {
   const groups = [
     ['.service-picker-tabs', '.service-picker-tab'],
     ['#features .grid', '.feature-card'],
-    ['#how-it-works .grid', '.step-card'],
+    ['#step-timeline', '.step-card'],
     ['#review-carousel', '.review-card'],
     ['#blog .grid', '.soft-card'],
   ];
@@ -909,7 +909,7 @@ function initStepProgress(reduceMotion) {
     if (reached.has(card)) return;
     reached.add(card);
     card.classList.add('step-reached');
-    if (fill) fill.style.transform = `scaleX(${reached.size / cards.length})`;
+    if (fill) fill.style.transform = `scaleY(${reached.size / cards.length})`;
   };
   if (reduceMotion || !('IntersectionObserver' in window)) {
     cards.forEach(markReached);
@@ -993,7 +993,7 @@ function initMarquees() {
   document.addEventListener('visibilitychange', setHidden);
 }
 
-function initServicePicker() {
+function initServicePicker(reduceMotion) {
   const picker = document.querySelector('[data-service-picker]');
   if (!picker) return;
   const tabs = [...picker.querySelectorAll('[data-service-tab]')];
@@ -1002,8 +1002,9 @@ function initServicePicker() {
   const copy = picker.querySelector('#service-picker-copy');
   const category = picker.querySelector('#service-picker-category');
   const panelIcon = picker.querySelector('#service-picker-icon');
+  const rates = picker.querySelector('#service-picker-rates');
   const linkLabel = picker.querySelector('#service-picker-link-label');
-  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !linkLabel) return;
+  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !rates || !linkLabel) return;
 
   const catalog = {
     youtube: { title: 'YouTube services', copy: 'Compare example options for channels, videos and engagement.', category: 'Video', mark: 'YT', items: [['Subscribers', '$0.32'], ['Views', '$0.44'], ['Likes', '$0.60']] },
@@ -1018,6 +1019,32 @@ function initServicePicker() {
     twitch: { title: 'Twitch services', copy: 'Browse example options for channels, streams and live content.', category: 'Streaming', mark: 'TW', items: [['Followers', '$0.62'], ['Views', '$0.88'], ['Live views', '$0.92']] },
     soundcloud: { title: 'SoundCloud services', copy: 'Explore example options for audio plays, profiles and engagement.', category: 'Audio', mark: 'SC', items: [['Plays', '$0.41'], ['Followers', '$0.52'], ['Likes', '$0.37']] },
     traffic: { title: 'Website traffic services', copy: 'Review example options for visits, audience reach and referrals.', category: 'Traffic', mark: '↗', items: [['Visits', '$0.12'], ['Targeted visits', '$0.25'], ['Referrals', '$0.36']] },
+  };
+
+  let panelMotionFrame = 0;
+  const refreshPanelMotion = () => {
+    panel.classList.remove('is-updating');
+    window.cancelAnimationFrame(panelMotionFrame);
+    if (reduceMotion) return;
+    panelMotionFrame = window.requestAnimationFrame(() => panel.classList.add('is-updating'));
+  };
+
+  const renderRates = (items) => {
+    const fragment = document.createDocumentFragment();
+    items.forEach(([name, price]) => {
+      const row = document.createElement('li');
+      row.className = 'service-rate-item';
+      const label = document.createElement('span');
+      label.textContent = name;
+      const amount = document.createElement('strong');
+      amount.append(document.createTextNode(`${price} `));
+      const unit = document.createElement('small');
+      unit.textContent = '/ 1k';
+      amount.append(unit);
+      row.append(label, amount);
+      fragment.append(row);
+    });
+    rates.replaceChildren(fragment);
   };
 
   const select = (tab, focus = false) => {
@@ -1036,7 +1063,10 @@ function initServicePicker() {
     copy.textContent = service.copy;
     category.textContent = service.category;
     panelIcon.textContent = service.mark;
-    linkLabel.textContent = 'View pricing options';
+    const platformName = tab.querySelector('.service-picker-tab-name')?.textContent.trim() || key;
+    linkLabel.textContent = `View ${platformName} services`;
+    renderRates(service.items);
+    refreshPanelMotion();
     if (focus) tab.focus();
   };
 
@@ -1053,4 +1083,7 @@ function initServicePicker() {
       select(tabs[nextIndex], true);
     });
   });
+
+  const initialTab = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') || tabs[0];
+  select(initialTab);
 }
