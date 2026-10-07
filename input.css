@@ -579,12 +579,12 @@ body.is-page-hidden .hero-visual-image { animation-play-state: paused !important
 body.is-page-hidden .hero-badge-bar, body.is-page-hidden .hero-badge-signal { animation-play-state: paused !important; }
 
 /* Each card family gets its own low-contrast, category-matched background treatment. */
-#features .feature-card:nth-child(1) { background-image: radial-gradient(circle at 100% 0, rgba(189,255,74,.18), transparent 55%); }
-#features .feature-card:nth-child(2) { background-image: radial-gradient(circle at 100% 100%, rgba(189,255,74,.18), transparent 55%); }
-#features .feature-card:nth-child(3) { background-image: radial-gradient(circle at 0% 100%, rgba(189,255,74,.18), transparent 55%); }
-#features .feature-card:nth-child(4) { background-image: radial-gradient(circle at 100% 0, rgba(189,255,74,.18), transparent 55%); }
-#features .feature-card:nth-child(5) { background-image: radial-gradient(circle at 0% 0, rgba(189,255,74,.18), transparent 55%); }
-#features .feature-card:nth-child(6) { background-image: radial-gradient(circle at 100% 100%, rgba(189,255,74,.18), transparent 55%); }
+#features .feature-card:nth-child(1) { background-image: radial-gradient(circle at 100% 100%, rgba(189,255,74,.18), transparent 55%); }
+#features .feature-card:nth-child(2) { background-image: radial-gradient(circle at 0% 100%, rgba(189,255,74,.18), transparent 55%); }
+#features .feature-card:nth-child(3) { background-image: radial-gradient(circle at 100% 100%, rgba(189,255,74,.18), transparent 55%); }
+#features .feature-card:nth-child(4) { background-image: radial-gradient(circle at 0% 100%, rgba(189,255,74,.18), transparent 55%); }
+#features .feature-card:nth-child(5) { background-image: radial-gradient(circle at 100% 100%, rgba(189,255,74,.18), transparent 55%); }
+#features .feature-card:nth-child(6) { background-image: radial-gradient(circle at 0% 100%, rgba(189,255,74,.18), transparent 55%); }
 
 #how-it-works .step-card:nth-child(1) .step-content { background-image: radial-gradient(circle at 100% 0, rgba(189,255,74,.1), transparent 36%); }
 #how-it-works .step-card:nth-child(2) .step-content { background-image: radial-gradient(ellipse at 100% 100%, rgba(71,223,160,.105), transparent 38%), linear-gradient(135deg, transparent 72%, rgba(71,223,160,.04)); }
