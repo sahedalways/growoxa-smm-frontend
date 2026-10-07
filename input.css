@@ -342,7 +342,7 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 .platform-feature-kicker-icon { display: inline-grid; width: 26px; height: 26px; flex: 0 0 26px; place-items: center; border: 1px solid rgba(71,223,160,.2); border-radius: 8px; background: rgba(71,223,160,.08); color: var(--lime); }
 .platform-feature-kicker-icon svg { width: 14px; height: 14px; }
 @media (min-width: 768px) {
-  .platform-feature-card { grid-template-columns: .95fr 1.05fr; align-items: stretch; }
+  .platform-feature-card { grid-template-columns: 1.05fr .95fr; align-items: stretch; }
   .platform-feature-art { min-height: 330px; }
 }
 @media (max-width: 520px) {
