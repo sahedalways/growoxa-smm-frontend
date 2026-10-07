@@ -29,6 +29,7 @@ function initPage() {
   initCarousel(reduceMotion);
   initForms();
   initStepProgress(reduceMotion);
+  initStepActive(reduceMotion);
 
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
@@ -903,22 +904,45 @@ function initForms() {
 function initStepProgress(reduceMotion) {
   const cards = [...document.querySelectorAll('#how-it-works .step-card')];
   const fill = document.querySelector('#step-line-fill');
-  if (!cards.length) return;
+  if (!cards.length || !fill) return;
+  const line = fill.parentElement;
   const reached = new Set();
   const markReached = (card) => {
     if (reached.has(card)) return;
     reached.add(card);
     card.classList.add('step-reached');
-    if (fill) fill.style.transform = `scaleY(${reached.size / cards.length})`;
   };
-  if (reduceMotion || !('IntersectionObserver' in window)) {
+  if (reduceMotion) {
     cards.forEach(markReached);
+    fill.style.transform = 'scaleY(1)';
     return;
   }
+  const update = () => {
+    const rect = line.getBoundingClientRect();
+    const progress = Math.min(1, Math.max(0, (window.innerHeight * 0.6 - rect.top) / rect.height));
+    fill.style.transform = `scaleY(${progress})`;
+    cards.forEach((card, index) => {
+      if (progress >= (index + 0.5) / cards.length) markReached(card);
+    });
+  };
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => { onTick(); });
+  };
+  const onTick = () => { ticking = false; update(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+}
+
+function initStepActive(reduceMotion) {
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+  const cards = [...document.querySelectorAll('#how-it-works .step-card')];
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        markReached(entry.target);
         entry.target.classList.add('step-active');
       } else {
         entry.target.classList.remove('step-active');
