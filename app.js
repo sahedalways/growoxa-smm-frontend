@@ -1003,8 +1003,7 @@ function initServicePicker() {
   const category = picker.querySelector('#service-picker-category');
   const panelIcon = picker.querySelector('#service-picker-icon');
   const linkLabel = picker.querySelector('#service-picker-link-label');
-  const list = picker.querySelector('#service-picker-list');
-  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !linkLabel || !list) return;
+  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !linkLabel) return;
 
   const catalog = {
     youtube: { title: 'YouTube services', copy: 'Compare example options for channels, videos and engagement.', category: 'Video', mark: 'YT', items: [['Subscribers', '$0.32'], ['Views', '$0.44'], ['Likes', '$0.60']] },
@@ -1038,20 +1037,6 @@ function initServicePicker() {
     category.textContent = service.category;
     panelIcon.textContent = service.mark;
     linkLabel.textContent = 'View pricing options';
-    list.setAttribute('aria-label', `Popular example rates for ${service.title.replace(' services', '')}`);
-    list.replaceChildren(...service.items.map(([name, rate]) => {
-      const item = document.createElement('li');
-      item.className = 'service-rate-item';
-      const label = document.createElement('span');
-      label.textContent = name;
-      const price = document.createElement('strong');
-      price.append(document.createTextNode(rate));
-      const unit = document.createElement('small');
-      unit.textContent = ' / 1k';
-      price.append(unit);
-      item.append(label, price);
-      return item;
-    }));
     if (focus) tab.focus();
   };
 
