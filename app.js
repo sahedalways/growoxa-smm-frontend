@@ -1002,9 +1002,8 @@ function initServicePicker(reduceMotion) {
   const copy = picker.querySelector('#service-picker-copy');
   const category = picker.querySelector('#service-picker-category');
   const panelIcon = picker.querySelector('#service-picker-icon');
-  const rates = picker.querySelector('#service-picker-rates');
   const linkLabel = picker.querySelector('#service-picker-link-label');
-  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !rates || !linkLabel) return;
+  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !linkLabel) return;
 
   const catalog = {
     youtube: { title: 'YouTube services', copy: 'Compare example options for channels, videos and engagement.', category: 'Video', mark: 'YT', items: [['Subscribers', '$0.32'], ['Views', '$0.44'], ['Likes', '$0.60']] },
@@ -1029,24 +1028,6 @@ function initServicePicker(reduceMotion) {
     panelMotionFrame = window.requestAnimationFrame(() => panel.classList.add('is-updating'));
   };
 
-  const renderRates = (items) => {
-    const fragment = document.createDocumentFragment();
-    items.forEach(([name, price]) => {
-      const row = document.createElement('li');
-      row.className = 'service-rate-item';
-      const label = document.createElement('span');
-      label.textContent = name;
-      const amount = document.createElement('strong');
-      amount.append(document.createTextNode(`${price} `));
-      const unit = document.createElement('small');
-      unit.textContent = '/ 1k';
-      amount.append(unit);
-      row.append(label, amount);
-      fragment.append(row);
-    });
-    rates.replaceChildren(fragment);
-  };
-
   const select = (tab, focus = false) => {
     const key = tab.dataset.serviceTab;
     const service = catalog[key];
@@ -1065,7 +1046,6 @@ function initServicePicker(reduceMotion) {
     panelIcon.textContent = service.mark;
     const platformName = tab.querySelector('.service-picker-tab-name')?.textContent.trim() || key;
     linkLabel.textContent = `View ${platformName} services`;
-    renderRates(service.items);
     refreshPanelMotion();
     if (focus) tab.focus();
   };
