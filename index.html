@@ -185,13 +185,44 @@
                   <button id="service-tab-traffic" type="button" role="tab" aria-selected="false" aria-controls="service-picker-panel" tabindex="-1" class="service-picker-tab" data-service-tab="traffic"><span class="service-picker-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 16v-4m4 4V9m4 7V6m4 10V3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m5 9 5-3 4 1 5-4m-3 0h3v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="service-picker-tab-name">Website Traffic</span><span class="service-picker-index" aria-hidden="true">12</span></button>
             </div>
             <div id="service-picker-panel" class="service-picker-panel mt-4" role="tabpanel" aria-labelledby="service-tab-youtube" tabindex="0">
-              <div class="service-panel-header">
+              <div class="service-panel-content">
+                <div class="service-panel-header">
                   <div class="service-panel-copy-block">
-                  <p class="service-panel-kicker"><span class="service-panel-kicker-dot"></span>Platform spotlight <span class="service-panel-kicker-separator">/</span> <span id="service-picker-category">Video</span></p>
-                  <div class="service-panel-title-row"><span id="service-picker-icon" class="service-panel-icon" aria-hidden="true">YT</span><div class="min-w-0"><h3 id="service-picker-title" class="text-lg font-semibold tracking-tight text-white">YouTube services</h3><p id="service-picker-copy" class="mt-1.5 max-w-md text-xs leading-5 text-muted">Compare example options for channels, videos and engagement.</p></div></div>
-                  <a id="service-picker-link" href="#pricing" class="btn-primary mt-4 min-h-10 rounded-lg px-4 text-xs inline-flex items-center gap-2"><span id="service-picker-link-label">View pricing options</span><span aria-hidden="true">↗</span></a>
+                    <p class="service-panel-kicker"><span class="service-panel-kicker-dot"></span>Platform spotlight <span class="service-panel-kicker-separator">/</span> <span id="service-picker-category">Video</span></p>
+                    <div class="service-panel-title-row">
+                      <span id="service-picker-icon" class="service-panel-icon" aria-hidden="true">YT</span>
+                      <div class="min-w-0"><h3 id="service-picker-title" class="text-lg font-semibold tracking-tight text-white" aria-live="polite">YouTube services</h3><p id="service-picker-copy" class="mt-1.5 max-w-md text-xs leading-5 text-muted">Compare example options for channels, videos and engagement.</p></div>
+                    </div>
+                  </div>
+                  <div class="service-panel-graphic" aria-hidden="true">
+                    <svg class="service-chart" viewBox="0 0 220 120" fill="none" focusable="false">
+                      <defs>
+                        <linearGradient id="service-chart-stroke" x1="20" y1="92" x2="198" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#47dfa0" stop-opacity=".72"/><stop offset="1" stop-color="#bdff4a"/></linearGradient>
+                        <linearGradient id="service-chart-fill" x1="108" y1="26" x2="108" y2="102" gradientUnits="userSpaceOnUse"><stop stop-color="#47dfa0" stop-opacity=".2"/><stop offset="1" stop-color="#47dfa0" stop-opacity="0"/></linearGradient>
+                        <linearGradient id="service-chart-bars" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#bdff4a" stop-opacity=".28"/><stop offset="1" stop-color="#47dfa0" stop-opacity=".08"/></linearGradient>
+                      </defs>
+                      <g class="service-chart-grid"><path d="M18 25h184M18 57h184M18 89h184"/></g>
+                      <rect class="service-chart-bar service-chart-bar-one" x="34" y="70" width="20" height="28" rx="4" fill="url(#service-chart-bars)"/>
+                      <rect class="service-chart-bar service-chart-bar-two" x="72" y="59" width="20" height="39" rx="4" fill="url(#service-chart-bars)"/>
+                      <rect class="service-chart-bar service-chart-bar-three" x="110" y="45" width="20" height="53" rx="4" fill="url(#service-chart-bars)"/>
+                      <rect class="service-chart-bar service-chart-bar-four" x="148" y="32" width="20" height="66" rx="4" fill="url(#service-chart-bars)"/>
+                      <path class="service-chart-area" d="M20 86c17-1 19-16 34-15 12 1 15 8 27 3 12-5 16-19 30-17 13 2 16 9 28 1 13-8 18-15 31-17 12-2 18-4 28-15v72H20z" fill="url(#service-chart-fill)"/>
+                      <path class="service-chart-line" pathLength="1" d="M20 86c17-1 19-16 34-15 12 1 15 8 27 3 12-5 16-19 30-17 13 2 16 9 28 1 13-8 18-15 31-17 12-2 18-4 28-15" stroke="url(#service-chart-stroke)" stroke-width="2.2" stroke-linecap="round"/>
+                      <circle class="service-chart-halo" cx="198" cy="26" r="10"/>
+                      <circle class="service-chart-point" cx="198" cy="26" r="3.5"/>
+                    </svg>
+                  </div>
                 </div>
-                <div class="service-panel-graphic" aria-hidden="true"><img src="./assets/pulsegrow-platform-showcase.png" alt="" loading="lazy" decoding="async" /></div>
+                <div class="service-panel-rates-head"><span>Popular examples</span><span>Example rate · USD / 1k</span></div>
+                <ul id="service-picker-rates" class="service-panel-rates" aria-label="Example service rates">
+                  <li class="service-rate-item"><span>Subscribers</span><strong>$0.32 <small>/ 1k</small></strong></li>
+                  <li class="service-rate-item"><span>Views</span><strong>$0.44 <small>/ 1k</small></strong></li>
+                  <li class="service-rate-item"><span>Likes</span><strong>$0.60 <small>/ 1k</small></strong></li>
+                </ul>
+                <div class="service-panel-footer">
+                  <p>Example prices only — confirm details in the catalogue.</p>
+                  <a id="service-picker-link" href="#pricing"><span id="service-picker-link-label">View YouTube services</span><span aria-hidden="true">↗</span></a>
+                </div>
               </div>
             </div>
           </div>
@@ -202,7 +233,7 @@
           <div class="site-container section-space grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-16">
             <div>
               <span class="section-kicker"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span> Why PulseGrow</span>
-              <h2 class="section-title">Built for growth.<br /><span class="text-mint">Designed for ease.</span></h2>
+              <h2 class="section-title"><span class="block">Built for growth.</span><span class="feature-heading-accent block text-mint">Designed for ease.</span></h2>
               <p class="section-copy">All the tools you need to run smooth, confident campaigns — without the busywork.</p>
               <div class="mt-7 space-y-3.5">
                 <div class="flex items-start gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">✓</span><p class="text-sm text-slate-300"><b class="font-semibold text-white">Simple from day one</b> — clean dashboard, no learning curve.</p></div>
@@ -226,12 +257,46 @@
         <section id="how-it-works" class="section-divider relative isolate overflow-hidden ghost-section section-space site-container">
           <span class="ghost-heading" data-ghost-text="THE PROCESS" aria-hidden="true">THE PROCESS</span>
           <div class="max-w-2xl"><p class="eyebrow-line mb-4"><span class="text-lime">02</span><span class="h-px w-8 bg-mint/40"></span>How it works</p><h2 class="section-title">Start with one <span class="text-lime">simple order.</span></h2><p class="section-copy">Choose a service, add your link and follow the order from your dashboard.</p></div>
-          <div class="relative mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="step-line absolute left-[12%] right-[12%] top-7 hidden h-px lg:block"><span id="step-line-fill"></span></div>
-            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">01</div><h3 class="mt-5 text-base font-semibold">Create your account</h3><p class="mt-2 text-xs leading-6 text-muted">Sign up in seconds. No setup fee, no commitments.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">Start free <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
-            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">02</div><h3 class="mt-5 text-base font-semibold">Add funds securely</h3><p class="mt-2 text-xs leading-6 text-muted">Top up your balance using a payment method you prefer.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">Flexible options <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
-            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">03</div><h3 class="mt-5 text-base font-semibold">Choose a service</h3><p class="mt-2 text-xs leading-6 text-muted">Find your platform and review service details before you order.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">1,200+ choices <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
-            <article class="step-card premium-card relative rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6"><div class="step-number relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-mint/20 bg-[#11251a] text-sm font-bold text-lime">04</div><h3 class="mt-5 text-base font-semibold">Place your order</h3><p class="mt-2 text-xs leading-6 text-muted">Add your link, confirm the quantity, and track it from your dashboard.</p><span class="mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">That's it <span>✓</span></span></article>
+          <div class="step-timeline-wrap relative mt-12">
+            <div class="step-line" aria-hidden="true"><span id="step-line-fill"></span></div>
+            <ol id="step-timeline" class="step-timeline grid" aria-label="Four steps to place an order">
+              <li class="step-card step-card--left">
+                <span class="step-number" aria-hidden="true">01</span>
+                <div class="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
+                  <p class="step-kicker"><span>Step 01</span><span class="step-kicker-dot"></span><span>Account setup</span></p>
+                  <h3 class="text-base font-semibold">Create your account</h3>
+                  <p class="mt-2 text-xs leading-6 text-muted">Sign up in seconds. No setup fee, no commitments.</p>
+                  <span class="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">Start free <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </li>
+              <li class="step-card step-card--right">
+                <span class="step-number" aria-hidden="true">02</span>
+                <div class="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
+                  <p class="step-kicker"><span>Step 02</span><span class="step-kicker-dot"></span><span>Balance</span></p>
+                  <h3 class="text-base font-semibold">Add funds securely</h3>
+                  <p class="mt-2 text-xs leading-6 text-muted">Top up your balance using a payment method you prefer.</p>
+                  <span class="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">Flexible options <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </li>
+              <li class="step-card step-card--left">
+                <span class="step-number" aria-hidden="true">03</span>
+                <div class="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
+                  <p class="step-kicker"><span>Step 03</span><span class="step-kicker-dot"></span><span>Discover</span></p>
+                  <h3 class="text-base font-semibold">Choose a service</h3>
+                  <p class="mt-2 text-xs leading-6 text-muted">Find your platform and review service details before you order.</p>
+                  <span class="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">1,200+ choices <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </div>
+              </li>
+              <li class="step-card step-card--right">
+                <span class="step-number" aria-hidden="true">04</span>
+                <div class="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
+                  <p class="step-kicker"><span>Step 04</span><span class="step-kicker-dot"></span><span>Launch</span></p>
+                  <h3 class="text-base font-semibold">Place your order</h3>
+                  <p class="mt-2 text-xs leading-6 text-muted">Add your link, confirm the quantity, and track it from your dashboard.</p>
+                  <span class="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">That's it <span aria-hidden="true">✓</span></span>
+                </div>
+              </li>
+            </ol>
           </div>
         </section>
 
@@ -459,11 +524,51 @@
 
         <!-- Blog / latest posts -->
         <section id="blog" class="section-divider site-container section-space">
-          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p class="eyebrow-line mb-4"><span class="text-lime">06</span><span class="h-px w-8 bg-mint/40"></span>Growth journal</p><h2 class="section-title">Ideas for your next <span class="text-lime">campaign.</span></h2></div><a href="#blog" class="hidden items-center gap-2 pb-1 text-xs font-semibold text-slate-300 transition sm:inline-flex">View all articles <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-          <div class="mt-9 grid gap-4 md:grid-cols-3">
-            <a href="#blog" class="soft-card group overflow-hidden"><div class="blog-art-one relative h-44 overflow-hidden"><div class="absolute inset-x-7 bottom-0 h-24 rounded-t-[24px] border border-white/10 bg-[#0c1912]/70 backdrop-blur-sm"><div class="p-4"><div class="h-2 w-20 rounded-full bg-lime/60"></div><div class="mt-3 h-2 w-32 rounded-full bg-white/25"></div><div class="mt-2 h-2 w-24 rounded-full bg-white/10"></div></div></div><span class="absolute left-4 top-4 rounded-full border border-white/15 bg-night/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">Instagram</span></div><div class="p-5"><div class="flex items-center gap-2 text-[11px] text-muted"><span>Growth guide</span><span>·</span><span>6 min read</span></div><h3 class="mt-3 text-sm font-semibold leading-6 transition">A better way to plan your next Instagram campaign</h3><span class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-            <a href="#blog" class="soft-card group overflow-hidden"><div class="blog-art-two relative h-44 overflow-hidden"><div class="absolute left-1/2 top-7 flex h-24 w-16 -translate-x-1/2 rotate-[-10deg] items-center justify-center rounded-[14px] border border-white/15 bg-[#13291d]/75 shadow-card"><div class="h-8 w-8 rounded-full border border-mint/35 bg-mint/10"></div></div><div class="absolute left-[58%] top-11 flex h-24 w-16 rotate-[12deg] items-center justify-center rounded-[14px] border border-white/15 bg-[#15271d]/85 shadow-card"><div class="h-8 w-8 rounded-full border border-lime/35 bg-lime/10"></div></div><span class="absolute left-4 top-4 rounded-full border border-white/15 bg-night/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">For resellers</span></div><div class="p-5"><div class="flex items-center gap-2 text-[11px] text-muted"><span>Playbook</span><span>·</span><span>4 min read</span></div><h3 class="mt-3 text-sm font-semibold leading-6 transition">How to build a simple, profitable reseller workflow</h3><span class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
-            <a href="#blog" class="soft-card group overflow-hidden"><div class="blog-art-three relative h-44 overflow-hidden"><div class="absolute inset-0 flex items-center justify-center"><div class="relative flex h-28 w-40 items-center justify-center rounded-2xl border border-white/10 bg-[#102118]/70 shadow-card"><div class="absolute -left-3 top-4 h-16 w-16 rounded-xl border border-mint/20 bg-mint/[0.08]"></div><div class="absolute -right-3 bottom-4 h-16 w-16 rounded-xl border border-lime/20 bg-lime/[0.07]"></div><div class="relative flex items-end gap-2"><span class="h-8 w-5 rounded-t-md bg-mint/35"></span><span class="h-14 w-5 rounded-t-md bg-mint/55"></span><span class="h-11 w-5 rounded-t-md bg-lime/65"></span><span class="h-20 w-5 rounded-t-md bg-lime"></span></div></div></div><span class="absolute left-4 top-4 rounded-full border border-white/15 bg-night/40 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">Social strategy</span></div><div class="p-5"><div class="flex items-center gap-2 text-[11px] text-muted"><span>Insights</span><span>·</span><span>5 min read</span></div><h3 class="mt-3 text-sm font-semibold leading-6 transition">Meaningful metrics to watch as your audience grows</h3><span class="mt-4 inline-flex items-center gap-2 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a>
+          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow-line mb-4"><span class="text-lime">06</span><span class="h-px w-8 bg-mint/40"></span>Growth journal</p>
+              <h2 class="section-title">Ideas for your next <span class="text-lime">campaign.</span></h2>
+              <p class="section-copy max-w-2xl">Practical playbooks, campaign planning tips, and clear metrics to help you make your next move with confidence.</p>
+            </div>
+            <a href="#blog" class="hidden items-center gap-2 pb-1 text-xs font-semibold text-slate-300 transition sm:inline-flex">View all articles <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="mt-9 grid items-stretch gap-4 md:grid-cols-3">
+            <a href="#blog" aria-label="Read article: A better way to plan your next Instagram campaign" class="blog-card soft-card group flex flex-col overflow-hidden">
+              <div class="blog-card-art blog-art-one relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="./assets/blog-instagram-campaign.webp" width="1100" height="614" alt="" loading="lazy" decoding="async" />
+                <span class="blog-card-tag">Instagram</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Growth guide</span><span aria-hidden="true">·</span><span>6 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">A better way to plan your next Instagram campaign</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Set a clear objective, build a realistic posting rhythm, and use simple checkpoints to learn what resonates with your audience.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+            <a href="#blog" aria-label="Read article: How to build a simple, profitable reseller workflow" class="blog-card soft-card group flex flex-col overflow-hidden">
+              <div class="blog-card-art blog-art-two relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="./assets/blog-reseller-workflow.webp" width="1100" height="614" alt="" loading="lazy" decoding="async" />
+                <span class="blog-card-tag">For resellers</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Playbook</span><span aria-hidden="true">·</span><span>4 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">How to build a simple, profitable reseller workflow</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Shape a reliable offer with predictable margins, a repeatable order flow, and clear tracking for every client request.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+            <a href="#blog" aria-label="Read article: Meaningful metrics to watch as your audience grows" class="blog-card soft-card group flex flex-col overflow-hidden">
+              <div class="blog-card-art blog-art-three relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="./assets/blog-social-metrics.webp" width="1100" height="614" alt="" loading="lazy" decoding="async" />
+                <span class="blog-card-tag">Social strategy</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Insights</span><span aria-hidden="true">·</span><span>5 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">Meaningful metrics to watch as your audience grows</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Look beyond vanity counts with a simple scorecard for reach, saves, engagement, and signals of lasting audience growth.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
           </div>
           <a href="#blog" class="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-slate-300 transition sm:hidden">View all articles <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </section>
@@ -484,11 +589,33 @@
 
         <!-- CTA -->
         <section id="signup" class="section-divider site-container py-16 sm:py-20">
-          <div class="cta-surface relative overflow-hidden rounded-[28px] border border-mint/15 px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
-            <div class="pointer-events-none absolute -right-5 top-1/2 hidden h-64 w-64 -translate-y-1/2 rounded-full border border-white/[0.06] sm:block"></div><div class="pointer-events-none absolute -right-7 top-1/2 hidden h-40 w-40 -translate-y-1/2 rounded-full border border-white/[0.06] sm:block"></div>
-            <div class="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between"><div><span class="inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.07] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-lime"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span> Make your next move</span><h2 class="mt-5 max-w-2xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-5xl">Ready to grow? <span class="text-lime">Let's get started.</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-slate-300">Create your free account and find the right services for your next campaign.</p></div><div class="flex shrink-0 flex-col gap-3 sm:flex-row"><a href="#signup" data-account-mode="signup" class="btn-primary min-h-[52px] px-6">Create your free account <span aria-hidden="true">↗</span></a><a href="#pricing" class="btn-secondary min-h-[52px] px-6">Explore pricing</a></div></div>
+          <div class="cta-surface relative overflow-hidden rounded-[28px] border border-mint/15 px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-12">
+            <div class="cta-layout relative z-10 grid gap-8 lg:grid-cols-[1.12fr_.88fr] lg:items-center lg:gap-10">
+              <div class="cta-copy">
+                <span class="inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.07] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-lime"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span> Make your next move</span>
+                <h2 class="cta-heading mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-4xl xl:text-5xl">Ready to grow?<span class="cta-heading-accent block text-lime">Let's get started.</span></h2>
+                <p class="mt-4 max-w-xl text-sm leading-7 text-slate-300">Find the right services for your next campaign, compare the details up front, and keep every order easy to follow.</p>
+                <div class="cta-benefits mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-medium text-slate-200">
+                  <span class="inline-flex items-center gap-2"><span class="cta-benefit-check" aria-hidden="true">✓</span>No setup fee</span>
+                  <span class="inline-flex items-center gap-2"><span class="cta-benefit-check" aria-hidden="true">✓</span>Clear service details</span>
+                  <span class="inline-flex items-center gap-2"><span class="cta-benefit-check" aria-hidden="true">✓</span>Track orders in one place</span>
+                </div>
+                <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+                  <a href="#signup" data-account-mode="signup" class="btn-primary min-h-[52px] px-6">Create your free account <span aria-hidden="true">↗</span></a>
+                  <a href="#pricing" class="btn-secondary min-h-[52px] px-6">Explore pricing</a>
+                </div>
+              </div>
+              <div class="cta-visual" aria-hidden="true">
+                <img src="./assets/pulsegrow-cta-launch.webp" width="1100" height="614" alt="" loading="lazy" decoding="async" />
+                <div class="cta-visual-badge">
+                  <span class="cta-visual-mark"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 17.5 9.3 13l3.4 2.3 6.8-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8 7.3h3.7V11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span><strong>Plan. Launch. Grow.</strong><small>Your next move starts here.</small></span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
+
       </main>
 
       <!-- Footer -->
