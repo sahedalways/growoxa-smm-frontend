@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="768" viewBox="0 0 1408 768" fill="none" role="img" aria-label="Glowing shopping cart tile representing completed social media orders">
+  <defs>
+    <linearGradient id="stage" x1="704" y1="0" x2="704" y2="768" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#123021"/>
+      <stop offset=".55" stop-color="#0c1f16"/>
+      <stop offset="1" stop-color="#07130e"/>
+    </linearGradient>
+    <radialGradient id="stageGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(704 250) rotate(90) scale(430 760)">
+      <stop stop-color="#47dfa0" stop-opacity=".26"/>
+      <stop offset=".55" stop-color="#47dfa0" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#47dfa0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="limeAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(704 352) rotate(90) scale(260 320)">
+      <stop stop-color="#bdff4a" stop-opacity=".38"/>
+      <stop offset=".6" stop-color="#bdff4a" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#bdff4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tileFill" x1="596" y1="228" x2="816" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d7ff6e"/>
+      <stop offset=".45" stop-color="#a9f850"/>
+      <stop offset="1" stop-color="#3ed49a"/>
+    </linearGradient>
+    <linearGradient id="tileRim" x1="596" y1="228" x2="816" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".35"/>
+    </linearGradient>
+    <radialGradient id="floorPool" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(704 566) rotate(90) scale(66 340)">
+      <stop stop-color="#bdff4a" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#bdff4a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="podium" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(704 514) rotate(90) scale(34 210)">
+      <stop stop-color="#000000" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="560" y1="228" x2="880" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset=".4" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0v64" stroke="#8ff5c4" stroke-opacity=".05" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="tileShadow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="26" stdDeviation="30" flood-color="#8dff3c" flood-opacity=".28"/>
+    </filter>
+    <filter id="dotGlow" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- stage -->
+  <rect width="1408" height="768" rx="40" fill="url(#stage)"/>
+  <rect width="1408" height="768" rx="40" fill="url(#stageGlow)"/>
+  <rect width="1408" height="768" rx="40" fill="url(#grid)"/>
+  <rect x="1" y="1" width="1406" height="766" rx="39" stroke="#ffffff" stroke-opacity=".07"/>
+
+  <!-- ambient orbs -->
+  <circle cx="360" cy="330" r="150" fill="#bdff4a" fill-opacity=".05" filter="url(#soft)"/>
+  <circle cx="1064" cy="420" r="160" fill="#47dfa0" fill-opacity=".07" filter="url(#soft)"/>
+
+  <!-- floor light + podium shadow -->
+  <ellipse cx="704" cy="566" rx="340" ry="66" fill="url(#floorPool)"/>
+  <ellipse cx="704" cy="514" rx="210" ry="34" fill="url(#podium)"/>
+
+  <!-- halo behind tile -->
+  <ellipse cx="704" cy="352" rx="320" ry="260" fill="url(#limeAura)"/>
+
+  <!-- orbiting trails -->
+  <path d="M470 430c90 84 378 96 470-8" stroke="#bdff4a" stroke-opacity=".22" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 14"/>
+  <path d="M508 268c78-70 316-74 396 4" stroke="#47dfa0" stroke-opacity=".25" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 14"/>
+
+  <!-- accent dots -->
+  <g>
+    <circle cx="238" cy="176" r="20" fill="#bdff4a" fill-opacity=".35" filter="url(#dotGlow)"/>
+    <circle cx="238" cy="176" r="9" fill="#bdff4a"/>
+    <circle cx="1186" cy="556" r="18" fill="#47dfa0" fill-opacity=".4" filter="url(#dotGlow)"/>
+    <circle cx="1186" cy="556" r="8" fill="#47dfa0"/>
+    <circle cx="1108" cy="196" r="6" fill="#d7ff6e" fill-opacity=".8"/>
+    <circle cx="316" cy="546" r="5" fill="#47dfa0" fill-opacity=".7"/>
+    <circle cx="150" cy="418" r="4" fill="#bdff4a" fill-opacity=".5"/>
+    <circle cx="1268" cy="326" r="4" fill="#bdff4a" fill-opacity=".5"/>
+  </g>
+
+  <!-- floating check + heart chips -->
+  <g opacity=".9">
+    <rect x="386" y="212" width="72" height="72" rx="22" fill="#0f2a1d" stroke="#bdff4a" stroke-opacity=".35"/>
+    <path d="m410 250 12 12 22-24" stroke="#bdff4a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="956" y="394" width="72" height="72" rx="22" fill="#0f2a1d" stroke="#47dfa0" stroke-opacity=".4"/>
+    <path d="M992 444c-14-9-22-16-22-25a11 11 0 0 1 22-5 11 11 0 0 1 22 5c0 9-8 16-22 25Z" fill="#47dfa0"/>
+  </g>
+
+  <!-- order card stack behind tile -->
+  <g transform="rotate(-9 704 352)">
+    <rect x="586" y="238" width="236" height="236" rx="56" fill="#0f241a" fill-opacity=".85" stroke="#ffffff" stroke-opacity=".1"/>
+  </g>
+
+  <!-- main tile -->
+  <g filter="url(#tileShadow)">
+    <rect x="596" y="228" width="216" height="216" rx="58" fill="url(#tileFill)"/>
+    <rect x="596" y="228" width="216" height="216" rx="58" fill="url(#sheen)"/>
+    <rect x="597.5" y="229.5" width="213" height="213" rx="56.5" stroke="url(#tileRim)" stroke-width="3"/>
+  </g>
+
+  <!-- cart glyph -->
+  <path d="M644 282h20l26 112h104l28-80H678" stroke="#071510" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="702" cy="432" r="15" fill="#071510"/>
+  <circle cx="774" cy="432" r="15" fill="#071510"/>
+  <path d="m744 330 14 14 26-28" stroke="#071510" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M640 258c34-18 84-24 128-8" stroke="#ffffff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- baseline ticks -->
+  <g stroke="#8ff5c4" stroke-opacity=".18" stroke-width="2" stroke-linecap="round">
+    <path d="M120 660h56"/>
+    <path d="M196 660h28"/>
+    <path d="M1232 660h56"/>
+    <path d="M1184 660h28"/>
+  </g>
+</svg>

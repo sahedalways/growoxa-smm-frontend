@@ -27,6 +27,8 @@ function initPage() {
   initForms();
   initStepProgress(reduceMotion);
   initStepActive(reduceMotion);
+  initSpotlight(reduceMotion);
+  initUvButtons();
 
   const year = document.querySelector('#year');
   if (year) year.textContent = new Date().getFullYear();
@@ -892,6 +894,59 @@ function initStepProgress(reduceMotion) {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   update();
+}
+
+function initSpotlight(reduceMotion) {
+  if (reduceMotion) return;
+  const cards = [...document.querySelectorAll('#features .feature-card')];
+  if (!cards.length) return;
+  cards.forEach((card) => {
+    let resetTimer = 0;
+    card.addEventListener('pointermove', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') return;
+      window.clearTimeout(resetTimer);
+      const rect = card.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      card.style.setProperty('--mx', `${x.toFixed(1)}%`);
+      card.style.setProperty('--my', `${y.toFixed(1)}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      window.clearTimeout(resetTimer);
+      resetTimer = window.setTimeout(() => {
+        card.style.setProperty('--mx', '50%');
+        card.style.setProperty('--my', '50%');
+      }, 260);
+    });
+  });
+}
+
+function initUvButtons() {
+  if (window.matchMedia && !window.matchMedia('(hover: hover)').matches) return;
+  const buttons = [...document.querySelectorAll('.btn-primary')];
+  buttons.forEach((button) => {
+    if (button.dataset.uv || button.querySelector(':scope > .uv-inner')) return;
+    button.dataset.uv = '1';
+    button.classList.add('uv-btn');
+    const inner = document.createElement('span');
+    inner.className = 'uv-inner';
+    inner.setAttribute('aria-hidden', 'false');
+    while (button.firstChild) inner.append(button.firstChild);
+    inner.querySelectorAll('svg').forEach((icon) => icon.classList.add('uv-icon'));
+    button.append(inner);
+    const fold = document.createElement('span');
+    fold.className = 'uv-fold';
+    fold.setAttribute('aria-hidden', 'true');
+    const points = document.createElement('span');
+    points.className = 'uv-points';
+    points.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 10; i += 1) {
+      const point = document.createElement('span');
+      point.className = 'uv-point';
+      points.append(point);
+    }
+    button.append(fold, points);
+  });
 }
 
 function initStepActive(reduceMotion) {

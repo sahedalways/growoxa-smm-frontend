@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Achievement cards preview</title>
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { background: #07110d; margin: 0; padding: 40px; }
+  .mt-8 { margin-top: 32px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1100px; margin-inline: auto; }
+</style>
+</head>
+<body>
+  <div class="grid mt-8">
+    <article class="achievement-card premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-4 sm:p-5">
+      <div class="achievement-visual" aria-hidden="true"><img src="../assets/achievement-happy-customers.jpg" width="1408" height="768" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" /></div>
+      <p class="mt-5 px-1 text-lg font-bold tracking-[-.02em]"><span aria-hidden="true"><span class="count-value" data-target="32" data-decimals="0">32</span><span class="text-lime">k+</span></span> <span class="text-white">Happy Customers</span></p>
+      <p class="mt-2 px-1 text-xs leading-6 text-muted">Trusted by thousands of customers worldwide for fast and reliable social media growth.</p>
+    </article>
+    <article class="achievement-card premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-4 sm:p-5">
+      <div class="achievement-visual" aria-hidden="true"><img src="../assets/achievement-orders-completed.svg" width="1408" height="768" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" /></div>
+      <p class="mt-5 px-1 text-lg font-bold tracking-[-.02em]"><span aria-hidden="true"><span class="count-value" data-target="2.4" data-decimals="1">2.4</span><span class="text-lime">M+</span></span> <span class="text-white">Orders Completed</span></p>
+      <p class="mt-2 px-1 text-xs leading-6 text-muted">Millions of social media orders successfully delivered across multiple platforms.</p>
+    </article>
+    <article class="achievement-card premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-4 sm:p-5">
+      <div class="achievement-visual" aria-hidden="true"><span class="av-glow"></span><span class="av-dot av-dot-one"></span><span class="av-dot av-dot-two"></span><span class="av-tile"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c-4.5 4.7-4.5 12.3 0 17M12 3.5c4.5 4.7 4.5 12.3 0 17" stroke="currentColor" stroke-width="1.8"/></svg></span><span class="av-base"></span></div>
+      <p class="mt-5 px-1 text-lg font-bold tracking-[-.02em]"><span aria-hidden="true"><span class="count-value" data-target="1200" data-decimals="0">1,200</span><span class="text-lime">+</span></span> <span class="text-white">Services Live</span></p>
+      <p class="mt-2 px-1 text-xs leading-6 text-muted">Helping creators, businesses and brands grow on every major platform.</p>
+    </article>
+  </div>
+</body>
+</html>
