@@ -16,7 +16,6 @@ function initPage() {
   initReveal(reduceMotion);
   initCountUp(reduceMotion);
   initGhostText(reduceMotion);
-  initPaymentMap(reduceMotion);
   initMarquees();
   initToasts(reduceMotion);
   initPricing(reduceMotion);
@@ -956,12 +955,6 @@ function initGhostText(reduceMotion) {
   update();
 }
 
-function initPaymentMap(reduceMotion) {
-  const section = document.querySelector('#payments');
-  if (!section) return;
-  section.classList.add('is-map-ready');
-  if (reduceMotion) section.classList.add('is-static-motion');
-}
 
 function initMarquees() {
   const setHidden = () => document.body.classList.toggle('is-page-hidden', document.hidden);

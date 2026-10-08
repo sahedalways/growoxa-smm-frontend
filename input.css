@@ -249,8 +249,6 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 }
 
 /* Payment badges and low-noise utility buttons. */
-.payment-badge { display: inline-flex; min-width: 78px; height: 42px; align-items: center; justify-content: center; gap: .35rem; border: 1px solid rgba(255,255,255,.09); border-radius: 12px; background: #101e17; padding: 0 .8rem; color: #a6b3ab; font-size: 12px; font-weight: 700; letter-spacing: -.015em; opacity: .76; transition: transform var(--dur-250) var(--ease-out); }
-.payment-badge-visa { font-size: 14px; font-style: italic; font-weight: 900; letter-spacing: .05em; }
 
 /* Floating social-proof toast and back-to-top control. */
 .order-toast { position: fixed; z-index: 45; left: 1.25rem; bottom: 1.25rem; display: flex; width: min(360px, calc(100vw - 2.5rem)); align-items: flex-start; gap: .8rem; border: 1px solid rgba(71,223,160,.22); border-radius: 16px; background: rgba(12,25,18,.96); padding: 1rem 1rem 1rem .9rem; box-shadow: 0 18px 55px rgba(0,0,0,.4); opacity: 0; transform: translateY(12px); transition: opacity var(--dur-250) var(--ease-out), transform var(--dur-250) var(--ease-out); backdrop-filter: blur(16px); }
@@ -422,40 +420,20 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 /* Dotted world map, restrained location pulses and two opposite payment rows. */
 .payment-section { background: radial-gradient(ellipse at 72% 45%, rgba(71,223,160,.055), transparent 46%), linear-gradient(180deg, #07110d, #09150f 54%, #07110d); }
 .payment-section-glow { background: rgba(71,223,160,.12); filter: blur(110px); }
-.payment-map-wrap { min-width: 0; }
-.payment-map { isolation: isolate; }
-.payment-dot-map { overflow: visible; opacity: .76; filter: drop-shadow(0 0 12px rgba(71,223,160,.08)); }
-.payment-map-line { position: absolute; z-index: 1; height: 1px; border-top: 1px dashed rgba(71,223,160,.23); opacity: .55; transform-origin: left center; pointer-events: none; }
-.payment-map-line-one { top: 31%; left: 25%; width: 34%; transform: rotate(-7deg); }
-.payment-map-line-two { top: 37%; left: 54%; width: 23%; transform: rotate(16deg); }
-.payment-marker { --marker-x: 50%; --marker-y: 50%; position: absolute; z-index: 2; left: var(--marker-x); top: var(--marker-y); width: 8px; height: 8px; border: 1px solid rgba(189,255,74,.9); border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px rgba(189,255,74,.5); opacity: 0; transform: scale(.72); }
-.payment-marker::after { content: ""; position: absolute; inset: -5px; border: 1px solid rgba(189,255,74,.55); border-radius: 50%; opacity: 0; transform: scale(.55); }
-.is-map-ready .payment-marker { opacity: 1; animation: marker-breathe 2.8s ease-in-out infinite; }
-.is-map-ready .payment-marker::after { animation: marker-ring 2.8s ease-out infinite; }
-.payment-marker-two { animation-delay: .7s !important; }
-.payment-marker-three { animation-delay: 1.3s !important; }
-.payment-marker-four { animation-delay: 1.9s !important; }
-.payment-marker-two::after { animation-delay: .7s !important; }
-.payment-marker-three::after { animation-delay: 1.3s !important; }
-.payment-marker-four::after { animation-delay: 1.9s !important; }
-@keyframes marker-breathe { 0%,100% { opacity: .7; transform: scale(.82); } 50% { opacity: 1; transform: scale(1); } }
-@keyframes marker-ring { 0% { opacity: .72; transform: scale(.55); } 100% { opacity: 0; transform: scale(1.8); } }
-.payment-map-badge { position: absolute; z-index: 3; display: inline-flex; min-height: 27px; align-items: center; justify-content: center; border: 1px solid rgba(71,223,160,.18); border-radius: 9px; background: rgba(9,23,15,.85); padding: .35rem .55rem; color: #b3c7bb; font-size: 10px; font-weight: 700; letter-spacing: .02em; box-shadow: 0 8px 24px rgba(0,0,0,.2); backdrop-filter: blur(8px); }
-.payment-map-badge-one { top: 22%; left: 13%; }
-.payment-map-badge-two { top: 13%; left: 48%; color: #d8e0db; }
-.payment-map-badge-three { top: 51%; right: 11%; }
-.payment-map-badge-four { bottom: 9%; left: 61%; }
-.payment-marquees { overflow: hidden; }
-.payment-marquee { display: grid; gap: .45rem; overflow: hidden; }
-.payment-marquee-row { min-width: 0; overflow: hidden; border-block: 1px solid rgba(255,255,255,.035); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-.payment-marquee-track { display: flex; width: max-content; will-change: transform; }
-.payment-track-forward { animation: payment-forward 42s linear infinite; }
-.payment-track-reverse { animation: payment-reverse 50s linear infinite; }
-.payment-marquee-group { display: flex; flex: 0 0 auto; align-items: center; gap: .8rem; padding: .45rem .8rem .45rem 0; }
-.payment-badge { opacity: .72; color: #a6b3ab; transition: transform var(--dur-250) var(--ease-out), opacity var(--dur-150) ease; }
-.payment-marquee:hover .payment-marquee-track, .payment-marquee:focus-within .payment-marquee-track { animation-play-state: paused; }
-@keyframes payment-forward { to { transform: translateX(-50%); } }
-@keyframes payment-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+@keyframes review-scroll-left { to { transform: translateX(-50%); } }
 
 /* Desktop dual review ribbon. The mobile/tablet carousel remains intact below lg. */
 .review-marquee-pair { min-width: 0; overflow: hidden; }
@@ -493,33 +471,29 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 body.is-page-hidden .activity-track,
 
 @media (max-width: 639px) {
-  .payment-map { aspect-ratio: 1.55 / 1; }
-  .payment-map-badge { font-size: 9px; }
+  
+  
   .marquee-review-card { width: 285px; }
   .footer-wordmark { top: .8rem; }
 }
 @media (min-width: 640px) and (max-width: 767px) {
-  .payment-map { max-width: 570px; }
+  
 }
 @media (prefers-reduced-motion: reduce) {
   body.intro-run .hero-intro-item, body.intro-run .site-header .brand-mark { animation: none !important; opacity: 1 !important; transform: none !important; }
   .btn-primary::after { display: none !important; }
-  .payment-marquee-row, .review-marquee-row { overflow-x: auto; mask-image: none; scrollbar-width: thin; }
-  .payment-marquee-group[aria-hidden="true"], .review-marquee-group[aria-hidden="true"] { display: none; }
+  .review-marquee-row { overflow-x: auto; mask-image: none; scrollbar-width: thin; }
+  .review-marquee-group[aria-hidden="true"] { display: none; }
   .ghost-heading { transform: none !important; }
   .premium-card::before, .premium-card::after { transition: none !important; }
   .odometer-wheel { transition: none !important; }
 }
 
-.payment-marquee-row:focus-visible, .review-marquee-row:focus-visible { outline: 2px solid var(--lime); outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) {
   .btn-primary:active, .btn-secondary:active { filter: none; }
-  .payment-marker, .payment-marker::after { animation: none !important; }
-  #payments.is-static-motion .payment-marker { opacity: .85; transform: none; }
+  
+  
 }
-
-/* The image drifts by a few pixels; the surrounding orbit layer remains decorative. */
-.hero-visual-image { translate: 0 0; animation: hero-visual-float 6.8s ease-in-out infinite; }
 @keyframes hero-visual-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -5px; } }
 body.is-page-hidden .hero-visual-image { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
@@ -589,3 +563,5 @@ body.is-page-hidden .hero-badge-bar, body.is-page-hidden .hero-badge-signal { an
 }
 body.is-page-hidden .service-panel-art-fade { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) { .service-panel-art-fade { animation: none !important; } }
+
+/* ---- Payment methods visual ---- */

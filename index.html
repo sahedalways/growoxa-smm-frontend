@@ -294,51 +294,7 @@
                 <p class="section-copy">Choose a method that suits your workflow. Available options and processing times can vary by region.</p>
                 <p class="mt-5 text-[11px] leading-5 text-slate-400">Payment labels shown as design examples; confirm supported providers before launch.</p>
               </div>
-              <div class="payment-map-wrap relative" data-parallax-scope>
-                <div class="payment-map relative mx-auto aspect-[1.9/1] w-full max-w-[700px] overflow-hidden" aria-hidden="true">
-                  <svg class="payment-dot-map absolute inset-0 h-full w-full" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid meet" focusable="false">
-                    <defs>
-                      <pattern id="payment-dot-pattern" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2.2" cy="2.2" r="1.65" fill="#8ce9ba"/></pattern>
-                      <mask id="payment-land-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="420">
-                        <rect width="800" height="420" fill="black"/>
-                        <path d="M83 104 110 77l45-12 30 15 12 24 31 12 10 29-23 21-7 31-22 13-10 39-27-8-5-30-22-17-5-28-27-18-14-21-25-8-8-15 14-20-13-20Z" fill="white"/>
-                        <path d="m235 234 27 9 22 24-3 31-18 26-3 30-18 33-17-17 5-28-17-31 3-27-12-18 14-32Z" fill="white"/>
-                        <path d="m353 98 24-25 40 2 16 15 34-9 25 18 43-3 27 21 31-6 29 18 32 6 24 20-4 18-40 2-14 18-31-4-18 19-26-2-16 24-18 5-8 31-19 12-18-17-7-31-16-12-7-33-19-13-12-30-16-13-19 2-15-27-24 12-17-10-20 10-27-14-25 5-11-17 21-11Z" fill="white"/>
-                        <path d="m402 207 32-18 37 7 22 20 10 32-14 29-3 33-20 37-23 25-21-6-11-29-16-24 8-25-17-20 6-29-15-22 25-10Z" fill="white"/>
-                        <path d="m578 284 27-15 42 8 32 21 8 25-24 18-42-7-27-19-26-9 10-22Z" fill="white"/>
-                        <path d="m674 112 27-9 25 14 13 22-17 16-31-6-19-16 2-21Z" fill="white"/>
-                        <path d="m325 130 12-7 10 8-5 10-14 2-3-13Z" fill="white"/>
-                      </mask>
-                    </defs>
-                    <rect width="800" height="420" fill="url(#payment-dot-pattern)" mask="url(#payment-land-mask)" opacity=".82"/>
-                  </svg>
-                  <span class="payment-map-line payment-map-line-one"></span><span class="payment-map-line payment-map-line-two"></span>
-                  <span class="payment-marker payment-marker-one" style="--marker-x:24%;--marker-y:35%"></span>
-                  <span class="payment-marker payment-marker-two" style="--marker-x:52%;--marker-y:31%"></span>
-                  <span class="payment-marker payment-marker-three" style="--marker-x:69%;--marker-y:56%"></span>
-                  <span class="payment-marker payment-marker-four" style="--marker-x:80%;--marker-y:44%"></span>
-                  <span class="payment-map-badge payment-map-badge-one" data-depth="0.22">bKash</span>
-                  <span class="payment-map-badge payment-map-badge-two" data-depth="0.35">VISA</span>
-                  <span class="payment-map-badge payment-map-badge-three" data-depth="0.28">Nagad</span>
-                  <span class="payment-map-badge payment-map-badge-four" data-depth="0.18">USDT</span>
-                </div>
-              </div>
-            </div>
-            <div class="payment-marquees mt-7">
-              <div class="payment-marquee" role="group" aria-label="Example payment options">
-                <div class="payment-marquee-row" role="group" tabindex="0" aria-label="Payment options, first row">
-                  <div class="payment-marquee-track payment-track-forward">
-                    <div class="payment-marquee-group"><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span><span class="payment-badge payment-badge-visa">VISA</span><span class="payment-badge">Mastercard</span><span class="payment-badge">USDT</span><span class="payment-badge">Bank transfer</span><span class="payment-badge">Wallet</span></div>
-                    <div class="payment-marquee-group" aria-hidden="true"><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span><span class="payment-badge payment-badge-visa">VISA</span><span class="payment-badge">Mastercard</span><span class="payment-badge">USDT</span><span class="payment-badge">Bank transfer</span><span class="payment-badge">Wallet</span></div>
-                  </div>
-                </div>
-                <div class="payment-marquee-row" role="group" tabindex="0" aria-label="Payment options, second row">
-                  <div class="payment-marquee-track payment-track-reverse">
-                    <div class="payment-marquee-group"><span class="payment-badge">Card</span><span class="payment-badge">Mobile pay</span><span class="payment-badge">Local bank</span><span class="payment-badge">International transfer</span><span class="payment-badge">Digital wallet</span><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span></div>
-                    <div class="payment-marquee-group" aria-hidden="true"><span class="payment-badge">Card</span><span class="payment-badge">Mobile pay</span><span class="payment-badge">Local bank</span><span class="payment-badge">International transfer</span><span class="payment-badge">Digital wallet</span><span class="payment-badge">bKash</span><span class="payment-badge">Nagad</span></div>
-                  </div>
-                </div>
-              </div>
+              <img class="mx-auto block w-full max-w-[700px] object-contain" src="./assets/payment-methods-showcase.png" width="1400" height="700" alt="Illustration of supported payment methods: bKash, Nagad, VISA, Mastercard, American Express, PayPal, Stripe, Apple Pay and UPI." loading="lazy" decoding="async" />
             </div>
           </div>
         </section>
