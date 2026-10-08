@@ -110,7 +110,7 @@ body::before {
 .nav-link[aria-current="location"]::after { width: 16px; }
 .mobile-menu .nav-link::after { display: none; }
 .mobile-menu .nav-link[aria-current="location"] { background: rgba(71,223,160,.08); color: var(--lime); }
-.eyebrow-line { display: flex; align-items: center; gap: .7rem; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .17em; line-height: 1.4; text-transform: uppercase; }
+.eyebrow-line { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .17em; line-height: 1.4; text-transform: uppercase; }
 .section-title { letter-spacing: -.052em; }
 .section-copy { color: #a0b0a7; }
 .hand-underline { position: relative; display: inline-block; color: var(--lime); white-space: nowrap; }
@@ -200,7 +200,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 .faq-answer > div { overflow: hidden; }
 .faq-chevron { transition: transform var(--dur-250) var(--ease-out), color var(--dur-250) var(--ease-out); }
 .faq-item[data-open="true"] .faq-chevron { transform: rotate(45deg); color: var(--lime); }
-.review-carousel { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.review-carousel { display: flex; gap: 1rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0; overflow-anchor: none; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .review-carousel::-webkit-scrollbar { display: none; }
 .review-card { flex: 0 0 88%; min-width: 0; scroll-snap-align: start; }
 .review-platform { display: inline-flex; align-items: center; border: 1px solid rgba(71,223,160,.2); border-radius: 999px; background: rgba(71,223,160,.06); padding: .3rem .55rem; color: #a7e8c9; font-size: 11px; font-weight: 600; }
@@ -398,9 +398,9 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 }
 @media (max-width: 520px) {
   .service-picker-tab { min-height: 50px; padding-inline: .5rem; }
-  .service-panel-header { min-height: 112px; align-items: flex-start; }
-  .service-panel-copy-block { padding-right: 5.25rem; }
-  .service-panel-graphic { position: absolute; top: .05rem; right: -.45rem; width: 88px; height: 72px; opacity: .4; }
+  .service-panel-header { min-height: 0; flex-direction: column; align-items: stretch; gap: 1rem; }
+  .service-panel-copy-block { padding-right: 0; }
+  .service-panel-graphic { position: relative; top: auto; right: auto; width: 100%; height: 190px; flex: none; margin-right: 0; opacity: 1; }
   .service-panel-title-row { gap: .55rem; }
   .service-panel-icon { width: 36px; height: 36px; flex-basis: 36px; border-radius: 11px; }
   .service-panel-rates { grid-template-columns: 1fr; }

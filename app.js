@@ -142,7 +142,6 @@ function initReveal(reduceMotion) {
     ['.service-picker-tabs', '.service-picker-tab'],
     ['#features .grid', '.feature-card'],
     ['#step-timeline', '.step-card'],
-    ['#review-carousel', '.review-card'],
     ['#blog .grid', '.soft-card'],
   ];
   const targets = new Set(document.querySelectorAll([
@@ -152,7 +151,7 @@ function initReveal(reduceMotion) {
     '#features .section-copy', '#features .feature-card', '#how-it-works .eyebrow-line', '#how-it-works .section-title',
     '#how-it-works .section-copy', '#how-it-works .step-card', '#pricing .eyebrow-line', '#pricing .section-title',
     '#pricing .section-copy', '#pricing .calc-card', '#pricing .pricing-row', '#api .section-title', '#api .api-frame',
-    '#reviews .eyebrow-line', '#reviews .section-title', '#reviews .review-card', '#blog .eyebrow-line',
+    '#reviews .eyebrow-line', '#reviews .section-title', '#blog .eyebrow-line',
     '#blog .section-title', '#blog .soft-card', '#faq .eyebrow-line', '#faq .section-title', '#faq .faq-item',
     '#signup .cta-surface'
   ].join(',')));
@@ -679,6 +678,17 @@ function initCarousel(reduceMotion) {
     if (event.key === 'ArrowRight') { event.preventDefault(); goTo(activeIndex + 1); }
     if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(activeIndex - 1); }
   });
+
+  // Keep the first card flush on load: late layout shifts (fonts/images) can
+  // nudge the scroller before the user ever touches it.
+  let userScrolled = false;
+  carousel.addEventListener('pointerdown', () => { userScrolled = true; }, { passive: true });
+  carousel.addEventListener('wheel', () => { userScrolled = true; }, { passive: true });
+  const resetStart = () => {
+    if (!userScrolled && carousel.scrollLeft > 0) carousel.scrollTo({ left: 0, behavior: 'auto' });
+  };
+  window.addEventListener('load', resetStart, { once: true });
+  if (document.fonts?.ready) document.fonts.ready.then(resetStart).catch(() => {});
 }
 
 function initAccountModal() {
