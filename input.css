@@ -38,7 +38,7 @@ a { color: inherit; text-decoration: none; }
 .brand-mark { background: linear-gradient(145deg, #d0ff79 5%, #79eac0 100%); box-shadow: 0 4px 18px rgba(189,255,74,.19); }
 .hero-grid { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 68px 68px; mask-image: linear-gradient(to bottom, rgba(0,0,0,.52), transparent 84%); }
 .hero-orb { filter: blur(95px); background: rgba(47, 205, 129, .17); }
-.hero-visual-image { background: linear-gradient(145deg, rgba(18, 35, 25, .96), rgba(8, 19, 14, .96)); box-shadow: 0 35px 100px rgba(0,0,0,.4), 0 0 70px rgba(52, 203, 129,.07); }
+
 .dashboard-graph { background: linear-gradient(180deg, rgba(71,223,160,.16), rgba(71,223,160,0)); }
 .activity-marquee { mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
 .activity-track { animation: ticker 35s linear infinite; width: max-content; }
@@ -138,7 +138,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 .hero-sticker { animation: sticker-arrive 650ms var(--ease-out) both; }
 @keyframes sticker-arrive { from { opacity: 0; transform: translateY(8px) rotate(-1deg); } to { opacity: 1; transform: rotate(-3deg); } }
 .hero-visual-stage { perspective: 1200px; transform-style: preserve-3d; }
-.hero-visual-image { transform-style: preserve-3d; transition: transform var(--dur-250) var(--ease-out); will-change: transform; }
+
 .scroll-hint { animation: scroll-hint 2s ease-in-out infinite; }
 .scroll-hint.is-hidden { opacity: 0; pointer-events: none; animation: none; }
 .scroll-mouse span { animation: mouse-wheel 1.4s ease-in-out infinite; }
@@ -352,7 +352,7 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 .service-panel-title-row { display: flex; align-items: center; gap: .8rem; margin-top: .75rem; }
 .service-panel-icon { display: inline-grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border: 1px solid rgba(189,255,74,.22); border-radius: 13px; background: linear-gradient(145deg,rgba(189,255,74,.12),rgba(71,223,160,.07)); color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: -.02em; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
 .service-panel-graphic { position: relative; z-index: 0; width: clamp(300px, 42vw, 620px); height: clamp(200px, 28vw, 380px); flex: 0 0 clamp(300px, 42vw, 620px); margin-right: -.35rem; border-radius: 14px; overflow: hidden; opacity: .95; }
-.service-panel-graphic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 53%; }
+.service-panel-graphic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
 .service-chart { display: block; width: 100%; height: 100%; overflow: visible; }
 .service-chart-grid { stroke: rgba(181,220,194,.09); stroke-width: 1; }
 .service-chart-area { opacity: .8; }
@@ -576,3 +576,16 @@ body.is-page-hidden .hero-badge-bar, body.is-page-hidden .hero-badge-signal { an
 
 /* ---- Hero mascot (supplied cutout) ---- */
 .hero-mascot { background: radial-gradient(120% 90% at 50% 6%, rgba(71,223,160,.15), transparent 62%), linear-gradient(158deg, #10241a 0%, #0a1a12 54%, #07120e 100%); filter: saturate(1.02) contrast(1.02); }
+
+/* ---- Spotlight panel artwork (per-platform cutouts) ---- */
+.service-panel-art-fade {
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: panel-art-in .72s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes panel-art-in {
+  from { opacity: 0; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+body.is-page-hidden .service-panel-art-fade { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { .service-panel-art-fade { animation: none !important; } }

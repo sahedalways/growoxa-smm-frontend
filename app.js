@@ -979,21 +979,28 @@ function initServicePicker(reduceMotion) {
   const category = picker.querySelector('#service-picker-category');
   const panelIcon = picker.querySelector('#service-picker-icon');
   const linkLabel = picker.querySelector('#service-picker-link-label');
-  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !linkLabel) return;
+  const panelImage = picker.querySelector('#service-picker-image');
+  const defaultImage = './assets/pulsegrow-platform-showcase.png';
+  if (panelImage) {
+    panelImage.addEventListener('error', () => {
+      if (!panelImage.src.endsWith(defaultImage)) panelImage.src = defaultImage;
+    });
+  }
+  if (!tabs.length || !panel || !title || !copy || !category || !panelIcon || !linkLabel || !panelImage) return;
 
   const catalog = {
-    youtube: { title: 'YouTube services', copy: 'Compare example options for channels, videos and engagement. Every order includes a clear start estimate, live status tracking and a listed refill window, so you can plan uploads, campaigns and launches with confidence before you spend.', category: 'Video', mark: 'YT', image: './assets/pulsegrow-platform-showcase.png', items: [['Subscribers', '$0.32'], ['Views', '$0.44'], ['Likes', '$0.60']] },
-    facebook: { title: 'Facebook services', copy: 'Browse example options for pages, posts and video content. Each service lists its rate, minimum order and delivery estimate up front, so it is easy to match the right boost to your growth goals and budget.', category: 'Social', mark: 'f', image: './assets/facebook-platform-showcase.png', items: [['Followers', '$0.24'], ['Page likes', '$0.29'], ['Post reach', '$0.18']] },
-    instagram: { title: 'Instagram services', copy: 'Explore example options for profiles, posts, stories and engagement. Mix follower growth, likes, views and story reach in one order, and track every change from your dashboard in real time.', category: 'Social', mark: 'IG', image: './assets/pulsegrow-platform-showcase.png', items: [['Followers', '$1.20'], ['Likes', '$0.19'], ['Views', '$0.33']] },
-    tiktok: { title: 'TikTok services', copy: 'Explore example options for profiles, short videos and engagement. Push new uploads, seasonal campaigns or creator collaborations with predictable pacing and a refill window shown before checkout.', category: 'Video', mark: 'TT', image: './assets/pulsegrow-platform-showcase.png', items: [['Views', '$0.21'], ['Followers', '$0.27'], ['Likes', '$0.38']] },
-    telegram: { title: 'Telegram services', copy: 'See example options for channels, members and post reach. Build a steady audience base for announcements, community posts and launches, with clear rates and delivery windows listed for every option.', category: 'Channels', mark: 'TG', image: './assets/pulsegrow-platform-showcase.png', items: [['Members', '$0.29'], ['Post views', '$0.42'], ['Reactions', '$0.55']] },
-    x: { title: 'X / Twitter services', copy: 'Review example options for audience and post engagement. Grow your following, amplify threads and keep timelines active with services that show their minimums, rates and expected delivery speed.', category: 'Social', mark: 'X', image: './assets/pulsegrow-platform-showcase.png', items: [['Followers', '$0.38'], ['Likes', '$0.24'], ['Reposts', '$0.31']] },
-    linkedin: { title: 'LinkedIn services', copy: 'Browse example options for profiles, pages and professional posts. Add steady profile views, page followers and reactions to strengthen your presence with networks and clients on a budget you control.', category: 'Professional', mark: 'in', image: './assets/pulsegrow-platform-showcase.png', items: [['Followers', '$0.46'], ['Page views', '$0.38'], ['Reactions', '$0.28']] },
-    discord: { title: 'Discord services', copy: 'Explore example options for community and server engagement. Welcome new members, keep channels active and grow server visibility with packages that list exact rates and start estimates before you order.', category: 'Community', mark: 'DS', image: './assets/pulsegrow-platform-showcase.png', items: [['Members', '$0.55'], ['Server joins', '$0.65'], ['Reactions', '$0.32']] },
-    spotify: { title: 'Spotify services', copy: 'Compare example options for tracks, listeners and artist profiles. Give new releases a strong first-week push and grow your monthly audience with rates, minimums and delivery windows shown up front.', category: 'Audio', mark: '♪', image: './assets/pulsegrow-platform-showcase.png', items: [['Plays', '$0.75'], ['Followers', '$0.45'], ['Listeners', '$1.20']] },
-    twitch: { title: 'Twitch services', copy: 'Browse example options for channels, streams and live content. Lure new watchers into premieres and live sessions with delivery estimates and refill policies listed clearly before purchase.', category: 'Streaming', mark: 'TW', image: './assets/pulsegrow-platform-showcase.png', items: [['Followers', '$0.62'], ['Views', '$0.88'], ['Live views', '$0.92']] },
-    soundcloud: { title: 'SoundCloud services', copy: 'Explore example options for audio plays, profiles and engagement. Increase plays, saves and followers for tracks and albums with steady delivery and transparent per-1k rates on every option.', category: 'Audio', mark: 'SC', image: './assets/pulsegrow-platform-showcase.png', items: [['Plays', '$0.41'], ['Followers', '$0.52'], ['Likes', '$0.37']] },
-    traffic: { title: 'Website traffic services', copy: 'Review example options for visits, audience reach and referrals. Send targeted traffic to landing pages, stores or campaigns and follow every hit from your dashboard with clear start estimates.', category: 'Traffic', mark: '↗', image: './assets/pulsegrow-platform-showcase.png', items: [['Visits', '$0.12'], ['Targeted visits', '$0.25'], ['Referrals', '$0.36']] },
+    youtube: { image: './assets/youtube-platform-showcase.png', title: 'YouTube services', copy: 'Compare example options for channels, videos and engagement. Every order includes a clear start estimate, live status tracking and a listed refill window, so you can plan uploads, campaigns and launches with confidence before you spend.', category: 'Video', mark: 'YT', items: [['Subscribers', '$0.32'], ['Views', '$0.44'], ['Likes', '$0.60']] },
+    facebook: { image: './assets/facebook-platform-showcase.png', title: 'Facebook services', copy: 'Browse example options for pages, posts and video content. Each service lists its rate, minimum order and delivery estimate up front, so it is easy to match the right boost to your growth goals and budget.', category: 'Social', mark: 'f', items: [['Followers', '$0.24'], ['Page likes', '$0.29'], ['Post reach', '$0.18']] },
+    instagram: { image: './assets/Gemini_Generated_Image_dogsjndogsjndogs-removebg-preview.png', title: 'Instagram services', copy: 'Explore example options for profiles, posts, stories and engagement. Mix follower growth, likes, views and story reach in one order, and track every change from your dashboard in real time.', category: 'Social', mark: 'IG', items: [['Followers', '$1.20'], ['Likes', '$0.19'], ['Views', '$0.33']] },
+    tiktok: { image: './assets/Gemini_Generated_Image_lsz714lsz714lsz7-Photoroom.png', title: 'TikTok services', copy: 'Explore example options for profiles, short videos and engagement. Push new uploads, seasonal campaigns or creator collaborations with predictable pacing and a refill window shown before checkout.', category: 'Video', mark: 'TT', items: [['Views', '$0.21'], ['Followers', '$0.27'], ['Likes', '$0.38']] },
+    telegram: { image: './assets/Gemini_Generated_Image_by4syqby4syqby4s-Photoroom.png', title: 'Telegram services', copy: 'See example options for channels, members and post reach. Build a steady audience base for announcements, community posts and launches, with clear rates and delivery windows listed for every option.', category: 'Channels', mark: 'TG', items: [['Members', '$0.29'], ['Post views', '$0.42'], ['Reactions', '$0.55']] },
+    x: { image: './assets/x-platform-showcase.png', title: 'X / Twitter services', copy: 'Review example options for audience and post engagement. Grow your following, amplify threads and keep timelines active with services that show their minimums, rates and expected delivery speed.', category: 'Social', mark: 'X', items: [['Followers', '$0.38'], ['Likes', '$0.24'], ['Reposts', '$0.31']] },
+    linkedin: { image: './assets/linkedin-platform-showcase.png', title: 'LinkedIn services', copy: 'Browse example options for profiles, pages and professional posts. Add steady profile views, page followers and reactions to strengthen your presence with networks and clients on a budget you control.', category: 'Professional', mark: 'in', items: [['Followers', '$0.46'], ['Page views', '$0.38'], ['Reactions', '$0.28']] },
+    discord: { image: './assets/discord-platform-showcase.png', title: 'Discord services', copy: 'Explore example options for community and server engagement. Welcome new members, keep channels active and grow server visibility with packages that list exact rates and start estimates before you order.', category: 'Community', mark: 'DS', items: [['Members', '$0.55'], ['Server joins', '$0.65'], ['Reactions', '$0.32']] },
+    spotify: { image: './assets/spotify-platform-showcase.png', title: 'Spotify services', copy: 'Compare example options for tracks, listeners and artist profiles. Give new releases a strong first-week push and grow your monthly audience with rates, minimums and delivery windows shown up front.', category: 'Audio', mark: '♪', items: [['Plays', '$0.75'], ['Followers', '$0.45'], ['Listeners', '$1.20']] },
+    twitch: { image: './assets/twitch-platform-showcase.png', title: 'Twitch services', copy: 'Browse example options for channels, streams and live content. Lure new watchers into premieres and live sessions with delivery estimates and refill policies listed clearly before purchase.', category: 'Streaming', mark: 'TW', items: [['Followers', '$0.62'], ['Views', '$0.88'], ['Live views', '$0.92']] },
+    soundcloud: { image: './assets/soundcloud-platform-showcase.png', title: 'SoundCloud services', copy: 'Explore example options for audio plays, profiles and engagement. Increase plays, saves and followers for tracks and albums with steady delivery and transparent per-1k rates on every option.', category: 'Audio', mark: 'SC', items: [['Plays', '$0.41'], ['Followers', '$0.52'], ['Likes', '$0.37']] },
+    traffic: { image: './assets/traffic-platform-showcase.png', title: 'Website traffic services', copy: 'Review example options for visits, audience reach and referrals. Send targeted traffic to landing pages, stores or campaigns and follow every hit from your dashboard with clear start estimates.', category: 'Traffic', mark: '↗', items: [['Visits', '$0.12'], ['Targeted visits', '$0.25'], ['Referrals', '$0.36']] },
   };
 
   let panelMotionFrame = 0;
@@ -1002,6 +1009,25 @@ function initServicePicker(reduceMotion) {
     window.cancelAnimationFrame(panelMotionFrame);
     if (reduceMotion) return;
     panelMotionFrame = window.requestAnimationFrame(() => panel.classList.add('is-updating'));
+  };
+
+  const replayPanelArt = () => {
+    if (!panelImage) return;
+    panelImage.classList.remove('service-panel-art-fade');
+    void panelImage.offsetWidth;
+    panelImage.classList.add('service-panel-art-fade');
+  };
+
+  const setPanelImage = (src) => {
+    if (!panelImage || !src) return;
+    if (panelImage.getAttribute('src') === src) {
+      replayPanelArt();
+      return;
+    }
+    const apply = () => { panelImage.src = src; };
+    if (panelImage.complete && panelImage.naturalWidth) apply();
+    else panelImage.addEventListener('load', apply, { once: true });
+    replayPanelArt();
   };
 
   const select = (tab, focus = false) => {
@@ -1022,6 +1048,7 @@ function initServicePicker(reduceMotion) {
     panelIcon.textContent = service.mark;
     const platformName = tab.querySelector('.service-picker-tab-name')?.textContent.trim() || key;
     linkLabel.textContent = `View ${platformName} services`;
+    setPanelImage(service.image || defaultImage);
     refreshPanelMotion();
     if (focus) tab.focus();
   };
