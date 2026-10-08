@@ -370,7 +370,7 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 .service-picker-panel::before { position: absolute; top: -105px; right: -70px; width: 290px; height: 210px; border-radius: 50%; background: rgba(71,223,160,.055); content: ""; filter: blur(54px); pointer-events: none; }
 .service-picker-panel::after { position: absolute; top: 0; right: 8%; width: 24%; height: 1px; background: linear-gradient(90deg,transparent,rgba(189,255,74,.42),transparent); content: ""; pointer-events: none; }
 .service-panel-content { position: relative; z-index: 1; }
-.service-panel-header { position: relative; display: flex; min-height: 112px; align-items: center; justify-content: space-between; gap: 1rem; }
+.service-panel-header { position: relative; display: flex; min-height: 112px; align-items: flex-start; justify-content: space-between; gap: 1.5rem; }
 .service-panel-copy-block { position: relative; z-index: 1; min-width: 0; flex: 1 1 auto; }
 .service-panel-kicker { display: flex; align-items: center; gap: .4rem; color: #9ab8a6; font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
 .service-panel-kicker-dot { width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px rgba(189,255,74,.35); }
