@@ -24,7 +24,7 @@ a { color: inherit; text-decoration: none; }
   .site-container { @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10; }
   .section-space { @apply py-20 sm:py-24 lg:py-28; }
   .section-kicker { @apply mb-4 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-mint/[0.07] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[.18em] text-mint; }
-  .section-title { @apply max-w-3xl text-3xl font-semibold leading-[1.12] tracking-[-.045em] text-white sm:text-4xl lg:text-[3.3rem]; }
+  .section-title { @apply max-w-3xl text-3xl font-semibold leading-[1.24] tracking-[-.045em] text-white sm:text-4xl lg:text-[3.3rem]; }
   .section-copy { @apply mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base; }
   .btn-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-lime px-5 text-sm font-bold text-[#09120d] shadow-[0_8px_30px_rgba(189,255,74,.13)] transition duration-200 focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night; }
   .btn-secondary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] px-5 text-sm font-semibold text-white transition duration-200 focus:outline-none focus:ring-2 focus:ring-mint/60 focus:ring-offset-2 focus:ring-offset-night; }
