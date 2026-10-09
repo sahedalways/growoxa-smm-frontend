@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="description" content="Practical playbooks, campaign planning tips and clear metrics to help you make your next move with confidence." />
+    <link rel="canonical" href="https://luminous-fudge-d9f701.netlify.app/blog/" />
+    <meta property="og:title" content="Blog | PulseGrow: Playbooks, guides and insights" />
+    <meta property="og:description" content="Practical playbooks, campaign planning tips and clear metrics to help you make your next move with confidence." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://luminous-fudge-d9f701.netlify.app/blog/" />
+    <meta property="og:image" content="https://luminous-fudge-d9f701.netlify.app/assets/blog/og-blog.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <title>Blog | PulseGrow: Playbooks, guides and insights</title>
+    <link rel="stylesheet" href="../styles.css?v=20261009-pages" />
+  </head>
+  <body class="bg-night font-sans text-white antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-lime focus:px-4 focus:py-3 focus:font-bold focus:text-night">Skip to content</a>
+    <div class="min-h-screen overflow-x-clip">
+      <!-- Navigation: shared home-page component, with Blog active. -->
+      <header class="site-header sticky top-0 z-50">
+        <nav class="nav-inner site-container flex items-center justify-between" aria-label="Main navigation">
+          <a href="/#home" class="flex items-center gap-2.5" aria-label="PulseGrow home">
+            <span class="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-[#07110d]">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9M5 5.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5.5h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+            </span>
+            <span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span>
+          </a>
+          <div class="hidden items-center gap-8 text-[13px] font-medium text-slate-300 md:flex">
+            <a class="nav-link transition" href="/#home">Home</a>
+            <a class="nav-link transition" href="/#features">Why Us</a>
+            <a class="nav-link transition" href="/about/">About</a>
+            <a class="nav-link transition" href="/#services">Services</a>
+            <a class="nav-link transition" href="/#how-it-works">How It Works</a>
+            <a class="nav-link transition" href="/blog/" aria-current="location">Blog</a>
+            <a class="nav-link transition" href="/#reviews">Reviews</a>
+            <a class="nav-link transition" href="/#faq">FAQ</a>
+            <a class="nav-link transition" href="/contact/">Contact</a>
+          </div>
+          <div class="hidden items-center gap-3 md:flex">
+            <a href="/login/" class="px-3 py-2 text-[13px] font-semibold text-slate-200 transition">Log in</a>
+            <a href="/register/" class="btn-primary min-h-10 rounded-lg px-4 text-[13px]">Sign up <span aria-hidden="true">↗</span></a>
+          </div>
+          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu site-container pb-4 md:hidden" hidden>
+          <div class="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#home">Home</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#features">Why Us</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/about/">About</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#services">Services</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#how-it-works">How It Works</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/blog/" aria-current="location">Blog</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#reviews">Reviews</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#faq">FAQ</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/contact/">Contact</a>
+            <div class="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+              <a href="/login/" class="btn-secondary min-h-10 rounded-lg px-3 text-xs">Log in</a>
+              <a href="/register/" class="btn-primary min-h-10 rounded-lg px-3 text-xs">Sign up <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <!-- Hero -->
+        <section id="blog-hero" class="section-divider relative isolate overflow-hidden bg-hero-radial" aria-labelledby="blog-title">
+          <img class="about-hero-mesh" src="../assets/pulsegrow-blog-hero-bg.png" width="1600" height="900" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+          <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(90deg,#07110d 18%,rgba(7,17,13,.82) 42%,rgba(7,17,13,.25) 68%,rgba(7,17,13,.45) 100%)" aria-hidden="true"></div>
+          <div class="hero-grid pointer-events-none absolute inset-0"></div>
+          <div class="site-container relative py-16 sm:py-20 lg:py-24">
+            <div class="relative z-10 max-w-[620px]">
+              <p data-intro-order="1" class="hero-intro-item eyebrow-line mb-5"><span class="eyebrow-anim" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M2 15.5h14" stroke="#47dfa0" stroke-width="1" stroke-linecap="round" opacity=".5"/><rect class="hero-badge-bar hero-badge-bar-one" x="3" y="10" width="2.6" height="4.5" rx=".9" fill="#bdff4a"/><rect class="hero-badge-bar hero-badge-bar-two" x="7.2" y="7.5" width="2.6" height="7" rx=".9" fill="#47dfa0"/><rect class="hero-badge-bar hero-badge-bar-three" x="11.4" y="5" width="2.6" height="9.5" rx=".9" fill="#bdff4a" opacity=".7"/></svg></span><span class="h-px w-8 bg-mint/40"></span><span>JOURNAL</span></p>
+              <h1 id="blog-title" data-intro-order="2" class="hero-intro-item max-w-[650px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.25rem]">Ideas for your <span class="text-lime">next campaign.</span></h1>
+              <p data-intro-order="3" class="hero-intro-item mt-6 max-w-[540px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8">Practical playbooks, campaign planning tips and clear metrics to help you make your next move with confidence.</p>
+              <div data-intro-order="4" class="hero-intro-item mt-8 flex flex-col gap-3 sm:flex-row">
+                <a href="#articles" class="btn-primary min-h-[52px] px-6">Browse articles <svg viewBox="0 0 20 20" class="h-4 w-4 transition" fill="none" aria-hidden="true"><path d="M10 4.2v11.6m-4.7-4.7 4.7 4.7 4.7-4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                <a href="/#services" class="btn-secondary min-h-[52px] px-6">Explore services <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured article -->
+        <section id="featured" class="section-divider relative isolate overflow-hidden border-y border-white/[0.055] bg-[#09140f] ghost-section" aria-labelledby="featured-title">
+          <span class="ghost-heading" data-ghost-text="FEATURED" aria-hidden="true">FEATURED</span>
+          <div class="site-container section-space">
+            <div data-reveal class="max-w-2xl">
+              <p class="eyebrow-line mb-4"><span class="h-px w-8 bg-mint/40"></span>FEATURED ARTICLE</p>
+              <h2 id="featured-title" class="section-title">Start with <span class="text-lime">this one.</span></h2>
+            </div>
+            <article data-reveal class="featured-card premium-card mt-9 grid overflow-hidden rounded-2xl border border-white/[0.08] md:grid-cols-2" aria-labelledby="featured-article-title">
+              <a href="/blog/planning-video-launch-week-checklist/" class="featured-media block min-h-[240px] md:min-h-[320px]" tabindex="-1" aria-hidden="true">
+                <img src="../assets/blog/pulsegrow-blog-youtube-launch.png" width="1200" height="675" alt="" loading="eager" fetchpriority="high" decoding="async" />
+              </a>
+              <div class="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="tag-chip">Social strategy</span>
+                  <span class="text-[11px] text-muted">Guide · 5 min read</span>
+                </div>
+                <h3 id="featured-article-title" class="mt-4 text-2xl font-semibold leading-snug tracking-[-.03em] text-white sm:text-3xl">Planning a video launch week: a simple checklist</h3>
+                <p class="mt-3 text-sm leading-7 text-muted">A calm, day-by-day plan for release week: what to prepare, when to post, and how to keep momentum after launch day.</p>
+                <p class="mt-4 text-[11px] font-semibold uppercase tracking-[.14em] text-muted"><time datetime="2026-10-06">Oct 6, 2026</time> · PulseGrow Team</p>
+                <div class="mt-6">
+                  <a href="/blog/planning-video-launch-week-checklist/" class="btn-primary min-h-[52px] px-6">Read article <svg viewBox="0 0 20 20" class="h-4 w-4 transition" fill="none" aria-hidden="true"><path d="M4.2 10h11.6m-4.7-4.7 4.7 4.7-4.7 4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Filters + article grid -->
+        <section id="articles" class="section-divider site-container section-space" aria-labelledby="articles-title">
+          <div data-reveal class="max-w-2xl">
+            <p class="eyebrow-line mb-4"><span class="h-px w-8 bg-mint/40"></span>BROWSE</p>
+            <h2 id="articles-title" class="section-title">All <span class="text-lime">articles.</span></h2>
+            <p class="section-copy">Filter by topic or search by keyword — every guide stays short, practical and easy to act on.</p>
+          </div>
+          <div data-reveal class="mt-8 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter articles by category">
+              <button type="button" class="filter-chip" data-filter-chip="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-chip" data-filter-chip="Instagram Growth" aria-pressed="false">Instagram Growth</button>
+              <button type="button" class="filter-chip" data-filter-chip="For resellers" aria-pressed="false">For resellers</button>
+              <button type="button" class="filter-chip" data-filter-chip="Social strategy" aria-pressed="false">Social strategy</button>
+            </div>
+            <div class="max-w-md">
+              <label class="pg-label" for="article-search">Search articles</label>
+              <input class="pg-control" id="article-search" name="search" type="search" autocomplete="off" placeholder="Try “launch”, “reseller” or “metrics”…" aria-describedby="articles-count" />
+            </div>
+            <p id="articles-count" class="text-[11px] text-muted" role="status" aria-live="polite">6 articles</p>
+          </div>
+          <div id="article-grid" class="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/blog/planning-video-launch-week-checklist/" aria-label="Read article: Planning a video launch week: a simple checklist" class="blog-card soft-card group flex flex-col overflow-hidden" data-post-slug="planning-video-launch-week-checklist" data-category="Social strategy" data-title="Planning a video launch week: a simple checklist" data-excerpt="A calm, day-by-day plan for release week: what to prepare, when to post, and how to keep momentum after launch day.">
+              <div class="blog-card-art blog-art-one relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="../assets/blog/pulsegrow-blog-youtube-launch.png" width="1200" height="675" alt="Illustration of a video player with a play button, a launch-week calendar and a rising views chart." loading="lazy" decoding="async" />
+                <span class="blog-card-tag">Social strategy</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Guide</span><span aria-hidden="true">·</span><span>5 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">Planning a video launch week: a simple checklist</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">A calm, day-by-day plan for release week: what to prepare, when to post, and how to keep momentum after launch day.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+            <a href="/blog/repeatable-short-form-content-rhythm/" aria-label="Read article: Building a repeatable short-form content rhythm" class="blog-card soft-card group flex flex-col overflow-hidden" data-post-slug="repeatable-short-form-content-rhythm" data-category="Social strategy" data-title="Building a repeatable short-form content rhythm" data-excerpt="Batch ideas, film in focused sessions, and publish on a steady rhythm you can actually keep up with.">
+              <div class="blog-card-art blog-art-two relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="../assets/blog/pulsegrow-blog-tiktok-rhythm.png" width="1200" height="675" alt="Illustration of a vertical phone screen with a short-video timeline and a repeating schedule loop." loading="lazy" decoding="async" />
+                <span class="blog-card-tag">Social strategy</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Guide</span><span aria-hidden="true">·</span><span>5 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">Building a repeatable short-form content rhythm</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Batch ideas, film in focused sessions, and publish on a steady rhythm you can actually keep up with.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+            <a href="/blog/plan-instagram-campaign/" aria-label="Read article: A better way to plan your next Instagram campaign" class="blog-card soft-card group flex flex-col overflow-hidden" data-post-slug="plan-instagram-campaign" data-category="Instagram Growth" data-title="A better way to plan your next Instagram campaign" data-excerpt="Set a clear objective, build a realistic posting rhythm, and use simple checkpoints to learn what resonates with your audience.">
+              <div class="blog-card-art blog-art-three relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="../assets/blog/pulsegrow-blog-instagram-campaign.png" width="1200" height="675" alt="Illustration of a phone with a photo grid and planning calendar, floating heart icons and a checklist card." loading="lazy" decoding="async" />
+                <span class="blog-card-tag">Instagram Growth</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Guide</span><span aria-hidden="true">·</span><span>6 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">A better way to plan your next Instagram campaign</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Set a clear objective, build a realistic posting rhythm, and use simple checkpoints to learn what resonates with your audience.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+            <a href="/blog/simple-profitable-reseller-workflow/" aria-label="Read article: How to build a simple, profitable reseller workflow" class="blog-card soft-card group flex flex-col overflow-hidden" data-post-slug="simple-profitable-reseller-workflow" data-category="For resellers" data-title="How to build a simple, profitable reseller workflow" data-excerpt="Shape a reliable offer with predictable margins, a repeatable order flow, and clear tracking for every client request.">
+              <div class="blog-card-art blog-art-one relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="../assets/blog/pulsegrow-blog-reseller-workflow.png" width="1200" height="675" alt="Illustration of a workflow diagram with request, order, tracking and delivery stages plus a dashboard card." loading="lazy" decoding="async" />
+                <span class="blog-card-tag">For resellers</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Playbook</span><span aria-hidden="true">·</span><span>4 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">How to build a simple, profitable reseller workflow</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Shape a reliable offer with predictable margins, a repeatable order flow, and clear tracking for every client request.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+            <a href="/blog/meaningful-metrics-audience-growth/" aria-label="Read article: Meaningful metrics to watch as your audience grows" class="blog-card soft-card group flex flex-col overflow-hidden" data-post-slug="meaningful-metrics-audience-growth" data-category="Social strategy" data-title="Meaningful metrics to watch as your audience grows" data-excerpt="Look beyond vanity counts with a simple scorecard for reach, saves, engagement, and signals of lasting audience growth.">
+              <div class="blog-card-art blog-art-two relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="../assets/blog/pulsegrow-blog-metrics.png" width="1200" height="675" alt="Illustration of an analytics scorecard dashboard with charts trending upward." loading="lazy" decoding="async" />
+                <span class="blog-card-tag">Social strategy</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Insights</span><span aria-hidden="true">·</span><span>5 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">Meaningful metrics to watch as your audience grows</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Look beyond vanity counts with a simple scorecard for reach, saves, engagement, and signals of lasting audience growth.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+            <a href="/blog/clear-service-descriptions-clients-trust/" aria-label="Read article: How to write clear service descriptions your clients trust" class="blog-card soft-card group flex flex-col overflow-hidden" data-post-slug="clear-service-descriptions-clients-trust" data-category="For resellers" data-title="How to write clear service descriptions your clients trust" data-excerpt="Say what clients get, how delivery works, and what happens next — in words they understand at a glance.">
+              <div class="blog-card-art blog-art-three relative h-44 overflow-hidden">
+                <img class="blog-card-image" src="../assets/blog/pulsegrow-blog-service-descriptions.png" width="1200" height="675" alt="Illustration of a clean service card with checklist lines, a pricing tag and a speech bubble." loading="lazy" decoding="async" />
+                <span class="blog-card-tag">For resellers</span>
+              </div>
+              <div class="blog-card-body p-5 sm:p-6">
+                <div class="flex items-center gap-2 text-[11px] text-muted"><span>Playbook</span><span aria-hidden="true">·</span><span>4 min read</span></div>
+                <h3 class="blog-card-title mt-3 text-[15px] font-semibold leading-6">How to write clear service descriptions your clients trust</h3>
+                <p class="blog-card-excerpt mt-2 text-xs leading-6">Say what clients get, how delivery works, and what happens next — in words they understand at a glance.</p>
+                <span class="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">Read article <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </a>
+          </div>
+          <div id="articles-empty" class="mt-6 rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-10 text-center" hidden>
+            <p class="text-lg font-semibold text-white">No articles match your search</p>
+            <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted">Try a different keyword or browse another topic — new guides land here regularly.</p>
+            <button id="clear-filters" type="button" class="btn-secondary mt-6 min-h-11 px-5 text-xs">Clear filters</button>
+          </div>
+        </section>
+
+        <!-- Newsletter strip -->
+        <section id="newsletter" class="section-divider relative isolate overflow-hidden border-y border-white/[0.055] bg-[#09140f]" aria-labelledby="newsletter-title">
+          <div class="site-container py-14 sm:py-16">
+            <div data-reveal class="panel-card premium-card grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-[1.1fr_.9fr] lg:gap-12">
+              <div>
+                <p class="eyebrow-line mb-4"><span class="h-px w-8 bg-mint/40"></span>NEWSLETTER</p>
+                <h2 id="newsletter-title" class="section-title">Stay in the loop.</h2>
+                <p class="section-copy">Occasional ideas for your next big move. No spam.</p>
+              </div>
+              <div>
+                <form id="blog-newsletter-form" class="pg-form" novalidate>
+                  <label class="pg-label" for="blog-newsletter-email">Email address</label>
+                  <div class="flex flex-col gap-3 sm:flex-row">
+                    <input id="blog-newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" required data-validate data-field-label="Email address" data-error-id="blog-newsletter-email-error" aria-describedby="blog-newsletter-email-error" aria-invalid="false" placeholder="Your email address" class="pg-control min-w-0 flex-1" />
+                    <button type="submit" data-submit-button class="btn-primary min-h-[52px] px-6">
+                      <span data-submit-label>Subscribe</span>
+                      <span data-submit-progress hidden><span class="form-spinner" aria-hidden="true"></span> Subscribing…</span>
+                    </button>
+                  </div>
+                  <p id="blog-newsletter-email-error" class="pg-error" hidden></p>
+                  <p id="blog-newsletter-status" class="pg-status mt-3" role="status" aria-live="polite" hidden></p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shared home-page CTA -->
+        <section id="signup" class="section-divider site-container py-16 sm:py-20" aria-labelledby="cta-title">
+          <div class="cta-surface relative overflow-hidden rounded-[28px] border border-mint/15 px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-12">
+            <div class="cta-layout relative z-10 grid gap-8 lg:grid-cols-[1.12fr_.88fr] lg:items-center lg:gap-10"><div class="cta-copy"><span class="inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.07] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-lime"><span class="h-1.5 w-1.5 rounded-full bg-lime"></span> Make your next move</span><h2 id="cta-title" class="cta-heading mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-4xl xl:text-5xl">Ready to grow?<span class="cta-heading-accent block text-lime">Let's get started.</span></h2><p class="mt-4 max-w-xl text-sm leading-7 text-slate-300">Find the right services for your next campaign, compare the details up front, and keep every order easy to follow.</p><div class="cta-benefits mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-medium text-slate-200"><span class="inline-flex items-center gap-2"><span class="cta-benefit-check" aria-hidden="true">✓</span>No setup fee</span><span class="inline-flex items-center gap-2"><span class="cta-benefit-check" aria-hidden="true">✓</span>Clear service details</span><span class="inline-flex items-center gap-2"><span class="cta-benefit-check" aria-hidden="true">✓</span>Track orders in one place</span></div><div class="mt-7 flex flex-col gap-3 sm:flex-row"><a href="/register/" class="btn-primary min-h-[52px] px-6">Create your free account <span aria-hidden="true">↗</span></a><a href="/#services" class="btn-secondary min-h-[52px] px-6">Explore services</a></div></div><img src="../assets/pulsegrow-cta-growth.png" width="1536" height="1024" alt="" loading="lazy" decoding="async" class="block h-auto w-full" /></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer: shared home-page component. -->
+      <footer id="footer" class="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]">
+        <div class="footer-wordmark" aria-hidden="true">PULSE<span>GROW</span></div>
+        <div class="site-container relative z-10 py-12 sm:py-14"><div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
+          <div><a href="/#home" class="inline-flex items-center gap-2.5"><span class="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-[#07110d]"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span></a><p class="mt-4 max-w-xs text-xs leading-6 text-muted">Thoughtful tools for creators, brands and agencies ready to grow their social presence.</p><div class="mt-5 flex gap-2"><a href="#footer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.5"/><circle cx="14.8" cy="5.5" r=".8" fill="currentColor"/></svg></a><a href="#footer" aria-label="TikTok" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M11.6 2.5v9.9a3.2 3.2 0 1 1-2.7-3.1m2.7-6.8c.5 2.8 2.2 4.2 4.1 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a><a href="#footer" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M18 3.3c.2-.9-.6-1.3-1.4-1L2.8 7.5c-.9.3-.9.9-.1 1.1l3.4 1.1 1.3 4.1c.2.5.1.6.6.6.4 0 .6-.2.8-.4l1.6-1.6 3.4 2.4c.6.4 1 .2 1.2-.5zM8 9l6.7-4.1c.3-.2.5-.1.3.2l-5.5 5.1-.3 2.4z"/></svg></a></div></div>
+          <div><h3 class="text-xs font-semibold text-white">Explore</h3><ul class="mt-4 space-y-3 text-xs text-muted"><li><a href="/#features" class="transition">Why Us</a></li><li><a href="/about/" class="transition">About</a></li><li><a href="/#services" class="transition">Services</a></li><li><a href="/#how-it-works" class="transition">How It Works</a></li><li><a href="/blog/" class="transition text-lime" aria-current="page">Blog</a></li><li><a href="/#reviews" class="transition">Reviews</a></li></ul></div>
+          <div><h3 class="text-xs font-semibold text-white">Help &amp; support</h3><ul class="mt-4 space-y-3 text-xs text-muted"><li><a href="/#faq" class="transition">FAQ</a></li><li><a href="/contact/" class="transition">Contact support</a></li><li><a href="mailto:support@pulsegrow.com" class="transition">Email support</a></li><li><a href="#footer" class="transition">Terms of service</a></li><li><a href="/privacy-policy/" class="transition">Privacy policy</a></li></ul></div>
+          <div><h3 class="text-xs font-semibold text-white">Stay in the loop</h3><p class="mt-4 text-xs leading-5 text-muted">Occasional ideas for your next big move. No spam.</p><form id="newsletter-form" class="pg-form mt-3 flex gap-2" novalidate><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" required data-validate data-field-label="Email address" data-error-id="newsletter-email-error" aria-describedby="newsletter-email-error" aria-invalid="false" placeholder="Your email address" class="pg-control pg-newsletter-control min-w-0 flex-1" /><button id="newsletter-submit" type="submit" data-submit-button class="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition" aria-label="Subscribe" aria-busy="false"><span data-submit-label><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-submit-progress hidden><span class="form-spinner" aria-hidden="true"></span></span></button></form><p id="newsletter-email-error" class="pg-error" hidden></p><p id="newsletter-message" class="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint" role="status" aria-live="polite" hidden></p></div>
+        </div><div class="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between"><p>© <span id="year">2026</span> PulseGrow. All rights reserved.</p><div class="flex flex-wrap items-center gap-4"><span>Made for creators who keep moving</span><a href="#blog-hero" class="inline-flex items-center gap-1.5 transition">Back to top <svg viewBox="0 0 20 20" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="mt-4 max-w-4xl text-[11px] leading-5 text-slate-400">PulseGrow is a concept site. Service names, prices, statistics, payment options and reviews are examples; replace them with verified panel details before launch. Follow the terms and policies of each social platform.</p></div>
+      </footer>
+    </div>
+    <a href="/contact/" class="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night" aria-label="Email PulseGrow support" title="Contact support"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+    <button id="back-to-top" class="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <script src="../form-ui.js?v=20261009-pages" defer></script>
+    <script src="./posts.js?v=20261009-blog" defer></script>
+    <script src="./blog.js?v=20261009-blog" defer></script>
+    <script src="../app.js?v=20261009-pages" defer></script>
+  </body>
+</html>
