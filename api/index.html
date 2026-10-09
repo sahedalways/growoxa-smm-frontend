@@ -21,7 +21,7 @@
     <meta name="twitter:description" content="Use the PulseGrow API to list services, place orders, check status, request refills and manage your balance programmatically." />
     <meta name="twitter:image" content="/assets/og-api.png" />
     <title>API | PulseGrow: Connect your panel, site or tools</title>
-    <link rel="stylesheet" href="../styles.css?v=20261009-api-hero" />
+    <link rel="stylesheet" href="../styles.css?v=20261009-api-reference" />
 
     <!--
       API PAGE CONFIG
@@ -104,48 +104,10 @@
             id: 'getting-started',
             label: 'Getting started',
             eyebrow: 'GETTING STARTED',
-            title: 'Connect your app in a few calls.',
+            title: 'Everything you need to make a call.',
             blocks: [
               {
-                type: 'prose',
-                paragraphs: [
-                  'The PulseGrow API follows the common **SMM panel API v2** format, so most reseller panels, scripts and tools can connect without changes. Every call is a single `POST` request to the base URL with your API key and an `action` that says what you want to do.',
-                  'There is nothing to install and no SDK to learn. If you can send an HTTP form post, you can use the API.'
-                ]
-              },
-              {
-                type: 'steps',
-                title: 'Get your API key',
-                items: [
-                  { title: 'Log in', copy: 'Sign in to your PulseGrow account. [[Log in|/login/]]' },
-                  { title: 'Open API settings', copy: 'Go to your account area and open **API settings**. TODO (backend): confirm the exact menu path.' },
-                  { title: 'Copy your key', copy: 'Copy the key and store it in an environment variable on your server, for example `PULSEGROW_API_KEY`.' }
-                ]
-              },
-              {
-                type: 'callout',
-                tone: 'warn',
-                title: 'Keep your API key secret',
-                icon: 'key',
-                copy: 'Call the API from your server only, never from a browser, a mobile app or public code. Your key is the only thing protecting your balance. If it is exposed, regenerate it immediately.'
-              },
-              { type: 'baseurl' },
-              {
-                type: 'flow'
-              },
-              {
-                type: 'prose',
-                paragraphs: [
-                  'Point every request at the base URL below and send your parameters as **URL-encoded form fields**, not as JSON. Responses are always JSON.'
-                ]
-              },
-              {
-                type: 'snippet',
-                title: 'Your first request',
-                copy: 'The simplest call is a balance check — it has no side effects, so it is a safe way to confirm your key works.',
-                fields: { action: 'balance' },
-                response: '{ "balance": "100.84292", "currency": "USD" }',
-                notes: []
+                type: 'api-info'
               }
             ]
           },
@@ -806,7 +768,7 @@
       <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
 
-    <script src="../api.js?v=20261009-api" defer></script>
+    <script src="../api.js?v=20261009-api-reference" defer></script>
     <script src="../form-ui.js?v=20261009-api" defer></script>
     <script src="../app.js?v=20261009-api" defer></script>
   </body>
