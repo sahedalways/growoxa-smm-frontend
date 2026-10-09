@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Vision telescope illustration">
+  <defs>
+    <linearGradient id="visionGradient" x1="43" x2="122" y1="44" y2="121" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bdff4a"/>
+      <stop offset="1" stop-color="#47dfa0"/>
+    </linearGradient>
+    <filter id="visionGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="80" cy="80" r="66" fill="#0b1711" stroke="#1d3227" stroke-width="2"/>
+  <path d="m44 69 52-23 17 39-52 23z" fill="#0e1c15" stroke="url(#visionGradient)" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m92 48 16-7 17 39-16 7z" fill="#47dfa0" fill-opacity=".24" stroke="#47dfa0" stroke-width="3"/>
+  <circle cx="53" cy="87" r="15" fill="#07110d" stroke="#bdff4a" stroke-width="4"/>
+  <circle cx="53" cy="87" r="7" fill="#47dfa0" filter="url(#visionGlow)"/>
+  <path d="m80 106-10 27m18-31 16 24M58 133h54" fill="none" stroke="#91a49a" stroke-width="4" stroke-linecap="round"/>
+  <path d="m119 27 2.8 8.2L130 38l-8.2 2.8-2.8 8.2-2.8-8.2-8.2-2.8 8.2-2.8z" fill="#bdff4a" filter="url(#visionGlow)"/>
+  <circle cx="132" cy="63" r="3" fill="#47dfa0"/>
+</svg>
