@@ -149,6 +149,9 @@ function initReveal(reduceMotion) {
     ['#related-grid', '.blog-card'],
     ['#about-values [data-about-values]', '.feature-card'],
     ['#about-platforms .about-platform-grid', '.platform-chip'],
+    ['[data-quick-facts]', '.quick-fact'],
+    ['[data-audiences]', '.doc-audience-card'],
+    ['[data-api-faq]', '.faq-item'],
   ];
   const targets = new Set(document.querySelectorAll([
     '#home h1:not([data-intro-order])', '#home > .site-container > div > p:not([data-intro-order])', '#home .hero-visual-image', '#home .hero-sticker',
@@ -158,6 +161,7 @@ function initReveal(reduceMotion) {
     '#how-it-works .section-copy', '#how-it-works .step-card', '#pricing .eyebrow-line', '#pricing .section-title',
     '#pricing .section-copy', '#pricing .calc-card', '#pricing .pricing-row', '#api .section-title', '#api .api-frame',
     '#reviews .eyebrow-line', '#reviews .section-title', '#blog .eyebrow-line',
+    '#api-docs .doc-section-head', '[data-api-reveal]',
     '#blog .section-title', '#blog .soft-card', '#faq .eyebrow-line', '#faq .section-title', '#faq .faq-item',
     '#signup .cta-surface', '[data-about-reveal]'
   ].join(',')));
