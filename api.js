@@ -441,6 +441,40 @@
           </div>
         </div>`,
 
+      'api-info': () => `
+        <div class="api-info-card" data-api-reveal aria-labelledby="api-info-title">
+          <div class="api-info-head">
+            <div class="api-info-heading">
+              <span class="api-info-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M7 4.5 3.5 10 7 15.5M13 4.5l3.5 5-3.5 6M11.5 3.5 8.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <div>
+                <p class="api-info-kicker">PulseGrow API</p>
+                <h3 id="api-info-title" class="api-info-title">API information</h3>
+              </div>
+            </div>
+            <span class="api-info-version">${escapeHtml(config.API_VERSION || 'v2')}</span>
+          </div>
+          <dl class="api-info-grid">
+            <div class="api-info-row">
+              <dt>HTTP method</dt>
+              <dd><code class="api-info-value api-info-value--method">${escapeHtml(config.HTTP_METHOD || 'POST')}</code></dd>
+            </div>
+            <div class="api-info-row">
+              <dt>API URL</dt>
+              <dd><code class="api-info-value api-info-value--url">${escapeHtml(baseUrl)}</code></dd>
+            </div>
+            <div class="api-info-row">
+              <dt>Request format</dt>
+              <dd><code class="api-info-value">${escapeHtml(config.CONTENT_TYPE || 'application/x-www-form-urlencoded')}</code></dd>
+            </div>
+            <div class="api-info-row">
+              <dt>Response format</dt>
+              <dd><code class="api-info-value api-info-value--json">JSON</code></dd>
+            </div>
+          </dl>
+        </div>`,
+
       baseurl: () => {
         const blockUid = `c${(uid += 1)}`;
         copyStore.set(blockUid, { text: baseUrl, label: 'API base URL' });
@@ -499,6 +533,9 @@
       endpoint: (block) => `
         <article class="doc-endpoint panel-card" data-api-reveal aria-labelledby="${escapeHtml(block.action)}-${escapeHtml(block.title).toLowerCase().replace(/\s+/g, '-')}">
           <div class="doc-endpoint-head">
+            <span class="doc-endpoint-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M7 4.5 3.5 10 7 15.5M13 4.5l3.5 5-3.5 6M11.5 3.5 8.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
             <span class="doc-method">${escapeHtml(block.method || 'POST')}</span>
             <div>
               <h3 class="doc-endpoint-title" id="${escapeHtml(block.action)}-${escapeHtml(block.title).toLowerCase().replace(/\s+/g, '-')}">${escapeHtml(block.title)}</h3>

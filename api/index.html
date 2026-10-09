@@ -21,7 +21,7 @@
     <meta name="twitter:description" content="Use the PulseGrow API to list services, place orders, check status, request refills and manage your balance programmatically." />
     <meta name="twitter:image" content="/assets/og-api.png" />
     <title>API | PulseGrow: Connect your panel, site or tools</title>
-    <link rel="stylesheet" href="../styles.css?v=20261009-api" />
+    <link rel="stylesheet" href="../styles.css?v=20261009-api-reference" />
 
     <!--
       API PAGE CONFIG
@@ -104,48 +104,10 @@
             id: 'getting-started',
             label: 'Getting started',
             eyebrow: 'GETTING STARTED',
-            title: 'Connect your app in a few calls.',
+            title: 'Everything you need to make a call.',
             blocks: [
               {
-                type: 'prose',
-                paragraphs: [
-                  'The PulseGrow API follows the common **SMM panel API v2** format, so most reseller panels, scripts and tools can connect without changes. Every call is a single `POST` request to the base URL with your API key and an `action` that says what you want to do.',
-                  'There is nothing to install and no SDK to learn. If you can send an HTTP form post, you can use the API.'
-                ]
-              },
-              {
-                type: 'steps',
-                title: 'Get your API key',
-                items: [
-                  { title: 'Log in', copy: 'Sign in to your PulseGrow account. [[Log in|/login/]]' },
-                  { title: 'Open API settings', copy: 'Go to your account area and open **API settings**. TODO (backend): confirm the exact menu path.' },
-                  { title: 'Copy your key', copy: 'Copy the key and store it in an environment variable on your server, for example `PULSEGROW_API_KEY`.' }
-                ]
-              },
-              {
-                type: 'callout',
-                tone: 'warn',
-                title: 'Keep your API key secret',
-                icon: 'key',
-                copy: 'Call the API from your server only, never from a browser, a mobile app or public code. Your key is the only thing protecting your balance. If it is exposed, regenerate it immediately.'
-              },
-              { type: 'baseurl' },
-              {
-                type: 'flow'
-              },
-              {
-                type: 'prose',
-                paragraphs: [
-                  'Point every request at the base URL below and send your parameters as **URL-encoded form fields**, not as JSON. Responses are always JSON.'
-                ]
-              },
-              {
-                type: 'snippet',
-                title: 'Your first request',
-                copy: 'The simplest call is a balance check — it has no side effects, so it is a safe way to confirm your key works.',
-                fields: { action: 'balance' },
-                response: '{ "balance": "100.84292", "currency": "USD" }',
-                notes: []
+                type: 'api-info'
               }
             ]
           },
@@ -668,61 +630,30 @@
 
       <main id="main">
         <!-- Hero -->
-        <section class="section-divider relative isolate overflow-hidden bg-hero-radial">
+        <section id="api-hero" class="section-divider relative isolate overflow-hidden bg-hero-radial" aria-labelledby="api-hero-title">
+          <picture>
+            <source media="(max-width: 1023.5px)" srcset="../assets/pulsegrow-api-hero-bg-mobile.png" />
+            <img class="about-hero-mesh" src="../assets/pulsegrow-api-hero-bg.png" width="1600" height="900" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+          </picture>
+          <div class="pointer-events-none absolute inset-0 lg:hidden" style="background:linear-gradient(180deg,#07110d 6%,rgba(7,17,13,.9) 36%,rgba(7,17,13,.6) 66%,rgba(7,17,13,.85) 100%)" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 hidden lg:block" style="background:linear-gradient(90deg,#07110d 18%,rgba(7,17,13,.82) 42%,rgba(7,17,13,.25) 68%,rgba(7,17,13,.45) 100%)" aria-hidden="true"></div>
           <div class="hero-grid pointer-events-none absolute inset-0"></div>
-          <div class="hero-orb pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full"></div>
-          <div class="site-container relative py-14 sm:py-16 lg:py-20">
-            <div class="grid items-center gap-10 lg:grid-cols-[1.02fr_.98fr] lg:gap-14">
-              <div class="relative z-10">
+          <div class="site-container relative py-16 sm:py-20 lg:py-24">
+            <div class="relative z-10 max-w-[620px]">
                 <div data-intro-order="1" class="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-slate-200 shadow-[0_4px_24px_rgba(0,0,0,.16)]">
                   <span class="hero-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path class="hero-badge-axis" d="M4 19.5h16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect class="hero-badge-bar hero-badge-bar-one" x="5" y="13" width="2.8" height="5.5" rx="1" fill="currentColor"/><rect class="hero-badge-bar hero-badge-bar-two" x="10.6" y="9.5" width="2.8" height="9" rx="1" fill="currentColor"/><rect class="hero-badge-bar hero-badge-bar-three" x="16.2" y="6" width="2.8" height="12.5" rx="1" fill="currentColor"/><path class="hero-badge-trend" pathLength="30" d="m4.5 11 4-3.2 3.7 2.3 6.6-6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><circle class="hero-badge-signal" cx="18.8" cy="4.1" r="1.5" fill="currentColor"/></svg></span>
-                  <span>API</span>
+                  <span>API · simple &amp; powerful</span>
                 </div>
-                <h1 data-intro-order="2" class="hero-intro-item max-w-[620px] text-[2.6rem] font-semibold leading-[1.06] tracking-[-.065em] text-white sm:text-5xl lg:text-[3.5rem]">Build on <span class="bg-gradient-to-r from-lime to-mint bg-clip-text text-transparent">PulseGrow.</span></h1>
-                <p data-intro-order="3" class="hero-intro-item mt-6 max-w-[520px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8">Connect your own site, panel or tools to PulseGrow. List services, place orders, track progress and manage your balance with a simple, predictable API.</p>
+                <h1 id="api-hero-title" data-intro-order="2" class="hero-intro-item max-w-[620px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.25rem]">Build on <span class="bg-gradient-to-r from-lime to-mint bg-clip-text text-transparent">PulseGrow.</span></h1>
+                <p data-intro-order="3" class="hero-intro-item mt-6 max-w-[520px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8">Connect your own site, panel or tools to PulseGrow. List services, place orders, track progress and manage your balance — one key, one POST, JSON back.</p>
                 <div data-intro-order="4" class="hero-intro-item mt-8 flex flex-col gap-3 sm:flex-row">
                   <a href="/login/" class="btn-primary min-h-[52px] px-6">Get your API key <svg viewBox="0 0 20 20" class="h-4 w-4 transition" fill="none" aria-hidden="true"><path d="M4.2 10h11.6m-4.7-4.7 4.7 4.7-4.7 4.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                   <a href="#getting-started" class="btn-secondary min-h-[52px] px-6">Read the docs <svg class="h-4 w-4 text-mint" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 </div>
-                <p data-intro-order="5" class="hero-intro-item mt-7 text-[11px] leading-5 text-muted">Every example on this page uses <code class="doc-inline-code">YOUR_API_KEY</code> or an environment variable. Sample responses are illustrative only.</p>
-              </div>
-
-              <div data-intro-order="3" class="hero-intro-item api-hero-stage">
-                <img
-                  class="api-hero-art"
-                  src="../assets/pulsegrow-api-hero.png"
-                  width="1100"
-                  height="850"
-                  alt="Illustration of a developer at a laptop with floating code windows, API request and response cards, a key badge, order status pills and a growth chart."
-                  fetchpriority="high"
-                  decoding="async"
-                />
-                <div class="api-code-window" data-hero-code="request">
-                  <div class="api-code-window-head">
-                    <span class="api-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="api-window-name">place-order.sh</span>
-                  </div>
-                  <div class="api-code-window-body" role="region" aria-label="Sample API request" tabindex="0">
-                    <pre class="api-code"><code class="doc-code"><span class="code-line" style="--line-index:0"><span class="syntax-method">curl</span> <span class="syntax-property">-X</span> <span class="syntax-method">POST</span> <span class="syntax-string">"[PLACEHOLDER: your panel domain]/api/v2"</span> \</span>
-<span class="code-line" style="--line-index:1">  <span class="syntax-property">-d</span> <span class="syntax-string">"key=$PULSEGROW_API_KEY"</span> \</span>
-<span class="code-line" style="--line-index:2">  <span class="syntax-property">-d</span> <span class="syntax-string">"action=add"</span> \</span>
-<span class="code-line" style="--line-index:3">  <span class="syntax-property">-d</span> <span class="syntax-string">"service=1"</span> \</span>
-<span class="code-line" style="--line-index:4">  <span class="syntax-property">-d</span> <span class="syntax-string">"quantity=1000"</span></span></code></pre>
-                  </div>
+                <div data-intro-order="5" class="hero-intro-item mt-7 max-w-full overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0b1711]/90 px-4 py-3 shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+                  <code class="flex items-center gap-2 whitespace-nowrap font-mono text-xs text-slate-200"><span class="syntax-method">POST</span><span class="doc-inline-code">/api/v2</span><span class="text-muted" aria-hidden="true">·</span><span class="doc-inline-code">action=add</span><span class="text-muted" aria-hidden="true">·</span><span class="doc-inline-code">key=YOUR_API_KEY</span></code>
                 </div>
-                <div class="api-code-window api-code-window--response" data-hero-code="response">
-                  <div class="api-code-window-head">
-                    <span class="api-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="api-window-name">Example response</span>
-                  </div>
-                  <div class="api-code-window-body" role="region" aria-label="Sample API request" tabindex="0">
-                    <pre class="api-code"><code class="doc-code"><span class="code-line" style="--line-index:5">{</span>
-<span class="code-line" style="--line-index:6">  <span class="syntax-property">"order"</span>: <span class="syntax-number">23501</span></span>
-<span class="code-line" style="--line-index:7">}<span class="code-caret" aria-hidden="true"></span></span></code></pre>
-                  </div>
-                </div>
-                <span class="api-hero-chip" aria-hidden="true"><span class="status-badge status-badge--mint">In progress</span></span>
-              </div>
+                <p data-intro-order="6" class="hero-intro-item mt-5 text-[11px] leading-5 text-muted">Every example on this page uses <code class="doc-inline-code">YOUR_API_KEY</code> or an environment variable. Sample responses are illustrative only.</p>
             </div>
           </div>
         </section>
@@ -837,7 +768,7 @@
       <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
 
-    <script src="../api.js?v=20261009-api" defer></script>
+    <script src="../api.js?v=20261009-api-reference" defer></script>
     <script src="../form-ui.js?v=20261009-api" defer></script>
     <script src="../app.js?v=20261009-api" defer></script>
   </body>
