@@ -2,15 +2,20 @@
 module.exports = {
   content: [
     './index.html',
+    './404.html',
     './about/**/*.html',
+    './blog/**/*.html',
     './contact/**/*.html',
     './login/**/*.html',
     './register/**/*.html',
     './forgot-password/**/*.html',
+    './privacy-policy/**/*.html',
     './app.js',
     './about.js',
     './form-ui.js',
     './page-forms.js',
+    './reading.js',
+    './blog/*.js',
   ],
   theme: {
     extend: {

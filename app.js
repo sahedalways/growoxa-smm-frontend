@@ -145,6 +145,8 @@ function initReveal(reduceMotion) {
     ['#features .grid', '.feature-card'],
     ['#step-timeline', '.step-card'],
     ['#blog .grid', '.soft-card'],
+    ['#article-grid', '.blog-card'],
+    ['#related-grid', '.blog-card'],
     ['#about-values [data-about-values]', '.feature-card'],
     ['#about-platforms .about-platform-grid', '.platform-chip'],
   ];
