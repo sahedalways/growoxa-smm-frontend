@@ -143,6 +143,8 @@ function initReveal(reduceMotion) {
     ['#features .grid', '.feature-card'],
     ['#step-timeline', '.step-card'],
     ['#blog .grid', '.soft-card'],
+    ['#about-values [data-about-values]', '.feature-card'],
+    ['#about-platforms .about-platform-grid', '.platform-chip'],
   ];
   const targets = new Set(document.querySelectorAll([
     '#home h1:not([data-intro-order])', '#home > .site-container > div > p:not([data-intro-order])', '#home .hero-visual-image', '#home .hero-sticker',
@@ -153,7 +155,7 @@ function initReveal(reduceMotion) {
     '#pricing .section-copy', '#pricing .calc-card', '#pricing .pricing-row', '#api .section-title', '#api .api-frame',
     '#reviews .eyebrow-line', '#reviews .section-title', '#blog .eyebrow-line',
     '#blog .section-title', '#blog .soft-card', '#faq .eyebrow-line', '#faq .section-title', '#faq .faq-item',
-    '#signup .cta-surface'
+    '#signup .cta-surface', '[data-about-reveal]'
   ].join(',')));
 
   groups.forEach(([groupSelector, childSelector]) => {
@@ -908,7 +910,7 @@ function initStepProgress(reduceMotion) {
 
 function initSpotlight(reduceMotion) {
   if (reduceMotion) return;
-  const cards = [...document.querySelectorAll('#features .feature-card')];
+  const cards = [...document.querySelectorAll('#features .feature-card, .about-spotlight .feature-card')];
   if (!cards.length) return;
   cards.forEach((card) => {
     let resetTimer = 0;
