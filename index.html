@@ -68,8 +68,12 @@
       <main id="main">
         <!-- Hero -->
         <section id="home" class="section-divider relative isolate overflow-hidden bg-hero-radial">
-          <img class="about-hero-mesh" src="./assets/pulsegrow-home-hero-bg.png" width="1600" height="900" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
-          <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(90deg,#07110d 18%,rgba(7,17,13,.82) 42%,rgba(7,17,13,.25) 68%,rgba(7,17,13,.45) 100%)" aria-hidden="true"></div>
+          <picture>
+            <source media="(max-width: 1023.5px)" srcset="./assets/pulsegrow-home-hero-bg-mobile.png" />
+            <img class="about-hero-mesh" src="./assets/pulsegrow-home-hero-bg.png" width="1600" height="900" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+          </picture>
+          <div class="pointer-events-none absolute inset-0 lg:hidden" style="background:linear-gradient(180deg,#07110d 6%,rgba(7,17,13,.9) 36%,rgba(7,17,13,.6) 66%,rgba(7,17,13,.85) 100%)" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 hidden lg:block" style="background:linear-gradient(90deg,#07110d 18%,rgba(7,17,13,.82) 42%,rgba(7,17,13,.25) 68%,rgba(7,17,13,.45) 100%)" aria-hidden="true"></div>
           <div class="hero-grid pointer-events-none absolute inset-0"></div>
           <div class="site-container relative py-16 sm:py-20 lg:py-24">
             <div class="relative z-10 max-w-[620px]">
