@@ -8,7 +8,9 @@ function onReady(callback) {
 
 function initPage() {
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ?? false;
-  const openAccount = initAccountModal();
+  const openAccount = (mode = 'signup') => {
+    window.location.assign(mode === 'login' ? '/login/' : '/register/');
+  };
 
   initIntro(reduceMotion);
   initNav(reduceMotion);
@@ -266,7 +268,8 @@ function initCountUp(reduceMotion) {
   }, { threshold: .45 });
   counters.forEach((counter) => observer.observe(counter));
 }
-
+
+
 function initToasts(reduceMotion) {
   const toast = document.querySelector('#order-toast');
   const copy = document.querySelector('#order-toast-copy');
@@ -693,181 +696,41 @@ function initCarousel(reduceMotion) {
   if (document.fonts?.ready) document.fonts.ready.then(resetStart).catch(() => {});
 }
 
-function initAccountModal() {
-  const modal = document.querySelector('#account-modal');
-  const dialog = modal?.querySelector('[role="dialog"]');
-  const form = document.querySelector('#account-form');
-  const email = document.querySelector('#account-email');
-  const password = document.querySelector('#account-password');
-  const title = document.querySelector('#account-title');
-  const description = document.querySelector('#account-description');
-  const submit = document.querySelector('#account-submit');
-  const message = document.querySelector('#account-message');
-  const terms = document.querySelector('#terms-row');
-  const termsCheckbox = terms?.querySelector('input[type="checkbox"]');
-  const tabs = [...document.querySelectorAll('[data-mode-tab]')];
-  const closeButton = document.querySelector('#account-close');
-  let previousFocus = null;
-  let mode = 'signup';
-
-  const setMode = (nextMode) => {
-    mode = nextMode === 'login' ? 'login' : 'signup';
-    if (form) form.dataset.mode = mode;
-    const signUp = mode === 'signup';
-    if (title) title.textContent = signUp ? 'Create your account' : 'Welcome back';
-    if (description) description.textContent = signUp
-      ? 'Start with a free account and choose a service when you’re ready.'
-      : 'Log in to check your balance, services and orders.';
-    if (submit) submit.innerHTML = signUp ? 'Create free account <span aria-hidden="true">↗</span>' : 'Log in <span aria-hidden="true">↗</span>';
-    if (password) {
-      password.autocomplete = signUp ? 'new-password' : 'current-password';
-      password.placeholder = signUp ? 'At least 8 characters' : 'Your password';
-      password.minLength = signUp ? 8 : 1;
-    }
-    if (terms) terms.classList.toggle('hidden', !signUp);
-    if (termsCheckbox) termsCheckbox.required = signUp;
-    tabs.forEach((tab) => {
-      const active = tab.dataset.modeTab === mode;
-      tab.setAttribute('aria-pressed', String(active));
-      tab.classList.toggle('bg-lime', active);
-      tab.classList.toggle('font-bold', active);
-      tab.classList.toggle('text-night', active);
-      tab.classList.toggle('font-semibold', !active);
-      tab.classList.toggle('text-muted', !active);
-    });
-    if (message) message.textContent = '';
-  };
-
-  const open = (requestedMode = 'signup') => {
-    if (!modal) return;
-    previousFocus = document.activeElement;
-    setMode(requestedMode);
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('overflow-hidden');
-    window.setTimeout(() => email?.focus(), 20);
-  };
-
-  const close = () => {
-    if (!modal || modal.classList.contains('hidden')) return;
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('overflow-hidden');
-    if (previousFocus instanceof HTMLElement) previousFocus.focus();
-  };
-
-  document.querySelectorAll('a[href="#signup"]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const menu = document.querySelector('#mobile-menu');
-      const toggle = document.querySelector('#menu-toggle');
-      const openIcon = document.querySelector('#menu-open-icon');
-      const closeIcon = document.querySelector('#menu-close-icon');
-      if (link.closest('#mobile-menu')) toggle?.focus();
-      if (menu && !menu.hidden) {
-        menu.hidden = true;
-        toggle?.setAttribute('aria-expanded', 'false');
-        toggle?.setAttribute('aria-label', 'Open menu');
-        openIcon?.classList.remove('hidden');
-        closeIcon?.classList.add('hidden');
-      }
-      open(link.dataset.accountMode || 'signup');
-    });
-  });
-  tabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.dataset.modeTab)));
-  closeButton?.addEventListener('click', close);
-  modal?.addEventListener('click', (event) => { if (event.target === modal) close(); });
-
-  document.addEventListener('keydown', (event) => {
-    if (!modal || modal.classList.contains('hidden')) return;
-    if (event.key === 'Escape') { close(); return; }
-    if (event.key !== 'Tab' || !dialog) return;
-    const focusable = [...dialog.querySelectorAll('button:not([disabled]), a[href], input:not([disabled])')]
-      .filter((element) => !element.closest('.hidden'));
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-  });
-
-  return open;
-}
-
 function initForms() {
   const newsletter = document.querySelector('#newsletter-form');
-  const newsletterEmail = document.querySelector('#newsletter-email');
   const newsletterButton = document.querySelector('#newsletter-submit');
   const newsletterMessage = document.querySelector('#newsletter-message');
-  const account = document.querySelector('#account-form');
-  const accountEmail = document.querySelector('#account-email');
-  const accountPassword = document.querySelector('#account-password');
-  const accountButton = document.querySelector('#account-submit');
-  const accountMessage = document.querySelector('#account-message');
+  const formUI = window.PulseGrowFormUI;
+  if (!newsletter) return;
+  formUI?.attach(newsletter);
 
-  const validateOnBlur = (input, output, label) => {
-    if (!input || !output) return;
-    input.addEventListener('blur', () => {
-      if (input.validity.valid) return;
-      if (input.validity.valueMissing) output.textContent = `${label} is required.`;
-      else if (input.validity.typeMismatch) output.textContent = 'Enter a valid email address.';
-      else if (input.validity.tooShort) output.textContent = 'Use at least 8 characters for your password.';
-    });
-    input.addEventListener('input', () => {
-      if (input.validity.valid) output.textContent = '';
-    });
-  };
-  validateOnBlur(newsletterEmail, newsletterMessage, 'Email address');
-  validateOnBlur(accountEmail, accountMessage, 'Email address');
-  validateOnBlur(accountPassword, accountMessage, 'Password');
-
-  const setLoading = (button, busy, label) => {
-    if (!button) return;
-    button.disabled = busy;
-    button.setAttribute('aria-busy', String(busy));
-    if (busy) button.innerHTML = `<span class="form-spinner" aria-hidden="true"></span><span>${label}</span>`;
-  };
-  const showSuccess = (button, text) => {
-    if (!button) return;
-    button.innerHTML = `<span class="form-check" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-3 w-3" fill="none"><path d="m3 8.5 3 3L13 4.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>${text}</span>`;
-  };
-
-  newsletter?.addEventListener('submit', (event) => {
+  newsletter.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!newsletter.checkValidity()) { newsletter.reportValidity(); return; }
-    const original = newsletterButton?.innerHTML || '';
-    setLoading(newsletterButton, true, 'Checking…');
-    if (newsletterMessage) newsletterMessage.textContent = 'Checking your email…';
+    formUI?.setStatus(newsletterMessage, '', 'neutral');
+    if (formUI) {
+      if (!formUI.validateForm(newsletter)) return;
+    } else if (!newsletter.checkValidity()) {
+      newsletter.reportValidity();
+      return;
+    }
+
+    if (formUI) {
+      formUI.setBusy(newsletterButton, true);
+      formUI.setStatus(newsletterMessage, 'Preparing the demo…', 'pending');
+    } else {
+      if (newsletterButton) {
+        newsletterButton.disabled = true;
+        newsletterButton.setAttribute('aria-busy', 'true');
+      }
+      if (newsletterMessage) newsletterMessage.textContent = 'Preparing the demo…';
+    }
+
     window.setTimeout(() => {
-      showSuccess(newsletterButton, 'Done');
-      if (newsletterMessage) newsletterMessage.textContent = 'Thanks. This demo did not send an email.';
       newsletter.reset();
-      window.setTimeout(() => {
-        if (!newsletterButton) return;
-        newsletterButton.innerHTML = original;
-        newsletterButton.disabled = false;
-        newsletterButton.setAttribute('aria-busy', 'false');
-      }, 1500);
-    }, 650);
-  });
-
-  account?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!account.checkValidity()) { account.reportValidity(); return; }
-    const original = accountButton?.innerHTML || '';
-    const mode = account.dataset.mode === 'login' ? 'login' : 'signup';
-    setLoading(accountButton, true, mode === 'login' ? 'Checking…' : 'Setting up…');
-    if (accountMessage) accountMessage.textContent = 'Checking the form…';
-    window.setTimeout(() => {
-      showSuccess(accountButton, 'Checked');
-      if (accountMessage) accountMessage.textContent = 'Demo only — no account was created.';
-      window.setTimeout(() => {
-        if (!accountButton) return;
-        accountButton.innerHTML = original;
-        accountButton.disabled = false;
-        accountButton.setAttribute('aria-busy', 'false');
-      }, 1500);
+      formUI?.clearFormErrors(newsletter);
+      formUI?.setBusy(newsletterButton, false);
+      if (formUI) formUI.setStatus(newsletterMessage, 'Demo only — no email was sent.', 'neutral');
+      else if (newsletterMessage) newsletterMessage.textContent = 'Demo only — no email was sent.';
     }, 650);
   });
 }
@@ -997,7 +860,8 @@ function initIntro(reduceMotion) {
     items.forEach((item) => item.style.removeProperty('--intro-delay'));
   }, 1750);
 }
-
+
+
 function initGhostText(reduceMotion) {
   const ghosts = [...document.querySelectorAll('[data-ghost-text]')];
   if (!ghosts.length || reduceMotion) return;
