@@ -67,10 +67,11 @@
 
       <main id="main">
         <!-- Hero -->
-        <section id="home" class="section-divider relative bg-hero-radial">
+        <section id="home" class="section-divider relative isolate overflow-hidden bg-hero-radial">
+          <img class="about-hero-mesh" src="./assets/pulsegrow-home-hero-bg.png" width="1600" height="900" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
+          <div class="pointer-events-none absolute inset-0" style="background:linear-gradient(90deg,#07110d 18%,rgba(7,17,13,.82) 42%,rgba(7,17,13,.25) 68%,rgba(7,17,13,.45) 100%)" aria-hidden="true"></div>
           <div class="hero-grid pointer-events-none absolute inset-0"></div>
-          <div class="hero-orb pointer-events-none absolute -right-36 top-24 h-64 w-64 rounded-full sm:h-[420px] sm:w-[420px]"></div>
-          <div class="site-container relative grid items-center gap-14 pb-16 pt-14 sm:pb-20 sm:pt-20 lg:min-h-[660px] lg:grid-cols-[.92fr_1.08fr] lg:gap-10 lg:pb-24 lg:pt-16">
+          <div class="site-container relative py-16 sm:py-20 lg:py-24">
             <div class="relative z-10 max-w-[620px]">
               <div data-intro-order="1" class="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-slate-200 shadow-[0_4px_24px_rgba(0,0,0,.16)]">
                 <span class="hero-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" focusable="false"><path class="hero-badge-axis" d="M4 19.5h16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><rect class="hero-badge-bar hero-badge-bar-one" x="5" y="13" width="2.8" height="5.5" rx="1" fill="currentColor"/><rect class="hero-badge-bar hero-badge-bar-two" x="10.6" y="9.5" width="2.8" height="9" rx="1" fill="currentColor"/><rect class="hero-badge-bar hero-badge-bar-three" x="16.2" y="6" width="2.8" height="12.5" rx="1" fill="currentColor"/><path class="hero-badge-trend" pathLength="30" d="m4.5 11 4-3.2 3.7 2.3 6.6-6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/><circle class="hero-badge-signal" cx="18.8" cy="4.1" r="1.5" fill="currentColor"/></svg></span>
@@ -98,12 +99,6 @@
               </div>
             </div>
 
-            <!-- Hero visual -->
-            <div id="hero-visual-stage" data-parallax-scope class="hero-visual-stage relative mx-auto -mb-16 flex w-full max-w-[720px] items-end justify-center sm:-mb-20 lg:ml-auto lg:-mb-24 lg:self-end">
-              <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mint/25 blur-[100px]"></div>
-              <div aria-hidden="true" class="pointer-events-none absolute bottom-0 right-[8%] h-[40%] w-[45%] rounded-full bg-lime/15 blur-[90px]"></div>
-              <img id="hero-visual" class="relative z-10 mx-auto block h-auto w-auto max-w-full object-contain max-h-[400px] sm:max-h-[480px] lg:max-h-[640px]" src="./assets/pulsegrow-hero-creator.png" width="1536" height="1024" alt="Smiling creator holding a laptop, surrounded by social platform icons, growth stats and payment methods." loading="eager" fetchpriority="high" decoding="async" />
-            </div>
             <a id="scroll-hint" href="/#features" class="scroll-hint absolute bottom-4 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[11px] font-medium text-muted transition lg:flex" aria-label="Scroll to explore"><span class="scroll-mouse flex h-5 w-3.5 items-start justify-center rounded-full border border-white/25 pt-1"><span class="h-1 w-px rounded bg-mint"></span></span>Scroll to explore</a>
           </div>
         </section>
