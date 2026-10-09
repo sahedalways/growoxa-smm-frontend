@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="description" content="Log in to your PulseGrow dashboard to place and track orders." />
+    <title>Log in | PulseGrow</title>
+    <link rel="stylesheet" href="../styles.css?v=20261009-pages" />
+  </head>
+  <body class="bg-night font-sans text-white antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-lime focus:px-4 focus:py-3 focus:font-bold focus:text-night">Skip to content</a>
+    <div class="min-h-screen overflow-x-clip">
+      <!-- Shared site navigation. -->
+      <header class="site-header sticky top-0 z-50">
+        <nav class="nav-inner site-container flex items-center justify-between" aria-label="Main navigation">
+          <a href="/#home" class="flex items-center gap-2.5" aria-label="PulseGrow home">
+            <span class="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-[#07110d]">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9M5 5.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5.5h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+            </span>
+            <span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span>
+          </a>
+          <div class="hidden items-center gap-8 text-[13px] font-medium text-slate-300 md:flex">
+            <a class="nav-link transition" href="/#home">Home</a>
+            <a class="nav-link transition" href="/#features">Why Us</a>
+            <a class="nav-link transition" href="/about/">About</a>
+            <a class="nav-link transition" href="/#services">Services</a>
+            <a class="nav-link transition" href="/#how-it-works">How It Works</a>
+            <a class="nav-link transition" href="/#blog">Blog</a>
+            <a class="nav-link transition" href="/#reviews">Reviews</a>
+            <a class="nav-link transition" href="/#faq">FAQ</a>
+            <a class="nav-link transition" href="/contact/">Contact</a>
+          </div>
+          <div class="hidden items-center gap-3 md:flex">
+            <a href="/login/" aria-current="page" class="px-3 py-2 text-[13px] font-semibold text-slate-200 transition">Log in</a>
+            <a href="/register/" class="btn-primary min-h-10 rounded-lg px-4 text-[13px]">Sign up <span aria-hidden="true">↗</span></a>
+          </div>
+          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu site-container pb-4 md:hidden" hidden>
+          <div class="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#home">Home</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#features">Why Us</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/about/">About</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#services">Services</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#how-it-works">How It Works</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#blog">Blog</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#reviews">Reviews</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#faq">FAQ</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/contact/">Contact</a>
+            <div class="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+              <a href="/login/" aria-current="page" class="btn-secondary min-h-10 rounded-lg px-3 text-xs">Log in</a>
+              <a href="/register/" class="btn-primary min-h-10 rounded-lg px-3 text-xs">Sign up <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main">
+        <section class="auth-page section-divider relative isolate overflow-hidden bg-hero-radial" aria-labelledby="login-title">
+          <div class="hero-grid pointer-events-none absolute inset-0"></div>
+          <div class="hero-orb pointer-events-none absolute -right-36 top-24 h-64 w-64 rounded-full sm:h-[420px] sm:w-[420px]"></div>
+          <div class="site-container relative section-space">
+            <div class="auth-layout grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+              <section data-about-reveal class="auth-form-card premium-card relative z-10 rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-5 sm:p-8 lg:p-9" aria-labelledby="login-title">
+                <p class="eyebrow-line mb-4"><span class="h-px w-8 bg-mint/40"></span>WELCOME BACK</p>
+                <h1 id="login-title" class="max-w-xl text-3xl font-semibold leading-[1.12] tracking-[-.05em] text-white sm:text-4xl lg:text-[3.3rem]">Log in to your <span class="text-lime">dashboard.</span></h1>
+                <p class="mt-4 max-w-lg text-sm leading-7 text-slate-300">Pick up where you left off and keep every order easy to follow.</p>
+                <div class="pg-demo-notice mt-6" role="note"><span class="pg-demo-notice-mark" aria-hidden="true">i</span><p><strong>Demo only:</strong> authentication isn’t connected. Your credentials are not checked, sent or saved.</p></div>
+
+                <form id="login-form" class="pg-form mt-7 space-y-5" method="post" novalidate>
+                  <div class="pg-field">
+                    <label class="pg-label" for="login-email">Email address</label>
+                    <input class="pg-control" id="login-email" name="email" type="email" inputmode="email" autocomplete="email" required data-validate data-field-label="Email address" data-error-id="login-email-error" aria-describedby="login-email-help login-email-error" aria-invalid="false" />
+                    <p class="pg-help" id="login-email-help">Use the email linked to your account.</p>
+                    <p class="pg-error" id="login-email-error" hidden></p>
+                  </div>
+                  <div class="pg-field">
+                    <label class="pg-label" for="login-password">Password</label>
+                    <div class="pg-password-wrap">
+                      <input class="pg-control pg-password-control" id="login-password" name="password" type="password" autocomplete="current-password" required data-validate data-field-label="Password" data-error-id="login-password-error" aria-describedby="login-password-error" aria-invalid="false" />
+                      <button class="pg-password-toggle" type="button" data-password-toggle aria-controls="login-password" aria-label="Show password" aria-pressed="false">
+                        <svg data-password-show-icon viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.2 10s2.8-4.6 7.8-4.6 7.8 4.6 7.8 4.6-2.8 4.6-7.8 4.6S2.2 10 2.2 10Z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.1" stroke="currentColor" stroke-width="1.5"/></svg>
+                        <svg data-password-hide-icon viewBox="0 0 20 20" fill="none" aria-hidden="true" hidden><path d="m3 3 14 14M8.6 5.7c.5-.2 1-.3 1.4-.3 5 0 7.8 4.6 7.8 4.6a13 13 0 0 1-2.2 2.7M5.6 5.7C3.4 7 2.2 10 2.2 10s2.8 4.6 7.8 4.6c.8 0 1.6-.2 2.2-.4M8.2 8.2a2.5 2.5 0 0 0 3.6 3.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </button>
+                    </div>
+                    <p class="pg-error" id="login-password-error" hidden></p>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <label class="pg-checkbox-label" for="login-remember"><input class="pg-checkbox" id="login-remember" name="remember" type="checkbox" value="yes" /><span>Remember me</span></label>
+                    <a class="text-xs font-semibold text-mint underline decoration-mint/30 underline-offset-4 transition hover:text-lime" href="/forgot-password/">Forgot password?</a>
+                  </div>
+                  <p id="login-status" class="pg-status" role="status" aria-live="polite" hidden></p>
+                  <button class="btn-primary pg-submit w-full min-h-[52px]" type="submit" data-submit-button>
+                    <span data-submit-label>Log in <span aria-hidden="true">↗</span></span>
+                    <span data-submit-progress hidden><span class="form-spinner" aria-hidden="true"></span> Preparing…</span>
+                  </button>
+                </form>
+                <p class="mt-6 text-center text-sm text-muted">New to PulseGrow? <a class="font-semibold text-lime underline decoration-lime/30 underline-offset-4" href="/register/">Create a free account</a></p>
+              </section>
+
+              <aside data-about-reveal class="auth-visual auth-visual-login premium-card relative hidden min-h-[650px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b1711] lg:block" aria-label="PulseGrow dashboard inspiration">
+                <img class="auth-visual-image" src="../assets/pulsegrow-auth-login.png" width="880" height="1100" alt="Illustrated creator reviewing campaign orders and a growth chart on a laptop." fetchpriority="high" decoding="async" />
+                <span class="auth-visual-glow auth-visual-glow-top" aria-hidden="true"></span>
+                <div class="auth-visual-shade" aria-hidden="true"></div>
+                <div class="auth-visual-content">
+                  <div class="auth-stat-row" aria-label="PulseGrow statistics">
+                    <div class="auth-stat-chip"><strong>2.4M+</strong><span>Orders delivered</span></div>
+                    <div class="auth-stat-chip"><strong>24/7</strong><span>Support available</span></div>
+                  </div>
+                  <article class="auth-testimonial-card premium-card" aria-label="Customer testimonial">
+                    <div class="flex items-center justify-between gap-4"><span class="text-[11px] tracking-[.12em] text-lime" aria-label="Five stars">★★★★★</span><span class="text-[10px] uppercase tracking-[.13em] text-muted">Ava M. · Social media manager</span></div>
+                    <blockquote class="mt-3 text-sm leading-6 text-slate-100">“The dashboard is clear, and I can track client orders in one place. It has saved me a few hours every week.”</blockquote>
+                  </article>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </section>
+      </main>
+      <!-- Shared site footer. -->
+      <footer id="footer" class="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]">
+        <div class="footer-wordmark" aria-hidden="true">PULSE<span>GROW</span></div>
+        <div class="site-container relative z-10 py-12 sm:py-14"><div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
+          <div><a href="/#home" class="inline-flex items-center gap-2.5"><span class="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-[#07110d]"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span></a><p class="mt-4 max-w-xs text-xs leading-6 text-muted">Thoughtful tools for creators, brands and agencies ready to grow their social presence.</p><div class="mt-5 flex gap-2"><a href="#footer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition">◎</a><a href="#footer" aria-label="TikTok" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition">♪</a><a href="#footer" aria-label="Telegram" class="flex h-9 w-9 items-center justify-center rounded-xl border border-white/[0.08] text-slate-400 transition">↗</a></div></div>
+          <div><h3 class="text-xs font-semibold text-white">Explore</h3><ul class="mt-4 space-y-3 text-xs text-muted"><li><a href="/#features" class="transition">Why Us</a></li><li><a href="/about/" class="transition">About</a></li><li><a href="/#services" class="transition">Services</a></li><li><a href="/#how-it-works" class="transition">How It Works</a></li><li><a href="/#blog" class="transition">Blog</a></li><li><a href="/#reviews" class="transition">Reviews</a></li></ul></div>
+          <div><h3 class="text-xs font-semibold text-white">Help &amp; support</h3><ul class="mt-4 space-y-3 text-xs text-muted"><li><a href="/#faq" class="transition">FAQ</a></li><li><a href="/contact/" class="transition">Contact support</a></li><li><a href="mailto:support@pulsegrow.com" class="transition">Email support</a></li><li><a href="#footer" class="transition">Terms of service</a></li><li><a href="#footer" class="transition">Privacy policy</a></li></ul></div>
+          <div><h3 class="text-xs font-semibold text-white">Stay in the loop</h3><p class="mt-4 text-xs leading-5 text-muted">Occasional ideas for your next big move. No spam.</p><form id="newsletter-form" class="pg-form mt-3 flex gap-2" novalidate><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" required data-validate data-field-label="Email address" data-error-id="newsletter-email-error" aria-describedby="newsletter-email-error" aria-invalid="false" placeholder="Your email address" class="pg-control pg-newsletter-control min-w-0 flex-1" /><button id="newsletter-submit" type="submit" data-submit-button class="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition" aria-label="Subscribe" aria-busy="false"><span data-submit-label><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-submit-progress hidden><span class="form-spinner" aria-hidden="true"></span></span></button></form><p id="newsletter-email-error" class="pg-error" hidden></p><p id="newsletter-message" class="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint" role="status" aria-live="polite" hidden></p></div>
+        </div><div class="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between"><p>© <span id="year">2026</span> PulseGrow. All rights reserved.</p><div class="flex flex-wrap items-center gap-4"><span>Made for creators who keep moving</span><a href="/#home" class="inline-flex items-center gap-1.5 transition">Back to top <svg viewBox="0 0 20 20" class="h-3.5 w-3.5" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div><p class="mt-4 max-w-4xl text-[11px] leading-5 text-slate-400">PulseGrow is a concept site. Service names, prices, statistics, payment options and reviews are examples; replace them with verified panel details before launch. Follow the terms and policies of each social platform.</p></div>
+      </footer>
+    </div>
+    <a href="/contact/" class="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night" aria-label="Email PulseGrow support" title="Contact support"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+    <button id="back-to-top" class="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <script src="../form-ui.js?v=20261009-pages" defer></script>
+    <script src="../app.js?v=20261009-pages" defer></script>
+    <script src="../page-forms.js?v=20261009-pages" defer></script>
+  </body>
+</html>
