@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Three step data flow diagram">
+  <title>PulseGrow API request flow</title>
+  <defs>
+    <linearGradient id="pgFlowPlate" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1c15"/>
+      <stop offset="1" stop-color="#09140f"/>
+    </linearGradient>
+    <linearGradient id="pgFlowEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#47dfa0" stop-opacity=".05"/>
+      <stop offset=".5" stop-color="#47dfa0" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#bdff4a" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="pgFlowIcon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bdff4a"/>
+      <stop offset="1" stop-color="#47dfa0"/>
+    </linearGradient>
+    <radialGradient id="pgFlowGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#47dfa0" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#47dfa0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pgFlowGlowLime" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#bdff4a" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#bdff4a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pgFlowSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="400" fill="none"/>
+
+  <!-- Connectors -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M356 200 H404" stroke="url(#pgFlowEdge)" stroke-width="3"/>
+    <path d="M796 200 H844" stroke="url(#pgFlowEdge)" stroke-width="3"/>
+    <path d="M418 193 L432 200 L418 207" stroke="#bdff4a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M858 193 L872 200 L858 207" stroke="#bdff4a" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="392" cy="200" r="4" fill="#47dfa0"/>
+    <circle cx="840" cy="200" r="4" fill="#bdff4a"/>
+  </g>
+
+  <!-- Node 1: your app or site -->
+  <g>
+    <ellipse cx="200" cy="200" rx="150" ry="96" fill="url(#pgFlowGlow)" opacity=".55"/>
+    <rect x="60" y="104" width="280" height="192" rx="26" fill="url(#pgFlowPlate)" stroke="#1d3227" stroke-width="1.5"/>
+    <rect x="60" y="104" width="280" height="192" rx="26" fill="none" stroke="#47dfa0" stroke-opacity=".18" stroke-width="1"/>
+    <g transform="translate(200 200)">
+      <rect x="-52" y="-46" width="104" height="76" rx="12" fill="#07110d" stroke="#1d3227" stroke-width="1.5"/>
+      <path d="M-52 -30 H52" stroke="#1d3227" stroke-width="1.5"/>
+      <circle cx="-41" cy="-37" r="3" fill="#47dfa0"/>
+      <circle cx="-30" cy="-37" r="3" fill="#91a49a" opacity=".7"/>
+      <circle cx="-19" cy="-37" r="3" fill="#91a49a" opacity=".45"/>
+      <g stroke="url(#pgFlowIcon)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M-30 6 H30"/>
+        <path d="M-30 -8 H4"/>
+        <path d="M-30 20 H16"/>
+      </g>
+      <path d="M-30 38 H56" stroke="#1d3227" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-30 38 H34" stroke="url(#pgFlowIcon)" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+    </g>
+  </g>
+
+  <!-- Node 2: PulseGrow API -->
+  <g>
+    <ellipse cx="600" cy="200" rx="168" ry="104" fill="url(#pgFlowGlowLime)" opacity=".75"/>
+    <rect x="440" y="96" width="320" height="208" rx="28" fill="url(#pgFlowPlate)" stroke="#1d3227" stroke-width="1.5"/>
+    <rect x="440" y="96" width="320" height="208" rx="28" fill="none" stroke="#bdff4a" stroke-opacity=".28" stroke-width="1.2"/>
+    <g transform="translate(600 200)">
+      <g stroke="url(#pgFlowIcon)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#pgFlowSoft)" opacity=".55">
+        <path d="M-16 -40 L-52 0 L-16 40"/>
+        <path d="M16 -40 L52 0 L16 40"/>
+      </g>
+      <g stroke="url(#pgFlowIcon)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M-16 -40 L-52 0 L-16 40"/>
+        <path d="M16 -40 L52 0 L16 40"/>
+      </g>
+      <circle cx="0" cy="0" r="13" fill="none" stroke="#bdff4a" stroke-width="3.4"/>
+      <circle cx="0" cy="0" r="4.6" fill="#bdff4a"/>
+    </g>
+  </g>
+
+  <!-- Node 3: order delivery and status -->
+  <g>
+    <ellipse cx="1000" cy="200" rx="150" ry="96" fill="url(#pgFlowGlow)" opacity=".5"/>
+    <rect x="860" y="104" width="280" height="192" rx="26" fill="url(#pgFlowPlate)" stroke="#1d3227" stroke-width="1.5"/>
+    <rect x="860" y="104" width="280" height="192" rx="26" fill="none" stroke="#47dfa0" stroke-opacity=".18" stroke-width="1"/>
+    <g transform="translate(1000 200)">
+      <circle cx="-24" cy="-4" r="36" fill="#07110d" stroke="#1d3227" stroke-width="1.5"/>
+      <path d="M-38 -4 L-30 6 L-12 -16" stroke="#47dfa0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g transform="translate(16 -6)">
+        <path d="M0 34 L12 22 L22 27 L36 6" stroke="url(#pgFlowIcon)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="36" cy="6" r="5" fill="#bdff4a"/>
+        <path d="M0 38 H40" stroke="#1d3227" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

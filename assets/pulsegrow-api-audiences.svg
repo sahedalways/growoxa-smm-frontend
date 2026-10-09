@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="64" viewBox="0 0 192 64" role="img" aria-label="Reseller, agency and developer icons">
+  <title>PulseGrow API audience icons</title>
+  <desc>Line icon set: a reseller storefront, an agency briefcase and developer code brackets. Icons inherit the current text colour.</desc>
+
+  <symbol id="pg-audience-reseller" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 24h48"/>
+      <path d="M12 24v28a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V24"/>
+      <path d="M10 24 14 12a3 3 0 0 1 2.8-2h30.4A3 3 0 0 1 50 12l4 12"/>
+      <path d="M26 34h12v22H26z"/>
+      <path d="M26 34l-3.4-3.4a2 2 0 0 0-2.8 0L17 33.8"/>
+      <path d="M38 34l3.4-3.4a2 2 0 0 1 2.8 0L47 33.8"/>
+      <path d="M8 58h48"/>
+    </g>
+  </symbol>
+
+  <symbol id="pg-audience-agency" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="7" y="20" width="50" height="34" rx="5"/>
+      <path d="M24 20v-4a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v4"/>
+      <path d="M7 32h50"/>
+      <path d="M26 41h12"/>
+      <circle cx="32" cy="14" r="3"/>
+      <path d="M14 14a7 7 0 0 1 0-6"/>
+      <path d="M50 14a7 7 0 0 0 0-6"/>
+    </g>
+  </symbol>
+
+  <symbol id="pg-audience-developer" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M24 18 10 32l14 14"/>
+      <path d="M40 18l14 14-14 14"/>
+      <path d="M35 14 29 50"/>
+    </g>
+  </symbol>
+</svg>
