@@ -1159,6 +1159,17 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .services-hero-layout { width: 100%; }
 .services-hero-image { object-position: center center; }
 .services-hero-scrim { background: linear-gradient(90deg,#07110d 18%,rgba(7,17,13,.82) 42%,rgba(7,17,13,.25) 68%,rgba(7,17,13,.45) 100%); }
+.services-hero-kicker { display: inline-flex; align-items: center; gap: .65rem; border: 1px solid rgba(71,223,160,.2); border-radius: 999px; background: rgba(7,17,13,.7); padding: .58rem .9rem; color: #c0d1c6; font-size: 9px; font-weight: 800; letter-spacing: .17em; }
+.services-hero-kicker-pulse { position: relative; width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px rgba(189,255,74,.55); }
+.services-hero-title-accent { color: var(--lime); }
+.services-hero-platform-row { display: flex; width: max-content; max-width: 100%; flex-wrap: wrap; align-items: center; gap: .85rem; margin-top: 1.8rem; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: linear-gradient(110deg,rgba(11,27,18,.86),rgba(8,20,14,.68)); padding: .8rem .95rem; box-shadow: 0 16px 40px rgba(0,0,0,.18); backdrop-filter: blur(14px); }
+.services-hero-platform-marks { display: flex; align-items: center; padding-left: 2px; }
+.services-hero-platform-mark, .services-hero-platform-more { display: inline-flex; width: 31px; height: 31px; flex: 0 0 31px; align-items: center; justify-content: center; margin-left: -5px; border: 2px solid #0b1711; border-radius: 10px; background: var(--platform-color); color: #fff; font-size: 8px; font-weight: 850; letter-spacing: -.02em; }
+.services-hero-platform-mark:first-child { margin-left: 0; }
+.services-hero-platform-more { background: rgba(255,255,255,.09); color: #d7e3db; font-size: 8px; }
+.services-hero-platform-copy { min-width: 150px; }
+.services-hero-platform-copy p { color: #eef4f0; font-size: 10px; font-weight: 700; line-height: 1.35; }
+.services-hero-platform-copy span { display: block; margin-top: .2rem; color: #91a49a; font-size: 9px; line-height: 1.4; }
 .services-stat { min-width: 0; text-align: center; }
 .services-stat > p { color: #f7faf8; font-size: 1.8rem; font-weight: 700; letter-spacing: -.055em; line-height: 1.1; }
 .services-stat > p span { color: var(--lime); }
