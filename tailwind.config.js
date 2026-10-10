@@ -4,6 +4,8 @@ module.exports = {
     './index.html',
     './404.html',
     './about/**/*.html',
+    './services/**/*.html',
+    './services/**/*.js',
     './blog/**/*.html',
     './contact/**/*.html',
     './login/**/*.html',
