@@ -136,19 +136,25 @@
     return element;
   };
 
+  const serviceTypeIcons = {
+    Audience: 'audience-3d.png',
+    Engagement: 'engagement-3d.png',
+    'Views & plays': 'views-plays-3d.png',
+  };
+
   const makeServiceCard = (service) => {
     const card = makeElement('article', 'platform-service-card');
     card.setAttribute('role', 'listitem');
 
     const top = makeElement('div', 'platform-service-card-top');
     const category = makeElement('span', 'platform-service-category', service.type);
-    const markWrap = makeElement('img', 'platform-service-platform-mark');
-    markWrap.src = `../../assets/platform-icons/${platform.icon}`;
-    markWrap.width = 44;
-    markWrap.height = 44;
-    markWrap.alt = '';
-    markWrap.setAttribute('aria-hidden', 'true');
-    top.append(category, markWrap);
+    const icon = makeElement('img', 'platform-service-type-icon');
+    icon.src = `../../assets/subservice-icons/${serviceTypeIcons[service.type]}`;
+    icon.width = 56;
+    icon.height = 56;
+    icon.alt = '';
+    icon.setAttribute('aria-hidden', 'true');
+    top.append(category, icon);
 
     const heading = makeElement('h3', 'platform-service-name', service.name);
     const copy = makeElement('p', 'platform-service-description', service.description);
