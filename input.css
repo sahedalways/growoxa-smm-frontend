@@ -1173,10 +1173,10 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .platform-directory-clear[hidden], .platform-directory-card[hidden], .platform-directory-empty[hidden] { display: none; }
 .platform-directory-count { margin-left: auto; padding-bottom: .2rem; color: #d9e2dc; font-size: 12px; font-weight: 650; }
 .platform-directory-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: .8rem; }
-.platform-directory-card { display: flex; min-width: 0; min-height: 248px; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-radius: 18px; background: linear-gradient(145deg,rgba(16,32,23,.94),rgba(9,20,14,.98)); padding: 1.15rem; transition: transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease; }
+.platform-directory-card { display: flex; min-width: 0; min-height: 285px; flex-direction: column; overflow: hidden; border: 1px solid rgba(255,255,255,.075); border-radius: 18px; background: linear-gradient(145deg,rgba(16,32,23,.94),rgba(9,20,14,.98)); padding: 1.15rem; transition: transform .24s cubic-bezier(.22,1,.36,1),border-color .24s ease,box-shadow .24s ease; }
 .platform-directory-card:hover { transform: translateY(-3px); border-color: rgba(71,223,160,.32); box-shadow: 0 18px 36px rgba(0,0,0,.2); }
-.platform-directory-heading { display: flex; min-width: 0; align-items: center; gap: .85rem; }
-.platform-directory-mark { display: inline-flex; width: 44px; height: 44px; flex: 0 0 44px; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.12); border-radius: 13px; background: var(--platform-color); color: var(--platform-ink); font-size: 12px; font-weight: 850; letter-spacing: -.025em; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+.platform-directory-heading { display: flex; min-width: 0; align-items: flex-start; flex-direction: column; gap: .7rem; }
+.platform-directory-icon { display: block; width: 72px; height: 72px; flex: 0 0 72px; object-fit: contain; filter: drop-shadow(0 8px 12px rgba(0,0,0,.26)); }
 .platform-directory-name { min-width: 0; margin: 0; overflow: hidden; color: #eef4ef; font-size: 16px; font-weight: 700; letter-spacing: -.025em; text-overflow: ellipsis; white-space: nowrap; }
 .platform-directory-description { flex: 1 1 auto; margin: 1rem 0 1.15rem; color: #9aaba1; font-size: 12px; line-height: 1.7; }
 .platform-directory-button { display: flex; min-height: 42px; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: .75rem; border: 1px solid rgba(71,223,160,.2); border-radius: 10px; background: rgba(71,223,160,.055); padding: .55rem .75rem; color: #8de5bc; font-size: 10px; font-weight: 750; transition: border-color .2s ease,background-color .2s ease,color .2s ease; }
@@ -1190,7 +1190,7 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .platform-detail-hero { background: radial-gradient(ellipse at 84% 28%,rgba(71,223,160,.11),transparent 33%),linear-gradient(180deg,rgba(12,28,19,.62),rgba(7,17,13,.08)); }
 .platform-detail-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .platform-detail-identity { display: flex; min-width: 0; align-items: flex-start; gap: 1.2rem; }
-.platform-detail-mark { display: inline-flex; width: 60px; height: 60px; flex: 0 0 60px; align-items: center; justify-content: center; margin-top: .15rem; border: 1px solid rgba(255,255,255,.16); border-radius: 17px; background: var(--platform-color); color: var(--platform-ink); font-size: 16px; font-weight: 850; letter-spacing: -.03em; box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 12px 32px rgba(0,0,0,.2); }
+.platform-detail-mark { display: block; width: 84px; height: 84px; flex: 0 0 84px; margin-top: .1rem; object-fit: contain; filter: drop-shadow(0 12px 18px rgba(0,0,0,.3)); }
 .platform-detail-title { color: #f6f9f7; font-size: clamp(2rem,5vw,3.45rem); font-weight: 650; letter-spacing: -.06em; line-height: 1.08; }
 .platform-detail-description { max-width: 600px; margin-top: .85rem; color: #a8b7ae; font-size: 14px; line-height: 1.8; }
 .platform-detail-unavailable { max-width: 620px; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; background: rgba(255,255,255,.025); padding: clamp(1.25rem,4vw,2rem); }

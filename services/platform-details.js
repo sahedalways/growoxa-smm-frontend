@@ -168,9 +168,7 @@
     return card;
   };
 
-  mark.textContent = platform.mark;
-  mark.style.setProperty('--platform-color', platform.color);
-  mark.style.setProperty('--platform-ink', platform.ink);
+  mark.src = `/assets/platform-icons/${requestedPlatform}-3d.png`;
   title.textContent = `${platform.name} services`;
   description.textContent = platform.description;
   breadcrumb.textContent = platform.name;
