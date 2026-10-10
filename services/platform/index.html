@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110d" />
+    <meta name="description" content="Explore platform-specific example services in the PulseGrow panel." />
+    <link rel="canonical" href="https://luminous-fudge-d9f701.netlify.app/services/platform/" />
+    <meta property="og:title" content="Platform Services | PulseGrow" />
+    <meta property="og:description" content="Explore platform-specific example services in the PulseGrow panel." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://luminous-fudge-d9f701.netlify.app/services/platform/" />
+    <meta property="og:image" content="https://luminous-fudge-d9f701.netlify.app/assets/pulsegrow-services-hero-bg.png" />
+    <title>Platform Services | PulseGrow</title>
+    <link rel="stylesheet" href="../../styles.css?v=20261010-platform-details" />
+  </head>
+  <body class="bg-night font-sans text-white antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-lime focus:px-4 focus:py-3 focus:font-bold focus:text-night">Skip to content</a>
+    <div class="min-h-screen overflow-x-clip">
+      <header class="site-header sticky top-0 z-50">
+        <nav class="nav-inner site-container flex items-center justify-between" aria-label="Main navigation">
+          <a href="/#home" class="flex items-center gap-2.5" aria-label="PulseGrow home">
+            <span class="brand-mark flex h-9 w-9 items-center justify-center rounded-xl text-[#07110d]" aria-hidden="true"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none"><path d="M4 15.8c2.6-4.8 5.2-7.2 8-7.2 2.3 0 3.4 1.4 4.8 1.4 1.1 0 2.1-.6 3.2-1.8M4 19c3.7-2 6.4-3 8-3 2.5 0 3.8 1.4 5.3 1.4 1.2 0 2.1-.3 2.7-.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 5.5h.01" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></span>
+            <span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span>
+          </a>
+          <div class="hidden items-center gap-6 text-[13px] font-medium text-slate-300 lg:flex xl:gap-8">
+            <a class="nav-link transition" href="/#home">Home</a>
+            <a class="nav-link transition" href="/about/">About</a>
+            <a class="nav-link transition text-lime" href="/services/" aria-current="page">Services</a>
+            <a class="nav-link transition" href="/api/">API</a>
+            <a class="nav-link transition" href="/blog/">Blog</a>
+            <a class="nav-link transition" href="/contact/">Contact</a>
+          </div>
+          <div class="hidden items-center gap-3 lg:flex">
+            <a href="/login/" class="px-3 py-2 text-[13px] font-semibold text-slate-200 transition">Log in</a>
+            <a href="/register/" class="btn-primary min-h-10 rounded-lg px-4 text-[13px]">Sign up <span aria-hidden="true">↗</span></a>
+          </div>
+          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </nav>
+        <div id="mobile-menu" class="mobile-menu site-container pb-4 lg:hidden" hidden>
+          <div class="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#home">Home</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/about/">About</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-lime" href="/services/" aria-current="page">Services</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/api/">API</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/blog/">Blog</a>
+            <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/contact/">Contact</a>
+            <div class="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+              <a href="/login/" class="btn-secondary min-h-10 rounded-lg px-3 text-xs">Log in</a>
+              <a href="/register/" class="btn-primary min-h-10 rounded-lg px-3 text-xs">Sign up <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main">
+        <section class="platform-detail-hero section-divider relative isolate overflow-hidden" aria-label="Platform details">
+          <div class="site-container relative z-10 py-12 sm:py-16 lg:py-20">
+            <nav aria-label="Breadcrumb" class="mb-8 text-[11px] text-muted">
+              <ol class="flex flex-wrap items-center gap-2">
+                <li><a href="/#home" class="transition hover:text-white">Home</a></li>
+                <li aria-hidden="true">/</li>
+                <li><a href="/services/" class="transition hover:text-white">Services</a></li>
+                <li aria-hidden="true">/</li>
+                <li id="platform-detail-breadcrumb" class="text-lime" aria-current="page">Platform</li>
+              </ol>
+            </nav>
+
+            <div id="platform-detail-content" hidden>
+              <div class="platform-detail-intro">
+                <div class="platform-detail-identity">
+                  <span id="platform-detail-mark" class="platform-detail-mark" aria-hidden="true">PG</span>
+                  <div class="min-w-0">
+                    <p class="eyebrow-line mb-3"><span class="h-px w-8 bg-mint/40"></span>Platform details</p>
+                    <h1 id="platform-detail-title" class="platform-detail-title">Platform services</h1>
+                    <p id="platform-detail-description" class="platform-detail-description"></p>
+                  </div>
+                </div>
+                <a href="/services/#catalog" class="btn-secondary min-h-11 shrink-0 px-4 text-xs"><span aria-hidden="true">←</span> All platforms</a>
+              </div>
+            </div>
+
+            <div id="platform-detail-unavailable" class="platform-detail-unavailable" hidden>
+              <p class="eyebrow-line mb-3"><span class="h-px w-8 bg-mint/40"></span>Platform not found</p>
+              <h1 class="section-title">Choose a platform to explore.</h1>
+              <p class="section-copy">Pick a platform from the directory to see its example service list.</p>
+              <a href="/services/#catalog" class="btn-primary mt-6 min-h-11 px-5 text-xs">Back to all platforms <span aria-hidden="true">↗</span></a>
+            </div>
+            <noscript><p class="platform-detail-unavailable">Enable JavaScript to load this platform’s example services. <a class="text-mint underline" href="/services/">Return to the platform directory</a>.</p></noscript>
+          </div>
+        </section>
+
+        <section id="platform-service-section" class="section-divider site-container section-space" aria-labelledby="platform-services-title" hidden>
+          <div class="platform-services-heading">
+            <div>
+              <p class="eyebrow-line mb-4"><span class="h-px w-8 bg-mint/40"></span>Platform service list</p>
+              <h2 id="platform-services-title" class="section-title">Services for <span id="platform-services-title-name" class="text-lime"></span></h2>
+              <p class="section-copy">Browse the example services associated with this platform. Each option is shown with its category, description, and illustrative rate.</p>
+            </div>
+            <p id="platform-service-count" class="platform-service-count" role="status" aria-live="polite"></p>
+          </div>
+          <div id="platform-service-grid" class="platform-services-grid mt-8" role="list" aria-label="Example services"></div>
+          <p class="platform-services-disclaimer mt-6">Examples only — service names, rates, availability, and delivery details are placeholders, not live quotes. Follow the terms and policies of the selected platform.</p>
+        </section>
+
+        <section id="platform-detail-signup" class="section-divider site-container pb-16 sm:pb-20" hidden>
+          <div class="platform-detail-cta rounded-[24px] border border-mint/15 px-6 py-7 sm:px-9 sm:py-9">
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div><p class="eyebrow-line mb-3"><span class="h-px w-8 bg-mint/40"></span>Ready to continue?</p><h2 class="text-2xl font-semibold tracking-[-.04em] text-white sm:text-3xl">Explore your options in the panel.</h2><p class="mt-2 max-w-xl text-sm leading-6 text-muted">Create an account to continue to the PulseGrow panel and review current service information.</p></div>
+              <a id="platform-detail-register" href="/register/" class="btn-primary min-h-12 shrink-0 px-5">Create an account <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="section-divider border-t border-white/[0.07] bg-[#060e0a]">
+        <div class="site-container py-8 sm:py-10">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <a href="/#home" class="inline-flex items-center gap-2.5"><span class="brand-mark flex h-8 w-8 items-center justify-center rounded-xl text-[#07110d]" aria-hidden="true">↗</span><span class="text-base font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span></a>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted"><a href="/services/" class="transition hover:text-white">All platforms</a><a href="/contact/" class="transition hover:text-white">Contact support</a><a href="/privacy-policy/" class="transition hover:text-white">Privacy policy</a></div>
+          </div>
+          <p class="mt-5 border-t border-white/[0.07] pt-4 text-[11px] leading-5 text-slate-500">PulseGrow is a concept site. Service names, rates, and descriptions are examples and should be replaced with verified panel details before launch.</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="../platform-details.js?v=20261010-platform-details" defer></script>
+    <script src="../../app.js?v=20261009-api" defer></script>
+  </body>
+</html>
