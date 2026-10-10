@@ -2,7 +2,7 @@
 (() => {
   const platformData = {
     youtube: {
-      name: 'YouTube', mark: 'YT', color: '#ff3030', ink: '#ffffff',
+      name: 'YouTube', icon: 'youtube-3d.png',
       description: 'Explore channel-focused services for video creators and growing communities.',
       services: [
         { name: 'Subscribers', type: 'Audience', rate: 0.32, description: 'Illustrative audience option for a YouTube channel.' },
@@ -11,7 +11,7 @@
       ],
     },
     facebook: {
-      name: 'Facebook', mark: 'f', color: '#1877f2', ink: '#ffffff',
+      name: 'Facebook', icon: 'facebook-3d.png',
       description: 'Find platform-focused services for pages, creators, and communities.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 0.24, description: 'Illustrative audience option for a Facebook profile or page.' },
@@ -20,7 +20,7 @@
       ],
     },
     instagram: {
-      name: 'Instagram', mark: 'IG', color: '#d94d83', ink: '#ffffff',
+      name: 'Instagram', icon: 'instagram-3d.png',
       description: 'Browse creator and brand services for a visual-first social presence.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 1.20, description: 'Illustrative audience option for an Instagram profile.' },
@@ -29,7 +29,7 @@
       ],
     },
     tiktok: {
-      name: 'TikTok', mark: 'TT', color: '#1a2028', ink: '#ffffff',
+      name: 'TikTok', icon: 'tiktok-3d.png',
       description: 'Explore options built for short-form creators and video campaigns.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 0.27, description: 'Illustrative audience option for a TikTok profile.' },
@@ -38,7 +38,7 @@
       ],
     },
     telegram: {
-      name: 'Telegram', mark: 'TG', color: '#229ed9', ink: '#ffffff',
+      name: 'Telegram', icon: 'telegram-3d.png',
       description: 'Discover channel and community services for your next campaign.',
       services: [
         { name: 'Members', type: 'Audience', rate: 0.29, description: 'Illustrative audience option for a Telegram channel or group.' },
@@ -47,7 +47,7 @@
       ],
     },
     x: {
-      name: 'X / Twitter', mark: 'X', color: '#272b30', ink: '#ffffff',
+      name: 'X / Twitter', icon: 'x-3d.png',
       description: 'Browse services for building an audience and joining conversations.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 0.38, description: 'Illustrative audience option for an X profile.' },
@@ -56,7 +56,7 @@
       ],
     },
     linkedin: {
-      name: 'LinkedIn', mark: 'in', color: '#0a66c2', ink: '#ffffff',
+      name: 'LinkedIn', icon: 'linkedin-3d.png',
       description: 'Find professional-network services for profiles, pages, and posts.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 0.46, description: 'Illustrative audience option for a LinkedIn profile or page.' },
@@ -65,7 +65,7 @@
       ],
     },
     discord: {
-      name: 'Discord', mark: 'DS', color: '#5865f2', ink: '#ffffff',
+      name: 'Discord', icon: 'discord-3d.png',
       description: 'Explore community-focused services for servers and members.',
       services: [
         { name: 'Members', type: 'Audience', rate: 0.55, description: 'Illustrative audience option for a Discord server.' },
@@ -74,7 +74,7 @@
       ],
     },
     spotify: {
-      name: 'Spotify', mark: '♪', color: '#1db954', ink: '#06140b',
+      name: 'Spotify', icon: 'spotify-3d.png',
       description: 'Browse music and artist services for tracks, releases, and profiles.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 0.45, description: 'Illustrative audience option for an artist profile.' },
@@ -83,7 +83,7 @@
       ],
     },
     twitch: {
-      name: 'Twitch', mark: 'TW', color: '#9146ff', ink: '#ffffff',
+      name: 'Twitch', icon: 'twitch-3d.png',
       description: 'Find streaming services for live creators and their communities.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 0.62, description: 'Illustrative audience option for a Twitch channel.' },
@@ -92,7 +92,7 @@
       ],
     },
     soundcloud: {
-      name: 'SoundCloud', mark: 'SC', color: '#ff6b16', ink: '#ffffff',
+      name: 'SoundCloud', icon: 'soundcloud-3d.png',
       description: 'Explore audio and artist services for tracks, albums, and profiles.',
       services: [
         { name: 'Followers', type: 'Audience', rate: 0.52, description: 'Illustrative audience option for a SoundCloud profile.' },
@@ -142,10 +142,12 @@
 
     const top = makeElement('div', 'platform-service-card-top');
     const category = makeElement('span', 'platform-service-category', service.type);
-    const markWrap = makeElement('span', 'platform-service-platform-mark', platform.mark);
+    const markWrap = makeElement('img', 'platform-service-platform-mark');
+    markWrap.src = `../../assets/platform-icons/${platform.icon}`;
+    markWrap.width = 44;
+    markWrap.height = 44;
+    markWrap.alt = '';
     markWrap.setAttribute('aria-hidden', 'true');
-    markWrap.style.setProperty('--platform-color', platform.color);
-    markWrap.style.setProperty('--platform-ink', platform.ink);
     top.append(category, markWrap);
 
     const heading = makeElement('h3', 'platform-service-name', service.name);
@@ -168,7 +170,7 @@
     return card;
   };
 
-  mark.src = `/assets/platform-icons/${requestedPlatform}-3d.png`;
+  mark.src = `../../assets/platform-icons/${platform.icon}`;
   title.textContent = `${platform.name} services`;
   description.textContent = platform.description;
   breadcrumb.textContent = platform.name;
