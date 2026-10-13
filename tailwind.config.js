@@ -24,7 +24,7 @@ module.exports = {
   theme: {
     extend: {
       screens: {
-        nav: '991px',
+        nav: '768px',
       },
       colors: {
         night: '#07110d',
