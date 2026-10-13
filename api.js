@@ -381,13 +381,11 @@
       <div class="table-scroll doc-table-wrap" tabindex="0" role="region" aria-label="Request parameters">
         <table class="doc-table doc-table--params">
           <caption class="sr-only">Request parameters</caption>
-          <thead><tr><th scope="col">Parameter</th><th scope="col">Type</th><th scope="col">Required</th><th scope="col">Description</th></tr></thead>
+          <thead><tr><th scope="col">Parameter</th><th scope="col">Description</th></tr></thead>
           <tbody>
             ${params.map((param) => `
               <tr>
-                <th scope="row"><code class="doc-inline-code">${escapeHtml(param.name)}</code></th>
-                <td>${escapeHtml(param.type)}</td>
-                <td><span class="doc-req ${param.required ? 'doc-req--yes' : 'doc-req--no'}">${param.required ? 'Required' : 'Optional'}</span></td>
+                <th scope="row"><code class="doc-inline-code">${escapeHtml(param.name)}</code>${param.required ? '' : '<span class="doc-param-optional">(optional)</span>'}</th>
                 <td>${renderInline(param.description)}</td>
               </tr>`).join('')}
           </tbody>

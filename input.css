@@ -1089,7 +1089,8 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .doc-table tbody tr:last-child th, .doc-table tbody tr:last-child td { border-bottom: none; }
 .doc-table tbody th { color: #fff; font-weight: 600; white-space: nowrap; }
 .doc-table td { color: #a8b7ae; line-height: 1.7; }
-.doc-table--params td:first-of-type, .doc-table--params th:first-of-type { white-space: nowrap; }
+.doc-table--params th { white-space: nowrap; }
+.doc-param-optional { margin-left: .4rem; color: #91a49a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 500; }
 .doc-req { display: inline-flex; border-radius: 999px; padding: .18rem .5rem; font-size: 10px; font-weight: 700; white-space: nowrap; }
 .doc-req--yes { border: 1px solid rgba(189,255,74,.24); background: rgba(189,255,74,.08); color: var(--lime); }
 .doc-req--no { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: #91a49a; }

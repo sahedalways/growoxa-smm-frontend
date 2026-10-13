@@ -113,29 +113,6 @@
           },
 
           {
-            id: 'authentication',
-            label: 'Authentication',
-            eyebrow: 'AUTHENTICATION',
-            title: 'One key on every request.',
-            blocks: [
-              {
-                type: 'prose',
-                paragraphs: [
-                  'Authentication is a single form field named `key`. Send it on **every** request, alongside `action`. There are no bearer tokens, no OAuth flow and no session cookies to refresh.',
-                  'Because the key is a normal form field, it travels in the request body — which is another reason to keep all calls on your server and off the client.'
-                ]
-              },
-              { type: 'keycard' },
-              {
-                type: 'callout',
-                tone: 'warn',
-                title: 'Never ship your key to the browser',
-                copy: 'Anything running in a visitor’s browser or in a public repository can be read by anyone. Keep the key in an environment variable and read it at request time.'
-              }
-            ]
-          },
-
-          {
             id: 'services',
             label: 'Service list',
             eyebrow: 'ENDPOINT',
@@ -650,39 +627,418 @@
           </div>
         </section>
 
-        <!-- Quick facts -->
-        <section id="api-quick-facts" class="section-divider border-y border-white/[0.055] bg-[#09140f]">
-          <div class="site-container py-12 sm:py-14">
-            <h2 class="sr-only">API quick facts</h2>
-            <div class="quick-fact-grid" data-quick-facts></div>
-          </div>
-        </section>
-
-        <!-- Documentation -->
         <section id="api-docs" class="section-divider site-container py-16 sm:py-20">
-          <div class="grid gap-10 lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-12">
-            <aside class="doc-sidebar" data-doc-sidebar aria-label="API documentation navigation">
-              <div class="doc-sidebar-inner">
-                <button type="button" class="doc-toc-toggle" data-doc-toc-toggle aria-expanded="false" aria-controls="doc-nav-panel">
-                  <span>On this page</span>
-                  <svg viewBox="0 0 20 20" class="h-4 w-4" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5l5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </button>
-                <div id="doc-nav-panel" class="doc-nav-panel" data-doc-toc-panel>
-                  <label class="sr-only" for="doc-search">Filter sections</label>
-                  <input id="doc-search" type="search" class="pg-control doc-search" placeholder="Filter sections" autocomplete="off" spellcheck="false" />
-                  <nav aria-labelledby="doc-nav-title">
-                    <p id="doc-nav-title" class="doc-nav-title">On this page</p>
-                    <div class="doc-nav-track">
-                      <span class="doc-nav-indicator" data-doc-indicator aria-hidden="true"></span>
-                      <ul class="doc-nav-list" data-doc-nav></ul>
-                    </div>
-                    <p class="doc-nav-empty" data-doc-empty hidden>No sections match that filter.</p>
-                  </nav>
+          <div class="max-w-5xl mx-auto flex flex-col gap-8">
+
+            <!-- 1. API Documentation -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <!-- Banner Header -->
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center gap-3.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                  &lt;/&gt;
+                </div>
+                <h2 class="text-white font-semibold text-base md:text-lg">Api Documentations</h2>
+              </div>
+              
+              <!-- Content Body -->
+              <div class="p-5 md:p-6 space-y-5">
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-3 font-semibold text-slate-400 w-1/3">HTTP Method</td>
+                        <td class="px-4 py-3">
+                          <span class="bg-lime/10 text-lime border border-lime/20 px-2 py-0.5 rounded text-[11px] font-mono font-bold tracking-wide">POST</span>
+                        </td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-3 font-semibold text-slate-400">API URL</td>
+                        <td class="px-4 py-3 font-mono text-mint text-xs md:text-sm select-all">https://my.smmxz.com/api/v2</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-3 font-semibold text-slate-400">Response format</td>
+                        <td class="px-4 py-3 text-slate-300 font-mono text-xs">JSON</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
-            </aside>
+            </div>
 
-            <div class="doc-main" data-doc-main></div>
+            <!-- 2. Service List -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center gap-3.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                  &lt;/&gt;
+                </div>
+                <h2 class="text-white font-semibold text-base md:text-lg">Service list</h2>
+              </div>
+              
+              <div class="p-5 md:p-6 space-y-5">
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-[#0b1711] text-slate-300 font-semibold border-b border-white/[0.08]">
+                      <tr>
+                        <th class="px-4 py-2.5 w-1/3">Parameters</th>
+                        <th class="px-4 py-2.5">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">key</td>
+                        <td class="px-4 py-2.5 text-slate-300">Your API key</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">action</td>
+                        <td class="px-4 py-2.5 text-slate-300">services</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Example response</p>
+                  <pre class="bg-[#040906] p-4 rounded-xl border border-white/[0.08] font-mono text-[13px] text-mint overflow-x-auto leading-relaxed"><code>[
+  {
+    "service": 1,
+    "name": "Followers",
+    "type": "Default",
+    "category": "First Category",
+    "rate": "0.90",
+    "min": "50",
+    "max": "10000",
+    "refill": true,
+    "cancel": true
+  },
+  {
+    "service": 2,
+    "name": "Comments",
+    "type": "Custom Comments",
+    "category": "Second Category",
+    "rate": "8",
+    "min": "10",
+    "max": "1500",
+    "refill": false,
+    "cancel": true
+  }
+]</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Add order -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                    &lt;/&gt;
+                  </div>
+                  <h2 class="text-white font-semibold text-base md:text-lg">Add order</h2>
+                </div>
+              </div>
+
+              <div class="p-5 md:p-6 space-y-5">
+                <!-- Sub-selector banner -->
+                <div class="relative">
+                  <select class="pg-control w-full appearance-none cursor-pointer">
+                    <option>Default</option>
+                    <option>Package</option>
+                    <option>Custom Comments</option>
+                    <option>Mentions</option>
+                    <option>Mentions with Hashtags</option>
+                    <option>Mentions Custom List</option>
+                    <option>Mentions Hashtag</option>
+                    <option>Mentions User Followers</option>
+                    <option>Mentions Media Likers</option>
+                    <option>Subscriptions</option>
+                    <option>Poll</option>
+                  </select>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-[#0b1711] text-slate-300 font-semibold border-b border-white/[0.08]">
+                      <tr>
+                        <th class="px-4 py-2.5 w-1/3">Parameters</th>
+                        <th class="px-4 py-2.5">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">key</td>
+                        <td class="px-4 py-2.5 text-slate-300">Your API key</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">action</td>
+                        <td class="px-4 py-2.5 text-slate-300">add</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">service</td>
+                        <td class="px-4 py-2.5 text-slate-300">Service ID</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">link</td>
+                        <td class="px-4 py-2.5 text-slate-300">Link to page</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">quantity</td>
+                        <td class="px-4 py-2.5 text-slate-300">Needed quantity</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">runs (optional)</td>
+                        <td class="px-4 py-2.5 text-slate-300">Runs to deliver</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">interval (optional)</td>
+                        <td class="px-4 py-2.5 text-slate-300">Interval in minutes</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Example response</p>
+                  <pre class="bg-[#040906] p-4 rounded-xl border border-white/[0.08] font-mono text-[13px] text-mint overflow-x-auto leading-relaxed"><code>{
+  "order": 23501
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Order status -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center gap-3.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                  &lt;/&gt;
+                </div>
+                <h2 class="text-white font-semibold text-base md:text-lg">Order status</h2>
+              </div>
+              
+              <div class="p-5 md:p-6 space-y-5">
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-[#0b1711] text-slate-300 font-semibold border-b border-white/[0.08]">
+                      <tr>
+                        <th class="px-4 py-2.5 w-1/3">Parameters</th>
+                        <th class="px-4 py-2.5">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">key</td>
+                        <td class="px-4 py-2.5 text-slate-300">Your API key</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">action</td>
+                        <td class="px-4 py-2.5 text-slate-300">status</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">order</td>
+                        <td class="px-4 py-2.5 text-slate-300">Order ID</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Example response</p>
+                  <pre class="bg-[#040906] p-4 rounded-xl border border-white/[0.08] font-mono text-[13px] text-mint overflow-x-auto leading-relaxed"><code>{
+  "charge": "0.27819",
+  "start_count": "3572",
+  "status": "Partial",
+  "remains": "157",
+  "currency": "USD"
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Multiple orders status -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center gap-3.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                  &lt;/&gt;
+                </div>
+                <h2 class="text-white font-semibold text-base md:text-lg">Multiple orders status</h2>
+              </div>
+              
+              <div class="p-5 md:p-6 space-y-5">
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-[#0b1711] text-slate-300 font-semibold border-b border-white/[0.08]">
+                      <tr>
+                        <th class="px-4 py-2.5 w-1/3">Parameters</th>
+                        <th class="px-4 py-2.5">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">key</td>
+                        <td class="px-4 py-2.5 text-slate-300">Your API key</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">action</td>
+                        <td class="px-4 py-2.5 text-slate-300">status</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">orders</td>
+                        <td class="px-4 py-2.5 text-slate-300">Order IDs (separated by a comma, up to 100 IDs)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Example response</p>
+                  <pre class="bg-[#040906] p-4 rounded-xl border border-white/[0.08] font-mono text-[13px] text-mint overflow-x-auto leading-relaxed"><code>{
+  "1": {
+    "charge": "0.27819",
+    "start_count": "3572",
+    "status": "Partial",
+    "remains": "157",
+    "currency": "USD"
+  },
+  "10": { "error": "Incorrect order ID" },
+  "100": {
+    "charge": "1.44219",
+    "start_count": "234",
+    "status": "In progress",
+    "remains": "10",
+    "currency": "USD"
+  }
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Create refill -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center gap-3.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                  &lt;/&gt;
+                </div>
+                <h2 class="text-white font-semibold text-base md:text-lg">Create refill</h2>
+              </div>
+              
+              <div class="p-5 md:p-6 space-y-5">
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-[#0b1711] text-slate-300 font-semibold border-b border-white/[0.08]">
+                      <tr>
+                        <th class="px-4 py-2.5 w-1/3">Parameters</th>
+                        <th class="px-4 py-2.5">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">key</td>
+                        <td class="px-4 py-2.5 text-slate-300">Your API key</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">action</td>
+                        <td class="px-4 py-2.5 text-slate-300">refill</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">order</td>
+                        <td class="px-4 py-2.5 text-slate-300">Order ID</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Example response</p>
+                  <pre class="bg-[#040906] p-4 rounded-xl border border-white/[0.08] font-mono text-[13px] text-mint overflow-x-auto leading-relaxed"><code>{
+  "refill": "1"
+}</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- 7. Create cancel -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center gap-3.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                  &lt;/&gt;
+                </div>
+                <h2 class="text-white font-semibold text-base md:text-lg">Create cancel</h2>
+              </div>
+              
+              <div class="p-5 md:p-6 space-y-5">
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-[#0b1711] text-slate-300 font-semibold border-b border-white/[0.08]">
+                      <tr>
+                        <th class="px-4 py-2.5 w-1/3">Parameters</th>
+                        <th class="px-4 py-2.5">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">key</td>
+                        <td class="px-4 py-2.5 text-slate-300">Your API key</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">action</td>
+                        <td class="px-4 py-2.5 text-slate-300">cancel</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">orders</td>
+                        <td class="px-4 py-2.5 text-slate-300">Order IDs (separated by a comma, up to 100 IDs)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Example response</p>
+                  <pre class="bg-[#040906] p-4 rounded-xl border border-white/[0.08] font-mono text-[13px] text-mint overflow-x-auto leading-relaxed"><code>[
+  { "order": 9, "cancel": { "error": "Incorrect order ID" } },
+  { "order": 2, "cancel": 1 }
+]</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- 8. User balance -->
+            <div class="bg-[#0b1711]/90 border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_18px_48px_rgba(0,0,0,.34)]">
+              <div class="bg-[#060e0a]/40 border-b border-white/[0.08] px-6 py-5 flex items-center gap-3.5">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-lime/[0.08] text-lime border border-lime/20 font-mono text-xs font-bold">
+                  &lt;/&gt;
+                </div>
+                <h2 class="text-white font-semibold text-base md:text-lg">User balance</h2>
+              </div>
+              
+              <div class="p-5 md:p-6 space-y-5">
+                <div class="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#070d0a]/50">
+                  <table class="w-full text-left text-xs md:text-sm">
+                    <thead class="bg-[#0b1711] text-slate-300 font-semibold border-b border-white/[0.08]">
+                      <tr>
+                        <th class="px-4 py-2.5 w-1/3">Parameters</th>
+                        <th class="px-4 py-2.5">Description</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/[0.04]">
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">key</td>
+                        <td class="px-4 py-2.5 text-slate-300">Your API key</td>
+                      </tr>
+                      <tr class="hover:bg-white/[0.02] transition-colors">
+                        <td class="px-4 py-2.5 font-mono text-lime font-medium">action</td>
+                        <td class="px-4 py-2.5 text-slate-300">balance</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div>
+                  <button class="bg-emerald-700 hover:bg-emerald-600 text-white px-4 py-2 rounded text-xs font-semibold transition-colors">
+                    Example of PHP code
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -765,3 +1121,6 @@
     <script src="../app.js?v=20261009-api" defer></script>
   </body>
 </html>
+
+
+
