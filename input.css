@@ -712,6 +712,10 @@ body.is-page-hidden .btn-primary.uv-btn .uv-points .uv-point { animation-play-st
 .contact-hero-art { filter: drop-shadow(0 24px 48px rgba(0,0,0,.24)); }
 .contact-hero-glow { animation: campaign-halo 5s ease-in-out infinite; }
 .contact-cta-art { filter: drop-shadow(0 18px 40px rgba(0,0,0,.2)); }
+/* Contact form help artwork: transparent PNG presented with no shadow, glow or colored halo. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .contact-help-art { animation: hero-visual-float 6s ease-in-out infinite; }
+}
 .auth-visual { min-height: 650px; box-shadow: 0 24px 80px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035); }
 .auth-visual-image { position: absolute; z-index: 0; inset: -2px; display: block; width: calc(100% + 4px); height: calc(100% + 4px); max-width: none; object-fit: cover; object-position: center; }
 .auth-visual-login .auth-visual-image { object-position: center 45%; }
