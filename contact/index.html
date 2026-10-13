@@ -14,8 +14,12 @@
     <title>Contact Us | PulseGrow</title>
     <link rel="stylesheet" href="../styles.css?v=20261009-nav-active" />
     <style>
-      @media (max-width: 639px) {
-        .contact-help-art { max-width: 20rem; }
+      /* Stacked column (below lg): keep the tall illustration compact */
+      @media (max-width: 1023px) {
+        .contact-help-art { max-width: 13rem; }
+      }
+      @media (min-width: 640px) and (max-width: 1023px) {
+        .contact-help-art { max-width: 15rem; }
       }
     </style>
   </head>
@@ -189,7 +193,7 @@
               </div>
 
               <aside data-about-reveal class="contact-help-panel flex lg:order-1 lg:self-center" aria-label="PulseGrow support illustration">
-                <img src="../assets/Modern%20Contact%20Support%20Illustration.png?v=20261013-contact" width="1024" height="1536" alt="A support specialist wearing a headset at a laptop, surrounded by email, chat, phone and location icons." loading="lazy" decoding="async" class="contact-help-art mx-auto block h-auto w-full max-w-md" />
+                <img src="../assets/Modern%20Contact%20Support%20Illustration.png?v=20261013-contact" width="1024" height="1536" alt="A support specialist wearing a headset at a laptop, surrounded by email, chat, phone and location icons." loading="lazy" decoding="async" class="contact-help-art mx-auto block h-auto w-full max-w-[13rem] sm:max-w-[15rem] lg:max-w-md" />
               </aside>
             </div>
           </div>
