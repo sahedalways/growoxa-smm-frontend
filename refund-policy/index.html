@@ -28,7 +28,7 @@
             </span>
             <span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span>
           </a>
-          <div class="hidden items-center gap-8 text-[13px] font-medium text-slate-300 md:flex">
+          <div class="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
             <a class="nav-link transition" href="/#home">Home</a>
             <a class="nav-link transition" href="/about/">About</a>
             <a class="nav-link transition" href="/services/">Services</a>
@@ -36,16 +36,16 @@
             <a class="nav-link transition" href="/blog/">Blog</a>
             <a class="nav-link transition" href="/contact/">Contact</a>
           </div>
-          <div class="hidden items-center gap-3 md:flex">
+          <div class="hidden items-center gap-3 nav:flex">
             <a href="/login/" class="px-3 py-2 text-[13px] font-semibold text-slate-200 transition">Log in</a>
             <a href="/register/" class="btn-primary min-h-10 rounded-lg px-4 text-[13px]">Sign up <span aria-hidden="true">↗</span></a>
           </div>
-          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white nav:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
             <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
         </nav>
-        <div id="mobile-menu" class="mobile-menu site-container pb-4 md:hidden" hidden>
+        <div id="mobile-menu" class="mobile-menu site-container pb-4 nav:hidden" hidden>
           <div class="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
             <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#home">Home</a>
             <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/about/">About</a>
@@ -69,7 +69,7 @@
           <div class="hero-grid pointer-events-none absolute inset-0"></div>
           <div class="site-container relative py-16 sm:py-20 lg:py-24">
             <div class="relative z-10 max-w-[620px]">
-              <p data-intro-order="1" class="hero-intro-item eyebrow-line mb-5"><span class="eyebrow-anim" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M2 15.5h14" stroke="#47dfa0" stroke-width="1" stroke-linecap="round" opacity=".5"/><rect class="hero-badge-bar hero-badge-bar-one" x="3" y="10" width="2.6" height="4.5" rx=".9" fill="#bdff4a"/><rect class="hero-badge-bar hero-badge-bar-two" x="7.2" y="7.5" width="2.6" height="7" rx=".9" fill="#47dfa0"/><rect class="hero-badge-bar hero-badge-bar-three" x="11.4" y="5" width="2.6" height="9.5" rx=".9" fill="#bdff4a" opacity=".7"/></svg></span><span class="h-px w-8 bg-mint/40"></span><span>LEGAL</span></p>
+              <p data-intro-order="1" class="hero-intro-item eyebrow-line mb-5"><span class="eyebrow-anim" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M2 15.5h14" stroke="#47dfa0" stroke-width="1" stroke-linecap="round" opacity=".5"/><rect class="hero-badge-bar hero-badge-bar-one" x="3" y="10" width="2.6" height="4.5" rx=".9" fill="#bdff4a"/><rect class="hero-badge-bar hero-badge-bar-two" x="7.2" y="7.5" width="2.6" height="7" rx=".9" fill="#47dfa0"/><rect class="hero-badge-bar hero-badge-bar-three" x="11.4" y="5" width="2.6" height="9.5" rx=".9" fill="#bdff4a" opacity=".7"/><path class="hero-badge-trend" pathLength="30" d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5" stroke="#bdff4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="hero-badge-signal" cx="13.3" cy="3.3" r="1.1" fill="#47dfa0"/></svg></span><span class="h-px w-8 bg-mint/40"></span><span>LEGAL</span></p>
               <h1 id="legal-title" data-intro-order="2" class="hero-intro-item max-w-[650px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.25rem]">Refund <span class="text-lime">Policy.</span></h1>
               <p data-intro-order="3" class="hero-intro-item mt-6 max-w-[540px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8">When and how we refund orders, in plain language — including what is covered, what is not, and how to request one.</p>
               <div data-intro-order="4" class="hero-intro-item mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted">
@@ -180,7 +180,7 @@
               <p class="mt-6 border-t border-white/[0.07] pt-5 text-[11px] leading-5 text-slate-400"><em>This policy is a template and must be reviewed by a qualified legal professional before use.</em></p>
             </div>
             <aside class="min-w-0" aria-label="Refund policy sidebar">
-              <div class="toc-sticky grid gap-4">
+              <div class="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
                 <nav class="toc-card hidden lg:block" data-toc aria-label="Table of contents">
                   <p class="toc-title">On this page</p>
                   <ol class="toc-list" data-toc-list></ol>

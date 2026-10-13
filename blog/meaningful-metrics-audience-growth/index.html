@@ -48,7 +48,7 @@
             </span>
             <span class="text-[19px] font-bold tracking-[-.055em]">pulse<span class="text-lime">grow</span></span>
           </a>
-          <div class="hidden items-center gap-8 text-[13px] font-medium text-slate-300 md:flex">
+          <div class="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
             <a class="nav-link transition" href="/#home">Home</a>
             <a class="nav-link transition" href="/about/">About</a>
             <a class="nav-link transition" href="/services/">Services</a>
@@ -56,16 +56,16 @@
             <a class="nav-link transition" href="/blog/" aria-current="location">Blog</a>
             <a class="nav-link transition" href="/contact/">Contact</a>
           </div>
-          <div class="hidden items-center gap-3 md:flex">
+          <div class="hidden items-center gap-3 nav:flex">
             <a href="/login/" class="px-3 py-2 text-[13px] font-semibold text-slate-200 transition">Log in</a>
             <a href="/register/" class="btn-primary min-h-10 rounded-lg px-4 text-[13px]">Sign up <span aria-hidden="true">↗</span></a>
           </div>
-          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <button id="menu-toggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white nav:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
             <svg id="menu-open-icon" viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             <svg id="menu-close-icon" viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
         </nav>
-        <div id="mobile-menu" class="mobile-menu site-container pb-4 md:hidden" hidden>
+        <div id="mobile-menu" class="mobile-menu site-container pb-4 nav:hidden" hidden>
           <div class="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
             <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/#home">Home</a>
             <a class="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200" href="/about/">About</a>
@@ -177,7 +177,7 @@
 <p>When your plan calls for extra support, <a href="/services/">explore the PulseGrow services</a> with clear details upfront — or <a href="/register/">create a free account</a> and keep every order easy to track.</p>
               </div>
               <aside class="min-w-0" aria-label="Article sidebar">
-                <div class="toc-sticky grid gap-4">
+                <div class="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
                   <nav class="toc-card hidden lg:block" data-toc aria-label="Table of contents">
                     <p class="toc-title">On this page</p>
                     <ol class="toc-list" data-toc-list></ol>
@@ -226,12 +226,12 @@
         <!-- Related articles -->
         <section id="related" class="section-divider site-container section-space" aria-labelledby="related-title">
           <div data-reveal class="max-w-2xl">
-            <p class="eyebrow-line mb-4"><span class="h-px w-8 bg-mint/40"></span>KEEP READING</p>
+            <p class="eyebrow-line mb-4"><span class="eyebrow-anim" aria-hidden="true"><svg viewBox="0 0 18 18" fill="none"><path d="M2 15.5h14" stroke="#47dfa0" stroke-width="1" stroke-linecap="round" opacity=".5"/><rect class="hero-badge-bar hero-badge-bar-one" x="3" y="10" width="2.6" height="4.5" rx="0.9" fill="#bdff4a"/><rect class="hero-badge-bar hero-badge-bar-two" x="7.2" y="7.5" width="2.6" height="7" rx="0.9" fill="#47dfa0"/><rect class="hero-badge-bar hero-badge-bar-three" x="11.4" y="5" width="2.6" height="9.5" rx="0.9" fill="#bdff4a" opacity=".7"/><path class="hero-badge-trend" pathLength="30" d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5" stroke="#bdff4a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="hero-badge-signal" cx="13.3" cy="3.3" r="1.1" fill="#47dfa0"/></svg></span><span class="h-px w-8 bg-mint/40"></span>KEEP READING</p>
             <h2 id="related-title" class="section-title">Related <span class="text-lime">articles.</span></h2>
           </div>
           <div id="related-grid" class="mt-8 grid items-stretch gap-4 md:grid-cols-3">
             <a href="/blog/planning-video-launch-week-checklist/" aria-label="Read article: Planning a video launch week: a simple checklist" class="blog-card soft-card group flex flex-col overflow-hidden">
-              <div class="blog-card-art blog-art-one relative h-44 overflow-hidden">
+              <div class="blog-card-art blog-art-one relative h-56 overflow-hidden">
                 <img class="blog-card-image" src="../../assets/blog/pulsegrow-blog-youtube-launch.png" width="1200" height="675" alt="Illustration of a video player with a play button, a launch-week calendar and a rising views chart." loading="lazy" decoding="async" />
                 <span class="blog-card-tag">Social strategy</span>
               </div>
@@ -243,7 +243,7 @@
               </div>
             </a>
             <a href="/blog/repeatable-short-form-content-rhythm/" aria-label="Read article: Building a repeatable short-form content rhythm" class="blog-card soft-card group flex flex-col overflow-hidden">
-              <div class="blog-card-art blog-art-two relative h-44 overflow-hidden">
+              <div class="blog-card-art blog-art-two relative h-56 overflow-hidden">
                 <img class="blog-card-image" src="../../assets/blog/pulsegrow-blog-tiktok-rhythm.png" width="1200" height="675" alt="Illustration of a vertical phone screen with a short-video timeline and a repeating schedule loop." loading="lazy" decoding="async" />
                 <span class="blog-card-tag">Social strategy</span>
               </div>
@@ -255,7 +255,7 @@
               </div>
             </a>
             <a href="/blog/plan-instagram-campaign/" aria-label="Read article: A better way to plan your next Instagram campaign" class="blog-card soft-card group flex flex-col overflow-hidden">
-              <div class="blog-card-art blog-art-three relative h-44 overflow-hidden">
+              <div class="blog-card-art blog-art-three relative h-56 overflow-hidden">
                 <img class="blog-card-image" src="../../assets/blog/pulsegrow-blog-instagram-campaign.png" width="1200" height="675" alt="Illustration of a phone with a photo grid and planning calendar, floating heart icons and a checklist card." loading="lazy" decoding="async" />
                 <span class="blog-card-tag">Instagram Growth</span>
               </div>
