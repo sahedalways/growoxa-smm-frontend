@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="pgci-title">
+  <title id="pgci-title">Open envelope with a letter, chat bubbles, an at-sign badge and a paper plane</title>
+  <defs>
+    <linearGradient id="pgci-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#176041"/>
+      <stop offset="1" stop-color="#0c3b2b"/>
+    </linearGradient>
+    <linearGradient id="pgci-flap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#27a05c"/>
+      <stop offset="1" stop-color="#157347"/>
+    </linearGradient>
+    <linearGradient id="pgci-bubble" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#27a05c"/>
+      <stop offset="1" stop-color="#0f5b38"/>
+    </linearGradient>
+    <radialGradient id="pgci-halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#47dfa0" stop-opacity=".16"/>
+      <stop offset=".72" stop-color="#47dfa0" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#47dfa0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- soft halo + orbit rings -->
+  <circle cx="500" cy="510" r="400" fill="url(#pgci-halo)"/>
+  <circle cx="500" cy="510" r="330" fill="none" stroke="#47dfa0" stroke-opacity=".18" stroke-width="2"/>
+  <circle cx="500" cy="510" r="398" fill="none" stroke="#58d68d" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="2 12" stroke-linecap="round"/>
+
+  <!-- paper plane + dotted trail -->
+  <path d="M100 345 C 250 190 400 125 495 118" fill="none" stroke="#58d68d" stroke-opacity=".8" stroke-width="3" stroke-dasharray="1 11" stroke-linecap="round"/>
+  <g>
+    <polygon points="425,110 598,133 500,168" fill="#7be495"/>
+    <polygon points="500,168 598,133 512,215" fill="#2fbf71"/>
+    <polygon points="500,168 512,215 488,178" fill="#0e5b3a"/>
+  </g>
+
+  <!-- letter sheet -->
+  <g>
+    <rect x="305" y="270" width="390" height="300" rx="10" fill="#bfefd2"/>
+    <rect x="342" y="316" width="210" height="17" rx="8.5" fill="#2e8b62"/>
+    <rect x="342" y="352" width="300" height="15" rx="7.5" fill="#57a87f"/>
+    <rect x="342" y="385" width="280" height="15" rx="7.5" fill="#57a87f"/>
+    <rect x="342" y="405" width="170" height="15" rx="7.5" fill="#79c39c"/>
+  </g>
+
+  <!-- envelope -->
+  <rect x="250" y="415" width="500" height="330" rx="10" fill="url(#pgci-body)"/>
+  <path d="M250 424 Q250 415 260 415 L740 415 Q750 415 750 424 L516 626 Q500 640 484 626 Z" fill="url(#pgci-flap)" stroke="#a7f0c0" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M254 740 L470 560 M746 740 L530 560" stroke="#27a05c" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- typing bubble top-right -->
+  <g>
+    <path d="M640 105 H855 Q895 105 895 145 V255 Q895 295 855 295 H782 L752 342 L744 295 H640 Q600 295 600 255 V145 Q600 105 640 105 Z" fill="url(#pgci-bubble)"/>
+    <circle cx="697" cy="200" r="17" fill="#eafbf0"/>
+    <circle cx="748" cy="200" r="17" fill="#b4e7c6"/>
+    <circle cx="799" cy="200" r="17" fill="#8fd6ac"/>
+  </g>
+
+  <!-- at-sign badge -->
+  <g>
+    <circle cx="740" cy="440" r="66" fill="#06231b" stroke="#35d07f" stroke-width="6"/>
+    <text x="740" y="467" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="700" fill="#7ff0b0">@</text>
+  </g>
+
+  <!-- checked bubble bottom-left -->
+  <g>
+    <path d="M82 665 H338 Q375 665 375 702 V798 Q375 835 338 835 H232 L186 897 L176 835 H82 Q45 835 45 798 V702 Q45 665 82 665 Z" fill="#0a2e23" stroke="#2fbf71" stroke-width="5"/>
+    <circle cx="210" cy="750" r="45" fill="#21a653"/>
+    <path d="M188 750 L203 766 L233 734" fill="none" stroke="#f2fbf5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- sparkles + dots -->
+  <path d="M140 495 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 Z" fill="#7be495"/>
+  <path d="M860 440 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 Z" fill="#a7f0c0"/>
+  <path d="M845 795 l7 18 18 7 -18 7 -7 18 -7 -18 -18 -7 18 -7 Z" fill="#a7f0c0"/>
+  <circle cx="112" cy="207" r="11" fill="#58d68d"/>
+  <circle cx="916" cy="316" r="9" fill="#58d68d"/>
+  <circle cx="901" cy="631" r="11" fill="#58d68d"/>
+  <circle cx="581" cy="881" r="9" fill="#58d68d"/>
+  <circle cx="276" cy="916" r="8" fill="#58d68d"/>
+</svg>
