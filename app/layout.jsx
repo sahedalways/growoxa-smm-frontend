@@ -1,0 +1,21 @@
+import "../public/styles.css";
+
+export const metadata = {
+  metadataBase: new URL("https://luminous-fudge-d9f701.netlify.app"),
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#07110d",
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body className="bg-night font-sans text-white antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}

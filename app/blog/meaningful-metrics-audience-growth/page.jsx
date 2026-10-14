@@ -1,0 +1,1214 @@
+import PageScripts from "../../../components/PageScripts";
+
+export const metadata = {
+  title: "Meaningful metrics to watch as your audience grows | PulseGrow Blog",
+  description:
+    "Look beyond vanity counts with a simple scorecard for reach, saves, engagement, and signals of lasting audience growth.",
+  alternates: {
+    canonical:
+      "https://luminous-fudge-d9f701.netlify.app/blog/meaningful-metrics-audience-growth/",
+  },
+  openGraph: {
+    title:
+      "Meaningful metrics to watch as your audience grows | PulseGrow Blog",
+    description:
+      "Look beyond vanity counts with a simple scorecard for reach, saves, engagement, and signals of lasting audience growth.",
+    type: "article",
+    url: "https://luminous-fudge-d9f701.netlify.app/blog/meaningful-metrics-audience-growth/",
+    images: [
+      {
+        url: "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-metrics.png",
+        width: 1200,
+        height: 675,
+      },
+    ],
+    publishedTime: "2026-09-08",
+    authors: ["PulseGrow Team"],
+  },
+};
+
+export default function Page() {
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-lime focus:px-4 focus:py-3 focus:font-bold focus:text-night"
+      >
+        Skip to content
+      </a>
+      <div className="reading-progress" aria-hidden="true">
+        <span data-reading-progress />
+      </div>
+      <div className="min-h-screen overflow-x-clip">
+        <header className="site-header sticky top-0 z-50">
+          <nav
+            className="nav-inner site-container flex items-center justify-between"
+            aria-label="Main navigation"
+          >
+            <a
+              href="/#home"
+              className="flex items-center gap-2.5"
+              aria-label="Growoxa home"
+            >
+              <img
+                src="/assets/growoxa-logo-transparent.png"
+                alt="Growoxa"
+                className="h-9"
+                style={{ width: "auto", height: "2.25rem" }}
+                width={1271}
+                height={291}
+              />
+            </a>
+            <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
+              <a className="nav-link transition" href="/#home">
+                Home
+              </a>
+              <a className="nav-link transition" href="/about/">
+                About
+              </a>
+              <a className="nav-link transition" href="/services/">
+                Services
+              </a>
+              <a className="nav-link transition" href="/api/">
+                API
+              </a>
+              <a
+                className="nav-link transition"
+                href="/blog/"
+                aria-current="location"
+              >
+                Blog
+              </a>
+              <a className="nav-link transition" href="/contact/">
+                Contact
+              </a>
+            </div>
+            <div className="hidden items-center gap-3 nav:flex">
+              <a
+                href="/login/"
+                className="px-3 py-2 text-[13px] font-semibold text-slate-200 transition"
+              >
+                Log in
+              </a>
+              <a
+                href="/register/"
+                className="btn-primary min-h-10 rounded-lg px-4 text-[13px]"
+              >
+                Sign up <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <button
+              id="menu-toggle"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white nav:hidden"
+              aria-label="Open menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              <svg
+                id="menu-open-icon"
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M4 7h16M4 12h16M4 17h16"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <svg
+                id="menu-close-icon"
+                viewBox="0 0 24 24"
+                className="hidden h-5 w-5"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="m6 6 12 12M18 6 6 18"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </nav>
+          <div
+            id="mobile-menu"
+            className="mobile-menu site-container pb-4 nav:hidden"
+            hidden
+          >
+            <div className="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
+              <a
+                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
+                href="/#home"
+              >
+                Home
+              </a>
+              <a
+                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
+                href="/about/"
+              >
+                About
+              </a>
+              <a
+                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
+                href="/services/"
+              >
+                Services
+              </a>
+              <a
+                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
+                href="/api/"
+              >
+                API
+              </a>
+              <a
+                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
+                href="/blog/"
+                aria-current="location"
+              >
+                Blog
+              </a>
+              <a
+                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
+                href="/contact/"
+              >
+                Contact
+              </a>
+              <div className="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+                <a
+                  href="/login/"
+                  className="btn-secondary min-h-10 rounded-lg px-3 text-xs"
+                >
+                  Log in
+                </a>
+                <a
+                  href="/register/"
+                  className="btn-primary min-h-10 rounded-lg px-3 text-xs"
+                >
+                  Sign up <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main id="main">
+          <article
+            className="section-divider relative isolate overflow-hidden bg-hero-radial"
+            aria-labelledby="article-title"
+          >
+            <div className="hero-grid pointer-events-none absolute inset-0" />
+            <div className="site-container relative pb-14 pt-10 sm:pt-14">
+              <nav aria-label="Breadcrumb">
+                <ol className="breadcrumb-list">
+                  <li>
+                    <a href="/">Home</a>
+                  </li>
+                  <li aria-hidden="true" className="breadcrumb-sep">
+                    /
+                  </li>
+                  <li>
+                    <a href="/blog/">Blog</a>
+                  </li>
+                  <li aria-hidden="true" className="breadcrumb-sep">
+                    /
+                  </li>
+                  <li>
+                    <span aria-current="page">
+                      Meaningful metrics to watch as your audience grows
+                    </span>
+                  </li>
+                </ol>
+              </nav>
+              <header className="mt-8 max-w-3xl">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="tag-chip">Social strategy</span>
+                  <span className="text-[11px] text-muted">
+                    Insights · 5 min read
+                  </span>
+                </div>
+                <h1
+                  id="article-title"
+                  className="mt-5 text-3xl font-semibold leading-tight tracking-[-.04em] text-white sm:text-4xl lg:text-5xl"
+                >
+                  Meaningful metrics to watch as your audience grows
+                </h1>
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-muted">
+                  <span className="inline-flex items-center gap-2.5">
+                    <img
+                      src="/assets/blog/pulsegrow-author.jpg"
+                      width={32}
+                      height={32}
+                      alt="Portrait of the PulseGrow content writer"
+                      className="h-8 w-8 rounded-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="font-semibold text-slate-200">
+                      PulseGrow Team
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-4 w-px bg-white/10 sm:block"
+                  />
+                  <time dateTime="2026-09-08">Sep 8, 2026</time>
+                  <span aria-hidden="true">·</span>
+                  <span>5 min read</span>
+                </div>
+                <div
+                  className="mt-6 flex flex-wrap items-center gap-2"
+                  aria-label="Share this article"
+                >
+                  <span className="mr-1 text-[11px] font-bold uppercase tracking-[.14em] text-muted">
+                    Share
+                  </span>
+                  <button
+                    type="button"
+                    className="share-link"
+                    data-copy-link="https://luminous-fudge-d9f701.netlify.app/blog/meaningful-metrics-audience-growth/"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M8 12.5 11.5 9M7 11l-2.2 2.2a2.5 2.5 0 0 0 3.5 3.5L10.5 14.5M13 9l2.2-2.2a2.5 2.5 0 0 0-3.5-3.5L9.5 5.5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span data-copy-label>Copy link</span>
+                  </button>
+                  <a
+                    className="share-link"
+                    href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fluminous-fudge-d9f701.netlify.app%2Fblog%2Fmeaningful-metrics-audience-growth%2F&text=Meaningful%20metrics%20to%20watch%20as%20your%20audience%20grows"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on X (Twitter)"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M4 4l12 12M16 4 4 16"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span className="sr-only">X</span>
+                  </a>
+                  <a
+                    className="share-link"
+                    href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fluminous-fudge-d9f701.netlify.app%2Fblog%2Fmeaningful-metrics-audience-growth%2F"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on LinkedIn"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M5 8.5V16M5 5.2v.2M9.5 16v-4.2c0-1.4 1-2.3 2.3-2.3s2.2.9 2.2 2.3V16"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span className="sr-only">LinkedIn</span>
+                  </a>
+                  <a
+                    className="share-link"
+                    href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fluminous-fudge-d9f701.netlify.app%2Fblog%2Fmeaningful-metrics-audience-growth%2F"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Share on Facebook"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <path
+                        d="M11 16v-5h2.5L14 8.5H11V7c0-.8.3-1.2 1.3-1.2H14V3.5C13.6 3.4 13 3.4 12.4 3.4c-2 0-3.4 1.2-3.4 3.5v1.6H6.5V11H9v5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <span className="sr-only">Facebook</span>
+                  </a>
+                </div>
+              </header>
+              <figure className="mt-9 max-w-4xl" data-reveal>
+                <img
+                  src="/assets/blog/pulsegrow-blog-metrics.png"
+                  width={1200}
+                  height={675}
+                  alt="Illustration of an analytics scorecard dashboard with charts trending upward."
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block h-auto w-full rounded-2xl border border-white/[0.08]"
+                />
+              </figure>
+              <details className="toc-details mt-8 lg:hidden" data-toc>
+                <summary>
+                  On this page{" "}
+                  <svg
+                    className="toc-caret h-4 w-4"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="m5 7.5 5 5 5-5"
+                      stroke="currentColor"
+                      strokeWidth="1.7"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </summary>
+                <ol className="toc-list" data-toc-list />
+              </details>
+              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
+                <div className="article-body min-w-0" data-toc-source>
+                  <p>
+                    Follower counts are satisfying to watch, but they rarely
+                    tell you what to do next. A number that climbs while
+                    engagement fades is not growth — it is decoration. The
+                    accounts that improve steadily tend to watch a small set of
+                    meaningful signals and act on what they see.
+                  </p>
+                  <p>
+                    This guide shows you how to look past vanity counts. You
+                    will pick four signals that matter, build a one-page
+                    scorecard, and turn a monthly glance at the numbers into
+                    better decisions.
+                  </p>
+                  <h2>Why reach alone misleads</h2>
+                  <p>
+                    Reach answers one question: how many screens saw your
+                    content? Useful, but incomplete. A post can reach thousands
+                    of people who scroll straight past, while another reaches
+                    hundreds who save, share and follow. Judged on reach alone,
+                    the forgettable post wins — and copying it teaches you
+                    exactly the wrong lesson.
+                  </p>
+                  <p>
+                    The fix is not to ignore reach, but to pair it with signals
+                    of response. Reach tells you about distribution; saves,
+                    shares and follows tell you about resonance. You need both
+                    halves to read the story.
+                  </p>
+                  <h2>Four signals worth watching</h2>
+                  <p>
+                    You do not need twenty metrics. These four cover discovery,
+                    value, conversation and lasting interest for most creators
+                    and small brands.
+                  </p>
+                  <h3>Reach that finds new people</h3>
+                  <p>
+                    Watch how much of your reach comes from non-followers. A
+                    healthy account regularly meets strangers; if nearly all
+                    views come from existing followers, your formats may be
+                    comforting the audience you have instead of finding the one
+                    you want.
+                  </p>
+                  <h3>Saves and shares</h3>
+                  <p>
+                    Saves say “this is worth keeping” and shares say “someone
+                    else should see this.” Both are stronger approval than a
+                    quick like, and both tell ranking systems the post deserves
+                    a wider audience. When a format earns saves consistently,
+                    make more of it.
+                  </p>
+                  <h3>Real engagement</h3>
+                  <p>
+                    Count comments and replies, not just likes. Then go one step
+                    further and notice their quality: questions, stories and
+                    disagreements signal genuine attention, while emoji-only
+                    reactions may mean polite scrolling. Reply to the good ones
+                    — conversation compounds.
+                  </p>
+                  <h3>Returning interest</h3>
+                  <p>
+                    Follows, profile visits and returning viewers show curiosity
+                    turning into a relationship. Tie these back to specific
+                    posts where you can: knowing which video earned the follows
+                    is far more useful than knowing the total.
+                  </p>
+                  <h2>Build a one-page scorecard</h2>
+                  <p>
+                    A scorecard turns scattered numbers into a habit. For
+                    example, a simple scorecard might track one row per signal,
+                    reviewed on the same day each month:
+                  </p>
+                  <div className="article-table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Signal</th>
+                          <th>What it tells you</th>
+                          <th>Check rhythm</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Non-follower reach</td>
+                          <td>Whether discovery is working</td>
+                          <td>Monthly</td>
+                        </tr>
+                        <tr>
+                          <td>Saves + shares per post</td>
+                          <td>Which formats earn real value</td>
+                          <td>Per post, averaged monthly</td>
+                        </tr>
+                        <tr>
+                          <td>Quality comments</td>
+                          <td>Whether conversation is growing</td>
+                          <td>Monthly</td>
+                        </tr>
+                        <tr>
+                          <td>Follows from content</td>
+                          <td>Which posts convert viewers</td>
+                          <td>Monthly</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p>
+                    Keep it to one page — a notebook, a notes app, a single
+                    spreadsheet tab. If updating it takes more than fifteen
+                    minutes, it is too complicated and you will stop doing it.
+                  </p>
+                  <h2>Read the story behind the numbers</h2>
+                  <p>
+                    Numbers only help when compared fairly. Compare videos with
+                    videos, not videos with carousels. Compare this month with
+                    last month, not with someone else’s highlight reel. Look for
+                    patterns across several posts rather than verdicts on one.
+                  </p>
+                  <blockquote>
+                    <p>
+                      A single post is weather; a month of posts is climate.
+                      Make decisions about the climate.
+                    </p>
+                  </blockquote>
+                  <p>
+                    When something surprises you, get curious before you get
+                    discouraged. A dip after a format change is information, not
+                    failure — it tells you what your audience actually came for.
+                  </p>
+                  <h2>Turn insights into next steps</h2>
+                  <p>
+                    End each review by writing down one thing to keep, one to
+                    drop and one to try. Small, explicit decisions beat grand
+                    resolutions. Here is a short checklist for your monthly
+                    review:
+                  </p>
+                  <ul className="checklist">
+                    <li>
+                      Which two posts earned the most saves and shares — and
+                      what do they have in common?
+                    </li>
+                    <li>
+                      Where did new follows actually come from this month?
+                    </li>
+                    <li>
+                      What gets more space next month, and what gets cut to make
+                      room?
+                    </li>
+                    <li>
+                      What is the one experiment: a new format, hook or posting
+                      time?
+                    </li>
+                  </ul>
+                  <p>
+                    As you act on these answers, keep following each platform’s
+                    rules and analytics policies — steady, honest measurement
+                    beats gaming any single metric.
+                  </p>
+                  <hr />
+                  <p>
+                    Meaningful measurement is a loop, not a report: watch four
+                    signals, note the patterns, and let each month’s scorecard
+                    sharpen the next month’s plan. Pair it with a solid posting
+                    rhythm like the one in our{" "}
+                    <a href="/blog/plan-instagram-campaign/">
+                      Instagram campaign planning guide
+                    </a>
+                    , and improvement becomes a habit rather than a hope.
+                  </p>
+                  <p>
+                    When your plan calls for extra support,{" "}
+                    <a href="/services/">explore the PulseGrow services</a> with
+                    clear details upfront — or{" "}
+                    <a href="/register/">create a free account</a> and keep
+                    every order easy to track.
+                  </p>
+                </div>
+                <aside className="min-w-0" aria-label="Article sidebar">
+                  <div className="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
+                    <nav
+                      className="toc-card hidden lg:block"
+                      data-toc
+                      aria-label="Table of contents"
+                    >
+                      <p className="toc-title">On this page</p>
+                      <ol className="toc-list" data-toc-list />
+                    </nav>
+                    <div className="rounded-2xl border border-lime/20 bg-lime/[0.05] p-6">
+                      <p className="text-base font-semibold text-white">
+                        Ready to grow?
+                      </p>
+                      <p className="mt-2 text-xs leading-6 text-muted">
+                        Clear services, honest details and tracking from one
+                        dashboard.
+                      </p>
+                      <a
+                        href="/register/"
+                        className="btn-primary mt-4 min-h-11 w-full px-4 text-xs"
+                      >
+                        Create free account
+                      </a>
+                      <a
+                        href="/services/"
+                        className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-mint"
+                      >
+                        Explore services <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+              <section className="mt-12 max-w-3xl" aria-label="Article tags">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="mr-1 text-[11px] font-bold uppercase tracking-[.14em] text-muted">
+                    Tags
+                  </span>
+                  <span className="tag-chip">analytics</span>
+                  <span className="tag-chip">metrics</span>
+                  <span className="tag-chip">engagement</span>
+                  <span className="tag-chip">reporting</span>
+                </div>
+              </section>
+              <section
+                className="mt-8 max-w-3xl rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-6 sm:p-8"
+                aria-labelledby="author-title"
+              >
+                <div className="flex items-start gap-4">
+                  <img
+                    src="/assets/blog/pulsegrow-author.jpg"
+                    width={56}
+                    height={56}
+                    alt="Portrait of the PulseGrow content writer"
+                    className="h-14 w-14 shrink-0 rounded-2xl object-cover"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
+                      Written by
+                    </p>
+                    <h2
+                      id="author-title"
+                      className="mt-1 text-lg font-semibold text-white"
+                    >
+                      PulseGrow Team
+                    </h2>
+                    <p className="mt-2 text-sm leading-7 text-muted">
+                      [PLACEHOLDER: Replace with the author's name and short
+                      bio.]
+                    </p>
+                  </div>
+                </div>
+              </section>
+              <nav
+                className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2"
+                aria-label="More articles"
+              >
+                <a
+                  href="/blog/clear-service-descriptions-clients-trust/"
+                  rel="prev"
+                  className="soft-card group block p-5 sm:p-6"
+                >
+                  <span className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
+                    ← Previous article
+                  </span>
+                  <span className="mt-2 block text-sm font-semibold leading-6 text-white">
+                    How to write clear service descriptions your clients trust
+                  </span>
+                </a>
+                <a
+                  href="/blog/simple-profitable-reseller-workflow/"
+                  rel="next"
+                  className="soft-card group block p-5 text-right sm:p-6"
+                >
+                  <span className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
+                    {" "}
+                    Next article
+                  </span>
+                  <span className="mt-2 block text-sm font-semibold leading-6 text-white">
+                    How to build a simple, profitable reseller workflow
+                  </span>
+                </a>
+              </nav>
+            </div>
+          </article>
+          {/* Related articles */}
+          <section
+            id="related"
+            className="section-divider site-container section-space"
+            aria-labelledby="related-title"
+          >
+            <div data-reveal className="max-w-2xl">
+              <p className="eyebrow-line mb-4">
+                <span className="eyebrow-anim" aria-hidden="true">
+                  <svg viewBox="0 0 18 18" fill="none">
+                    <path
+                      d="M2 15.5h14"
+                      stroke="#47dfa0"
+                      strokeWidth={1}
+                      strokeLinecap="round"
+                      opacity=".5"
+                    />
+                    <rect
+                      className="hero-badge-bar hero-badge-bar-one"
+                      x={3}
+                      y={10}
+                      width="2.6"
+                      height="4.5"
+                      rx="0.9"
+                      fill="#bdff4a"
+                    />
+                    <rect
+                      className="hero-badge-bar hero-badge-bar-two"
+                      x="7.2"
+                      y="7.5"
+                      width="2.6"
+                      height={7}
+                      rx="0.9"
+                      fill="#47dfa0"
+                    />
+                    <rect
+                      className="hero-badge-bar hero-badge-bar-three"
+                      x="11.4"
+                      y={5}
+                      width="2.6"
+                      height="9.5"
+                      rx="0.9"
+                      fill="#bdff4a"
+                      opacity=".7"
+                    />
+                    <path
+                      className="hero-badge-trend"
+                      pathLength={30}
+                      d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5"
+                      stroke="#bdff4a"
+                      strokeWidth="1.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <circle
+                      className="hero-badge-signal"
+                      cx="13.3"
+                      cy="3.3"
+                      r="1.1"
+                      fill="#47dfa0"
+                    />
+                  </svg>
+                </span>
+                <span className="h-px w-8 bg-mint/40" />
+                KEEP READING
+              </p>
+              <h2 id="related-title" className="section-title">
+                Related <span className="text-lime">articles.</span>
+              </h2>
+            </div>
+            <div
+              id="related-grid"
+              className="mt-8 grid items-stretch gap-4 md:grid-cols-3"
+            >
+              <a
+                href="/blog/planning-video-launch-week-checklist/"
+                aria-label="Read article: Planning a video launch week: a simple checklist"
+                className="blog-card soft-card group flex flex-col overflow-hidden"
+              >
+                <div className="blog-card-art blog-art-one relative h-56 overflow-hidden">
+                  <img
+                    className="blog-card-image"
+                    src="/assets/blog/pulsegrow-blog-youtube-launch.png"
+                    width={1200}
+                    height={675}
+                    alt="Illustration of a video player with a play button, a launch-week calendar and a rising views chart."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="blog-card-tag">Social strategy</span>
+                </div>
+                <div className="blog-card-body p-5 sm:p-6">
+                  <div className="flex items-center gap-2 text-[11px] text-muted">
+                    <span>Guide</span>
+                    <span aria-hidden="true">·</span>
+                    <span>5 min read</span>
+                  </div>
+                  <h3 className="blog-card-title mt-3 text-[15px] font-semibold leading-6">
+                    Planning a video launch week: a simple checklist
+                  </h3>
+                  <p className="blog-card-excerpt mt-2 text-xs leading-6">
+                    A calm, day-by-day plan for release week: what to prepare,
+                    when to post, and how to keep momentum after launch day.
+                  </p>
+                  <span className="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">
+                    Read article{" "}
+                    <svg
+                      className="h-4 w-4"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 10h12m-5-5 5 5-5 5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+              <a
+                href="/blog/repeatable-short-form-content-rhythm/"
+                aria-label="Read article: Building a repeatable short-form content rhythm"
+                className="blog-card soft-card group flex flex-col overflow-hidden"
+              >
+                <div className="blog-card-art blog-art-two relative h-56 overflow-hidden">
+                  <img
+                    className="blog-card-image"
+                    src="/assets/blog/pulsegrow-blog-tiktok-rhythm.png"
+                    width={1200}
+                    height={675}
+                    alt="Illustration of a vertical phone screen with a short-video timeline and a repeating schedule loop."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="blog-card-tag">Social strategy</span>
+                </div>
+                <div className="blog-card-body p-5 sm:p-6">
+                  <div className="flex items-center gap-2 text-[11px] text-muted">
+                    <span>Guide</span>
+                    <span aria-hidden="true">·</span>
+                    <span>5 min read</span>
+                  </div>
+                  <h3 className="blog-card-title mt-3 text-[15px] font-semibold leading-6">
+                    Building a repeatable short-form content rhythm
+                  </h3>
+                  <p className="blog-card-excerpt mt-2 text-xs leading-6">
+                    Batch ideas, film in focused sessions, and publish on a
+                    steady rhythm you can actually keep up with.
+                  </p>
+                  <span className="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">
+                    Read article{" "}
+                    <svg
+                      className="h-4 w-4"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 10h12m-5-5 5 5-5 5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+              <a
+                href="/blog/plan-instagram-campaign/"
+                aria-label="Read article: A better way to plan your next Instagram campaign"
+                className="blog-card soft-card group flex flex-col overflow-hidden"
+              >
+                <div className="blog-card-art blog-art-three relative h-56 overflow-hidden">
+                  <img
+                    className="blog-card-image"
+                    src="/assets/blog/pulsegrow-blog-instagram-campaign.png"
+                    width={1200}
+                    height={675}
+                    alt="Illustration of a phone with a photo grid and planning calendar, floating heart icons and a checklist card."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="blog-card-tag">Instagram Growth</span>
+                </div>
+                <div className="blog-card-body p-5 sm:p-6">
+                  <div className="flex items-center gap-2 text-[11px] text-muted">
+                    <span>Guide</span>
+                    <span aria-hidden="true">·</span>
+                    <span>6 min read</span>
+                  </div>
+                  <h3 className="blog-card-title mt-3 text-[15px] font-semibold leading-6">
+                    A better way to plan your next Instagram campaign
+                  </h3>
+                  <p className="blog-card-excerpt mt-2 text-xs leading-6">
+                    Set a clear objective, build a realistic posting rhythm, and
+                    use simple checkpoints to learn what resonates with your
+                    audience.
+                  </p>
+                  <span className="blog-read-link mt-auto inline-flex items-center gap-2 pt-5 text-[11px] font-bold text-mint">
+                    Read article{" "}
+                    <svg
+                      className="h-4 w-4"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M4 10h12m-5-5 5 5-5 5"
+                        stroke="currentColor"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </section>
+          {/* Shared home-page CTA */}
+          <section
+            id="signup"
+            className="section-divider site-container py-16 sm:py-20"
+            aria-labelledby="cta-title"
+          >
+            <div className="cta-surface relative overflow-hidden rounded-[28px] border border-mint/15 px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-12">
+              <div className="cta-layout relative z-10 grid gap-8 lg:grid-cols-[1.12fr_.88fr] lg:items-center lg:gap-10">
+                <div className="cta-copy">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.07] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-lime">
+                    <span className="h-1.5 w-1.5 rounded-full bg-lime" /> Make
+                    your next move
+                  </span>
+                  <h2
+                    id="cta-title"
+                    className="cta-heading mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-4xl xl:text-5xl"
+                  >
+                    Ready to grow?
+                    <span className="cta-heading-accent block text-lime">
+                      Let's get started.
+                    </span>
+                  </h2>
+                  <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
+                    Find the right services for your next campaign, compare the
+                    details up front, and keep every order easy to follow.
+                  </p>
+                  <div className="cta-benefits mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-medium text-slate-200">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="cta-benefit-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      No setup fee
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="cta-benefit-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      Clear service details
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="cta-benefit-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      Track orders in one place
+                    </span>
+                  </div>
+                  <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                    <a
+                      href="/register/"
+                      className="btn-primary min-h-[52px] px-6"
+                    >
+                      Create your free account <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href="/services/"
+                      className="btn-secondary min-h-[52px] px-6"
+                    >
+                      Explore services
+                    </a>
+                  </div>
+                </div>
+                <img
+                  src="/assets/pulsegrow-cta-growth.png"
+                  width={1536}
+                  height={1024}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full"
+                />
+              </div>
+            </div>
+          </section>
+        </main>
+        <footer
+          id="footer"
+          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
+        >
+          <div className="footer-wordmark" aria-hidden="true">
+            GROWOXA
+          </div>
+          <div className="site-container relative z-10 py-12 sm:py-14">
+            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
+              <div>
+                <a href="/#home" className="inline-flex items-center gap-2.5">
+                  <img
+                    src="/assets/growoxa-logo-transparent.png"
+                    alt="Growoxa"
+                    className="h-9"
+                    style={{ width: "auto", height: "2.25rem" }}
+                    width={1271}
+                    height={291}
+                  />
+                </a>
+                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
+                  Thoughtful tools for creators, brands and agencies ready to
+                  grow their social presence.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold text-white">Explore</h3>
+                <ul className="mt-4 space-y-3 text-xs text-muted">
+                  <li>
+                    <a href="/about/" className="transition">
+                      About
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/services/" className="transition">
+                      Services
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/api/" className="transition">
+                      API
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/blog/"
+                      className="transition text-lime"
+                      aria-current="page"
+                    >
+                      Blog
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold text-white">
+                  Help &amp; support
+                </h3>
+                <ul className="mt-4 space-y-3 text-xs text-muted">
+                  <li>
+                    <a href="/contact/" className="transition">
+                      Contact support
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="mailto:support@pulsegrow.com"
+                      className="transition"
+                    >
+                      Email support
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/terms-of-service/" className="transition">
+                      Terms of service
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/privacy-policy/" className="transition">
+                      Privacy policy
+                    </a>
+                  </li>
+                  <li>
+                    <a href="/refund-policy/" className="transition">
+                      Refund policy
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-xs font-semibold text-white">
+                  Stay in the loop
+                </h3>
+                <p className="mt-4 text-xs leading-5 text-muted">
+                  Occasional ideas for your next big move. No spam.
+                </p>
+                <form
+                  id="newsletter-form"
+                  className="pg-form mt-3 flex gap-2"
+                  noValidate
+                >
+                  <label className="sr-only" htmlFor="newsletter-email">
+                    Email address
+                  </label>
+                  <input
+                    id="newsletter-email"
+                    name="email"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    required
+                    data-validate
+                    data-field-label="Email address"
+                    data-error-id="newsletter-email-error"
+                    aria-describedby="newsletter-email-error"
+                    aria-invalid="false"
+                    placeholder="Your email address"
+                    className="pg-control pg-newsletter-control min-w-0 flex-1"
+                  />
+                  <button
+                    id="newsletter-submit"
+                    type="submit"
+                    data-submit-button
+                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
+                    aria-label="Subscribe"
+                    aria-busy="false"
+                  >
+                    <span data-submit-label>
+                      <svg
+                        viewBox="0 0 20 20"
+                        className="h-4 w-4"
+                        fill="none"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M4 10h12m-5-5 5 5-5 5"
+                          stroke="currentColor"
+                          strokeWidth="1.7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                    <span data-submit-progress hidden>
+                      <span className="form-spinner" aria-hidden="true" />
+                    </span>
+                  </button>
+                </form>
+                <p id="newsletter-email-error" className="pg-error" hidden />
+                <p
+                  id="newsletter-message"
+                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                />
+              </div>
+            </div>
+            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
+              <p>
+                © <span id="year">2026</span> Growoxa. All rights reserved.
+              </p>
+              <div className="flex flex-wrap items-center gap-4">
+                <span>Made for creators who keep moving</span>
+                <a
+                  href="#main"
+                  className="inline-flex items-center gap-1.5 transition"
+                >
+                  Back to top{" "}
+                  <svg
+                    viewBox="0 0 20 20"
+                    className="h-3.5 w-3.5"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M10 16V4m-5 5 5-5 5 5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <p className="mt-4 max-w-4xl text-[11px] leading-5 text-slate-400">
+              Growoxa is a concept site. Service names, prices, statistics,
+              payment options and reviews are examples; replace them with
+              verified panel details before launch. Follow the terms and
+              policies of each social platform.
+            </p>
+          </div>
+        </footer>
+      </div>
+      <a
+        href="/contact/"
+        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
+        aria-label="Email PulseGrow support"
+        title="Contact support"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          className="h-5 w-5"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M8 12h.01M12 12h.01M16 12h.01"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+          />
+        </svg>
+      </a>
+      <button
+        id="back-to-top"
+        className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
+        type="button"
+        aria-label="Back to top"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <svg
+          viewBox="0 0 20 20"
+          className="h-4 w-4"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M10 16V4m-5 5 5-5 5 5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </button>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html:
+            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "Meaningful metrics to watch as your audience grows",\n      "description": "Look beyond vanity counts with a simple scorecard for reach, saves, engagement, and signals of lasting audience growth.",\n      "datePublished": "2026-09-08",\n      "dateModified": "2026-09-08",\n      "author": { "@type": "Organization", "name": "PulseGrow Team" },\n      "publisher": { "@type": "Organization", "name": "PulseGrow" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-metrics.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/meaningful-metrics-audience-growth/"\n    }',
+        }}
+      />
+      <PageScripts
+        sources={[
+          "/scripts/form-ui.js?v=20261009-api",
+          "/scripts/blog/posts.js?v=20261009-blog",
+          "/scripts/reading.js?v=20261009-api",
+          "/scripts/app.js?v=20261009-api",
+        ]}
+      />
+    </>
+  );
+}

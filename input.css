@@ -59,6 +59,7 @@ a { color: inherit; text-decoration: none; }
 .blog-art-one { background: radial-gradient(circle at 72% 28%, rgba(189,255,74,.76), transparent 20%), radial-gradient(circle at 46% 62%, rgba(71,223,160,.47), transparent 27%), linear-gradient(135deg,#11291b,#07130d); }
 .blog-art-two { background: radial-gradient(circle at 34% 42%, rgba(71,223,160,.65), transparent 18%), radial-gradient(circle at 69% 63%, rgba(189,255,74,.52), transparent 19%), linear-gradient(135deg,#14231a,#09110d); }
 .blog-art-three { background: radial-gradient(circle at 64% 38%, rgba(96,215,163,.48), transparent 22%), radial-gradient(circle at 34% 72%, rgba(189,255,74,.43), transparent 18%), linear-gradient(135deg,#10241b,#070f0b); }
+.blog-card[hidden] { display: none !important; }
 .blog-card { min-height: 100%; border-color: rgba(255,255,255,.08); background-color: #0b1711; }
 .blog-card-art { position: relative; isolation: isolate; flex: 0 0 14rem; background-color: #0b1711; }
 .blog-card-image { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
@@ -460,8 +461,8 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 .odometer-wheel { display: block; transform: translateY(0); transition: transform 1.25s var(--ease-out); }
 .odometer-wheel > span { display: block; height: 1em; line-height: 1; }
 .odometer-punctuation { display: inline-block; min-width: .28em; text-align: center; }
-/* Pause every decorative loop together when the document is backgrounded. */
-body.is-page-hidden .activity-track,
+/* Pause decorative loops when the document is backgrounded. */
+body.is-page-hidden .activity-track { animation-play-state: paused; }
 
 @media (max-width: 639px) {
   
