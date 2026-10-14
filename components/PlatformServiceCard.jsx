@@ -7,7 +7,11 @@ const serviceTypeIcons = {
   "Views & plays": "views-plays-3d.png",
 };
 
-export default function PlatformServiceCard({ service, platformName }) {
+export default function PlatformServiceCard({
+  service,
+  platformName,
+  platformKey,
+}) {
   return (
     <article className="platform-service-card" role="listitem">
       <div className="platform-service-card-top">
@@ -36,10 +40,10 @@ export default function PlatformServiceCard({ service, platformName }) {
       </div>
       <Link
         className="platform-service-link"
-        href="/register/"
-        aria-label={`Create an account to explore ${platformName} ${service.name.toLowerCase()}`}
+        href={`/services/catalog/?platform=${encodeURIComponent(platformKey)}`}
+        aria-label={`Browse the ${platformName} service catalog`}
       >
-        <span>Explore service</span>
+        <span>Browse catalog</span>
         <span className="platform-service-link-arrow">↗</span>
       </Link>
     </article>

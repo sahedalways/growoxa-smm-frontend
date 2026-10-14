@@ -200,7 +200,7 @@ export default function Page() {
         </header>
         <main id="main">
           <article
-            className="section-divider relative isolate overflow-hidden bg-hero-radial"
+            className="section-divider relative isolate overflow-clip bg-hero-radial"
             aria-labelledby="article-title"
           >
             <div className="hero-grid pointer-events-none absolute inset-0" />

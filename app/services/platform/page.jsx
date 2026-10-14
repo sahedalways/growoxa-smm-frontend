@@ -517,6 +517,7 @@ export default async function Page({ searchParams }) {
                   key={service.name}
                   service={service}
                   platformName={platform.name}
+                  platformKey={params.platform}
                 />
               ))}
             </div>
@@ -635,6 +636,12 @@ export default async function Page({ searchParams }) {
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
                 <Link href="/services/" className="transition hover:text-white">
                   All platforms
+                </Link>
+                <Link
+                  href="/services/catalog/"
+                  className="transition hover:text-white"
+                >
+                  Service catalog
                 </Link>
                 <Link href="/contact/" className="transition hover:text-white">
                   Contact support
