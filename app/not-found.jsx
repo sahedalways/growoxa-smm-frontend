@@ -433,12 +433,6 @@ export default function Page() {
                 </Link>
               </div>
             </div>
-            <p className="mt-4 max-w-4xl text-[11px] leading-5 text-slate-400">
-              Growoxa is a concept site. Service names, prices, statistics,
-              payment options and reviews are examples; replace them with
-              verified panel details before launch. Follow the terms and
-              policies of each social platform.
-            </p>
           </div>
         </footer>
       </div>

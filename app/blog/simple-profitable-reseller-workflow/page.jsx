@@ -1131,34 +1131,8 @@ export default function Page() {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <span>Made for creators who keep moving</span>
-                <a
-                  href="#main"
-                  className="inline-flex items-center gap-1.5 transition"
-                >
-                  Back to top{" "}
-                  <svg
-                    viewBox="0 0 20 20"
-                    className="h-3.5 w-3.5"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 16V4m-5 5 5-5 5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </a>
               </div>
             </div>
-            <p className="mt-4 max-w-4xl text-[11px] leading-5 text-slate-400">
-              Growoxa is a concept site. Service names, prices, statistics,
-              payment options and reviews are examples; replace them with
-              verified panel details before launch. Follow the terms and
-              policies of each social platform.
-            </p>
           </div>
         </footer>
       </div>
