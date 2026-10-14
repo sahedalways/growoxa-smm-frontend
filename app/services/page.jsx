@@ -1,5 +1,6 @@
 import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata = {
   title: "Social Media Platforms | PulseGrow",
@@ -44,52 +45,54 @@ export default function Page() {
               className="flex items-center gap-2.5"
               aria-label="Growoxa home"
             >
-              <img
+              <Image
                 src="/assets/growoxa-logo-transparent.png"
                 alt="Growoxa"
                 className="h-9"
                 style={{ width: "auto", height: "2.25rem" }}
                 width={1271}
                 height={291}
+                quality={90}
+                loading="eager"
               />
             </Link>
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
               </Link>
-              <a className="nav-link transition" href="/about/">
+              <Link className="nav-link transition" href="/about/">
                 About
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link transition text-lime"
                 href="/services/"
                 aria-current="page"
               >
                 Services
-              </a>
-              <a className="nav-link transition" href="/api/">
+              </Link>
+              <Link className="nav-link transition" href="/api/">
                 API
-              </a>
-              <a className="nav-link transition" href="/blog/">
+              </Link>
+              <Link className="nav-link transition" href="/blog/">
                 Blog
-              </a>
-              <a className="nav-link transition" href="/contact/">
+              </Link>
+              <Link className="nav-link transition" href="/contact/">
                 Contact
-              </a>
+              </Link>
             </div>
             <div className="hidden items-center gap-3 nav:flex">
-              <a
+              <Link
                 href="/login/"
                 className="px-3 py-2 text-[13px] font-semibold text-slate-200 transition"
               >
                 Log in
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/register/"
                 className="btn-primary min-h-10 rounded-lg px-4 text-[13px]"
               >
                 Sign up <span aria-hidden="true">↗</span>
-              </a>
+              </Link>
             </div>
             <button
               id="menu-toggle"
@@ -140,50 +143,50 @@ export default function Page() {
               >
                 Home
               </Link>
-              <a
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/about/"
               >
                 About
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-lime"
                 href="/services/"
                 aria-current="page"
               >
                 Services
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/api/"
               >
                 API
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/blog/"
               >
                 Blog
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/contact/"
               >
                 Contact
-              </a>
+              </Link>
               <div className="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
-                <a
+                <Link
                   href="/login/"
                   className="btn-secondary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Log in
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/register/"
                   className="btn-primary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Sign up <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -194,7 +197,7 @@ export default function Page() {
             className="section-divider relative isolate overflow-hidden bg-hero-radial"
             aria-labelledby="services-title"
           >
-            <img
+            <Image
               className="about-hero-mesh"
               src="/assets/pulsegrow-services-hero-bg.png"
               width={1376}
@@ -203,6 +206,8 @@ export default function Page() {
               aria-hidden="true"
               fetchPriority="high"
               decoding="async"
+              quality={90}
+              loading="eager"
             />
             <div
               className="pointer-events-none absolute inset-0 lg:hidden"
@@ -322,12 +327,12 @@ export default function Page() {
                       />
                     </svg>
                   </a>
-                  <a
+                  <Link
                     href="/register/"
                     className="btn-secondary min-h-[52px] px-6"
                   >
                     Create a free account <span aria-hidden="true">↗</span>
-                  </a>
+                  </Link>
                 </div>
                 <div
                   data-intro-order={5}
@@ -508,13 +513,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/youtube-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">YouTube</h3>
@@ -523,14 +529,14 @@ export default function Page() {
                   Explore channel-focused services for video creators and
                   growing communities.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=youtube"
                   className="platform-directory-button"
                   aria-label="View YouTube services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -540,13 +546,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/facebook-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">Facebook</h3>
@@ -555,14 +562,14 @@ export default function Page() {
                   Find platform-focused services for pages, creators, and
                   communities.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=facebook"
                   className="platform-directory-button"
                   aria-label="View Facebook services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -572,13 +579,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/instagram-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">Instagram</h3>
@@ -587,14 +595,14 @@ export default function Page() {
                   Browse creator and brand services for a visual-first social
                   presence.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=instagram"
                   className="platform-directory-button"
                   aria-label="View Instagram services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -604,13 +612,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/tiktok-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">TikTok</h3>
@@ -619,14 +628,14 @@ export default function Page() {
                   Explore options built for short-form creators and video
                   campaigns.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=tiktok"
                   className="platform-directory-button"
                   aria-label="View TikTok services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -636,13 +645,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/telegram-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">Telegram</h3>
@@ -651,14 +661,14 @@ export default function Page() {
                   Discover channel and community services for your next
                   campaign.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=telegram"
                   className="platform-directory-button"
                   aria-label="View Telegram services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -668,13 +678,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/x-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">X / Twitter</h3>
@@ -683,14 +694,14 @@ export default function Page() {
                   Browse services for building an audience and joining
                   conversations.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=x"
                   className="platform-directory-button"
                   aria-label="View X or Twitter services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -700,13 +711,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/linkedin-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">LinkedIn</h3>
@@ -715,14 +727,14 @@ export default function Page() {
                   Find professional-network services for profiles, pages, and
                   posts.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=linkedin"
                   className="platform-directory-button"
                   aria-label="View LinkedIn services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -732,13 +744,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/discord-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">Discord</h3>
@@ -746,14 +759,14 @@ export default function Page() {
                 <p className="platform-directory-description">
                   Explore community-focused services for servers and members.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=discord"
                   className="platform-directory-button"
                   aria-label="View Discord services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -763,13 +776,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/spotify-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">Spotify</h3>
@@ -778,14 +792,14 @@ export default function Page() {
                   Browse music and artist services for tracks, releases, and
                   profiles.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=spotify"
                   className="platform-directory-button"
                   aria-label="View Spotify services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -795,13 +809,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/twitch-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">Twitch</h3>
@@ -810,14 +825,14 @@ export default function Page() {
                   Find streaming services for live creators and their
                   communities.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=twitch"
                   className="platform-directory-button"
                   aria-label="View Twitch services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
               <article
                 className="platform-directory-card"
@@ -827,13 +842,14 @@ export default function Page() {
               >
                 <div className="platform-directory-heading">
                   <span className="platform-directory-mark" aria-hidden="true">
-                    <img
+                    <Image
                       src="/assets/platform-icons/soundcloud-3d.png"
                       width={256}
                       height={256}
                       alt=""
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                   </span>
                   <h3 className="platform-directory-name">SoundCloud</h3>
@@ -842,14 +858,14 @@ export default function Page() {
                   Explore audio and artist services for tracks, albums, and
                   profiles.
                 </p>
-                <a
+                <Link
                   href="/services/platform/?platform=soundcloud"
                   className="platform-directory-button"
                   aria-label="View SoundCloud services"
                 >
                   <span>View platform services</span>
                   <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </article>
             </div>
             <div
@@ -906,21 +922,21 @@ export default function Page() {
                     </span>
                   </div>
                   <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <a
+                    <Link
                       href="/register/"
                       className="btn-primary min-h-[52px] px-6"
                     >
                       Create your free account <span aria-hidden="true">↗</span>
-                    </a>
-                    <a
+                    </Link>
+                    <Link
                       href="/contact/"
                       className="btn-secondary min-h-[52px] px-6"
                     >
                       Talk to support
-                    </a>
+                    </Link>
                   </div>
                 </div>
-                <img
+                <Image
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
@@ -928,6 +944,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full"
+                  quality={90}
                 />
               </div>
             </div>
@@ -944,13 +961,15 @@ export default function Page() {
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
               <div>
                 <Link href="/" className="inline-flex items-center gap-2.5">
-                  <img
+                  <Image
                     src="/assets/growoxa-logo-transparent.png"
                     alt="Growoxa"
                     className="h-9"
                     style={{ width: "auto", height: "2.25rem" }}
                     width={1271}
                     height={291}
+                    quality={90}
+                    loading="eager"
                   />
                 </Link>
                 <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
@@ -962,28 +981,28 @@ export default function Page() {
                 <h3 className="text-xs font-semibold text-white">Explore</h3>
                 <ul className="mt-4 space-y-3 text-xs text-muted">
                   <li>
-                    <a href="/about/" className="transition">
+                    <Link href="/about/" className="transition">
                       About
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
+                    <Link
                       href="/services/"
                       className="transition text-lime"
                       aria-current="page"
                     >
                       Services
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/api/" className="transition">
+                    <Link href="/api/" className="transition">
                       API
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/blog/" className="transition">
+                    <Link href="/blog/" className="transition">
                       Blog
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -993,9 +1012,9 @@ export default function Page() {
                 </h3>
                 <ul className="mt-4 space-y-3 text-xs text-muted">
                   <li>
-                    <a href="/contact/" className="transition">
+                    <Link href="/contact/" className="transition">
                       Contact support
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a
@@ -1006,19 +1025,19 @@ export default function Page() {
                     </a>
                   </li>
                   <li>
-                    <a href="/terms-of-service/" className="transition">
+                    <Link href="/terms-of-service/" className="transition">
                       Terms of service
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/privacy-policy/" className="transition">
+                    <Link href="/privacy-policy/" className="transition">
                       Privacy policy
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/refund-policy/" className="transition">
+                    <Link href="/refund-policy/" className="transition">
                       Refund policy
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -1127,7 +1146,7 @@ export default function Page() {
           </div>
         </footer>
       </div>
-      <a
+      <Link
         href="/contact/"
         className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
         aria-label="Contact PulseGrow support"
@@ -1153,7 +1172,7 @@ export default function Page() {
             strokeLinecap="round"
           />
         </svg>
-      </a>
+      </Link>
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"

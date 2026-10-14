@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { findPlatform } from "../../../lib/platforms";
 import PlatformServiceCard from "../../../components/PlatformServiceCard";
+import Image from "next/image";
 
 export async function generateMetadata({ searchParams }) {
   const params = await searchParams;
@@ -57,52 +58,54 @@ export default async function Page({ searchParams }) {
               className="flex items-center gap-2.5"
               aria-label="Growoxa home"
             >
-              <img
+              <Image
                 src="/assets/growoxa-logo-transparent.png"
                 alt="Growoxa"
                 className="h-9"
                 style={{ width: "auto", height: "2.25rem" }}
                 width={1271}
                 height={291}
+                quality={90}
+                loading="eager"
               />
             </Link>
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
               </Link>
-              <a className="nav-link transition" href="/about/">
+              <Link className="nav-link transition" href="/about/">
                 About
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link transition text-lime"
                 href="/services/"
                 aria-current="page"
               >
                 Services
-              </a>
-              <a className="nav-link transition" href="/api/">
+              </Link>
+              <Link className="nav-link transition" href="/api/">
                 API
-              </a>
-              <a className="nav-link transition" href="/blog/">
+              </Link>
+              <Link className="nav-link transition" href="/blog/">
                 Blog
-              </a>
-              <a className="nav-link transition" href="/contact/">
+              </Link>
+              <Link className="nav-link transition" href="/contact/">
                 Contact
-              </a>
+              </Link>
             </div>
             <div className="hidden items-center gap-3 nav:flex">
-              <a
+              <Link
                 href="/login/"
                 className="px-3 py-2 text-[13px] font-semibold text-slate-200 transition"
               >
                 Log in
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/register/"
                 className="btn-primary min-h-10 rounded-lg px-4 text-[13px]"
               >
                 Sign up <span aria-hidden="true">↗</span>
-              </a>
+              </Link>
             </div>
             <button
               id="menu-toggle"
@@ -153,50 +156,50 @@ export default async function Page({ searchParams }) {
               >
                 Home
               </Link>
-              <a
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/about/"
               >
                 About
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-lime"
                 href="/services/"
                 aria-current="page"
               >
                 Services
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/api/"
               >
                 API
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/blog/"
               >
                 Blog
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/contact/"
               >
                 Contact
-              </a>
+              </Link>
               <div className="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
-                <a
+                <Link
                   href="/login/"
                   className="btn-secondary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Log in
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/register/"
                   className="btn-primary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Sign up <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -213,12 +216,12 @@ export default async function Page({ searchParams }) {
               >
                 <ol className="flex flex-wrap items-center gap-2">
                   <li>
-                    <a
+                    <Link
                       href="/services/"
                       className="transition hover:text-white"
                     >
                       Services
-                    </a>
+                    </Link>
                   </li>
                   <li aria-hidden="true">/</li>
                   <li
@@ -233,12 +236,12 @@ export default async function Page({ searchParams }) {
               <div id="platform-detail-content" hidden={!platform}>
                 <div className="platform-detail-intro">
                   <div className="platform-detail-identity">
-                    <img
+                    <Image
                       id="platform-detail-mark"
                       src={
                         platform
                           ? `/assets/platform-icons/${platform.icon}`
-                          : undefined
+                          : "/assets/platform-icons/youtube-3d.png"
                       }
                       className="platform-detail-mark"
                       width={256}
@@ -246,6 +249,8 @@ export default async function Page({ searchParams }) {
                       alt=""
                       aria-hidden="true"
                       decoding="async"
+                      quality={90}
+                      loading="eager"
                     />
                     <div className="min-w-0">
                       <p className="eyebrow-line mb-3">
@@ -323,12 +328,12 @@ export default async function Page({ searchParams }) {
                       </p>
                     </div>
                   </div>
-                  <a
+                  <Link
                     href="/services/#catalog"
                     className="btn-secondary min-h-11 shrink-0 px-4 text-xs"
                   >
                     <span aria-hidden="true">←</span> All platforms
-                  </a>
+                  </Link>
                 </div>
               </div>
               <div
@@ -400,12 +405,12 @@ export default async function Page({ searchParams }) {
                   Pick a platform from the directory to see its example service
                   list.
                 </p>
-                <a
+                <Link
                   href="/services/#catalog"
                   className="btn-primary mt-6 min-h-11 px-5 text-xs"
                 >
                   Back to all platforms <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
           </section>
@@ -596,7 +601,7 @@ export default async function Page({ searchParams }) {
                     review current service information.
                   </p>
                 </div>
-                <a
+                <Link
                   id="platform-detail-register"
                   aria-label={
                     platform
@@ -607,7 +612,7 @@ export default async function Page({ searchParams }) {
                   className="btn-primary min-h-12 shrink-0 px-5"
                 >
                   Create an account <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
           </section>
@@ -616,28 +621,30 @@ export default async function Page({ searchParams }) {
           <div className="site-container py-8 sm:py-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <Link href="/" className="inline-flex items-center gap-2.5">
-                <img
+                <Image
                   src="/assets/growoxa-logo-transparent.png"
                   alt="Growoxa"
                   className="h-9"
                   style={{ width: "auto", height: "2.25rem" }}
                   width={1271}
                   height={291}
+                  quality={90}
+                  loading="eager"
                 />
               </Link>
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
-                <a href="/services/" className="transition hover:text-white">
+                <Link href="/services/" className="transition hover:text-white">
                   All platforms
-                </a>
-                <a href="/contact/" className="transition hover:text-white">
+                </Link>
+                <Link href="/contact/" className="transition hover:text-white">
                   Contact support
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/privacy-policy/"
                   className="transition hover:text-white"
                 >
                   Privacy policy
-                </a>
+                </Link>
               </div>
             </div>
             <p className="mt-5 border-t border-white/[0.07] pt-4 text-[11px] leading-5 text-slate-500">

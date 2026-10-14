@@ -1,3 +1,6 @@
+import Link from "next/link";
+import Image from "next/image";
+
 const serviceTypeIcons = {
   Audience: "audience-3d.png",
   Engagement: "engagement-3d.png",
@@ -9,13 +12,15 @@ export default function PlatformServiceCard({ service, platformName }) {
     <article className="platform-service-card" role="listitem">
       <div className="platform-service-card-top">
         <span className="platform-service-category">{service.type}</span>
-        <img
+        <Image
           className="platform-service-type-icon"
           src={`/assets/subservice-icons/${serviceTypeIcons[service.type]}`}
-          width="56"
-          height="56"
+          width={56}
+          height={56}
           alt=""
           aria-hidden="true"
+          quality={90}
+          loading="eager"
         />
       </div>
       <h3 className="platform-service-name">{service.name}</h3>
@@ -29,14 +34,14 @@ export default function PlatformServiceCard({ service, platformName }) {
           <span className="platform-service-rate-unit">per 1,000</span>
         </div>
       </div>
-      <a
+      <Link
         className="platform-service-link"
         href="/register/"
         aria-label={`Create an account to explore ${platformName} ${service.name.toLowerCase()}`}
       >
         <span>Explore service</span>
         <span className="platform-service-link-arrow">↗</span>
-      </a>
+      </Link>
     </article>
   );
 }

@@ -10,9 +10,11 @@
     "serve": "npm run dev -- --port 4173",
     "build:css": "tailwindcss -i ./input.css -o ./public/styles.css --minify",
     "watch:css": "tailwindcss -i ./input.css -o ./public/styles.css --watch",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:dependency-patches": "node --test tests/dependency-patches.test.mjs"
   },
   "devDependencies": {
+    "braces": "file:vendor/braces",
     "@playwright/test": "^1.64.0",
     "@sparticuz/chromium": "^153.0.0",
     "eslint": "^9.39.5",
@@ -26,5 +28,8 @@
     "next": "^16.4.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
+  },
+  "overrides": {
+    "postcss-selector-parser": "7.1.6"
   }
 }

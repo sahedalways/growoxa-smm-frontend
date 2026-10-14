@@ -1,5 +1,6 @@
 import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata = {
   title:
@@ -52,52 +53,54 @@ export default function Page() {
               className="flex items-center gap-2.5"
               aria-label="Growoxa home"
             >
-              <img
+              <Image
                 src="/assets/growoxa-logo-transparent.png"
                 alt="Growoxa"
                 className="h-9"
                 style={{ width: "auto", height: "2.25rem" }}
                 width={1271}
                 height={291}
+                quality={90}
+                loading="eager"
               />
             </Link>
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
               </Link>
-              <a className="nav-link transition" href="/about/">
+              <Link className="nav-link transition" href="/about/">
                 About
-              </a>
-              <a className="nav-link transition" href="/services/">
+              </Link>
+              <Link className="nav-link transition" href="/services/">
                 Services
-              </a>
-              <a className="nav-link transition" href="/api/">
+              </Link>
+              <Link className="nav-link transition" href="/api/">
                 API
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link transition"
                 href="/blog/"
                 aria-current="location"
               >
                 Blog
-              </a>
-              <a className="nav-link transition" href="/contact/">
+              </Link>
+              <Link className="nav-link transition" href="/contact/">
                 Contact
-              </a>
+              </Link>
             </div>
             <div className="hidden items-center gap-3 nav:flex">
-              <a
+              <Link
                 href="/login/"
                 className="px-3 py-2 text-[13px] font-semibold text-slate-200 transition"
               >
                 Log in
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/register/"
                 className="btn-primary min-h-10 rounded-lg px-4 text-[13px]"
               >
                 Sign up <span aria-hidden="true">↗</span>
-              </a>
+              </Link>
             </div>
             <button
               id="menu-toggle"
@@ -148,50 +151,50 @@ export default function Page() {
               >
                 Home
               </Link>
-              <a
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/about/"
               >
                 About
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/services/"
               >
                 Services
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/api/"
               >
                 API
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/blog/"
                 aria-current="location"
               >
                 Blog
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/contact/"
               >
                 Contact
-              </a>
+              </Link>
               <div className="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
-                <a
+                <Link
                   href="/login/"
                   className="btn-secondary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Log in
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/register/"
                   className="btn-primary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Sign up <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -212,7 +215,7 @@ export default function Page() {
                     /
                   </li>
                   <li>
-                    <a href="/blog/">Blog</a>
+                    <Link href="/blog/">Blog</Link>
                   </li>
                   <li aria-hidden="true" className="breadcrumb-sep">
                     /
@@ -239,7 +242,7 @@ export default function Page() {
                 </h1>
                 <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-muted">
                   <span className="inline-flex items-center gap-2.5">
-                    <img
+                    <Image
                       src="/assets/blog/pulsegrow-author.jpg"
                       width={32}
                       height={32}
@@ -247,6 +250,7 @@ export default function Page() {
                       className="h-8 w-8 rounded-full object-cover"
                       loading="lazy"
                       decoding="async"
+                      quality={90}
                     />
                     <span className="font-semibold text-slate-200">
                       PulseGrow Team
@@ -337,7 +341,7 @@ export default function Page() {
                 </div>
               </header>
               <figure className="mt-9 max-w-4xl" data-reveal>
-                <img
+                <Image
                   src="/assets/blog/pulsegrow-blog-service-descriptions.png"
                   width={1200}
                   height={675}
@@ -346,6 +350,7 @@ export default function Page() {
                   fetchPriority="high"
                   decoding="async"
                   className="block h-auto w-full rounded-2xl border border-white/[0.08]"
+                  quality={90}
                 />
               </figure>
               <details className="toc-details mt-8 lg:hidden" data-toc>
@@ -487,9 +492,9 @@ export default function Page() {
                   </ul>
                   <p>
                     Pair this habit with the order flow in our{" "}
-                    <a href="/blog/simple-profitable-reseller-workflow/">
+                    <Link href="/blog/simple-profitable-reseller-workflow/">
                       simple, profitable reseller workflow
-                    </a>{" "}
+                    </Link>{" "}
                     guide, and your operation starts to feel like a real
                     business — because it is one.
                   </p>
@@ -526,9 +531,9 @@ export default function Page() {
                   </p>
                   <p>
                     Ready to present your offer professionally?{" "}
-                    <a href="/services/">Explore the PulseGrow services</a> as a
+                    <Link href="/services/">Explore the PulseGrow services</Link> as a
                     reference for clear listings — or{" "}
-                    <a href="/register/">create a free account</a> and manage
+                    <Link href="/register/">create a free account</Link> and manage
                     every client order from one dashboard.
                   </p>
                 </div>
@@ -550,18 +555,18 @@ export default function Page() {
                         Clear services, honest details and tracking from one
                         dashboard.
                       </p>
-                      <a
+                      <Link
                         href="/register/"
                         className="btn-primary mt-4 min-h-11 w-full px-4 text-xs"
                       >
                         Create free account
-                      </a>
-                      <a
+                      </Link>
+                      <Link
                         href="/services/"
                         className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-mint"
                       >
                         Explore services <span aria-hidden="true">→</span>
-                      </a>
+                      </Link>
                     </div>
                   </div>
                 </aside>
@@ -582,7 +587,7 @@ export default function Page() {
                 aria-labelledby="author-title"
               >
                 <div className="flex items-start gap-4">
-                  <img
+                  <Image
                     src="/assets/blog/pulsegrow-author.jpg"
                     width={56}
                     height={56}
@@ -590,6 +595,7 @@ export default function Page() {
                     className="h-14 w-14 shrink-0 rounded-2xl object-cover"
                     loading="lazy"
                     decoding="async"
+                    quality={90}
                   />
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
@@ -602,7 +608,7 @@ export default function Page() {
                       PulseGrow Team
                     </h2>
                     <p className="mt-2 text-sm leading-7 text-muted">
-                      [PLACEHOLDER: Replace with the author's name and short
+                      [PLACEHOLDER: Replace with the author&apos;s name and short
                       bio.]
                     </p>
                   </div>
@@ -612,15 +618,15 @@ export default function Page() {
                 className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2"
                 aria-label="More articles"
               >
-                <a href="/blog/" className="soft-card group block p-5 sm:p-6">
+                <Link href="/blog/" className="soft-card group block p-5 sm:p-6">
                   <span className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
                     ← All articles
                   </span>
                   <span className="mt-2 block text-sm font-semibold leading-6 text-white">
                     Browse the full journal
                   </span>
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/blog/meaningful-metrics-audience-growth/"
                   rel="next"
                   className="soft-card group block p-5 text-right sm:p-6"
@@ -632,7 +638,7 @@ export default function Page() {
                   <span className="mt-2 block text-sm font-semibold leading-6 text-white">
                     Meaningful metrics to watch as your audience grows
                   </span>
-                </a>
+                </Link>
               </nav>
             </div>
           </article>
@@ -710,13 +716,13 @@ export default function Page() {
               id="related-grid"
               className="mt-8 grid items-stretch gap-4 md:grid-cols-3"
             >
-              <a
+              <Link
                 href="/blog/simple-profitable-reseller-workflow/"
                 aria-label="Read article: How to build a simple, profitable reseller workflow"
                 className="blog-card soft-card group flex flex-col overflow-hidden"
               >
                 <div className="blog-card-art blog-art-one relative h-56 overflow-hidden">
-                  <img
+                  <Image
                     className="blog-card-image"
                     src="/assets/blog/pulsegrow-blog-reseller-workflow.png"
                     width={1200}
@@ -724,6 +730,7 @@ export default function Page() {
                     alt="Illustration of a workflow diagram with request, order, tracking and delivery stages plus a dashboard card."
                     loading="lazy"
                     decoding="async"
+                    quality={90}
                   />
                   <span className="blog-card-tag">For resellers</span>
                 </div>
@@ -759,14 +766,14 @@ export default function Page() {
                     </svg>
                   </span>
                 </div>
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/blog/plan-instagram-campaign/"
                 aria-label="Read article: A better way to plan your next Instagram campaign"
                 className="blog-card soft-card group flex flex-col overflow-hidden"
               >
                 <div className="blog-card-art blog-art-two relative h-56 overflow-hidden">
-                  <img
+                  <Image
                     className="blog-card-image"
                     src="/assets/blog/pulsegrow-blog-instagram-campaign.png"
                     width={1200}
@@ -774,6 +781,7 @@ export default function Page() {
                     alt="Illustration of a phone with a photo grid and planning calendar, floating heart icons and a checklist card."
                     loading="lazy"
                     decoding="async"
+                    quality={90}
                   />
                   <span className="blog-card-tag">Instagram Growth</span>
                 </div>
@@ -809,14 +817,14 @@ export default function Page() {
                     </svg>
                   </span>
                 </div>
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/blog/planning-video-launch-week-checklist/"
                 aria-label="Read article: Planning a video launch week: a simple checklist"
                 className="blog-card soft-card group flex flex-col overflow-hidden"
               >
                 <div className="blog-card-art blog-art-three relative h-56 overflow-hidden">
-                  <img
+                  <Image
                     className="blog-card-image"
                     src="/assets/blog/pulsegrow-blog-youtube-launch.png"
                     width={1200}
@@ -824,6 +832,7 @@ export default function Page() {
                     alt="Illustration of a video player with a play button, a launch-week calendar and a rising views chart."
                     loading="lazy"
                     decoding="async"
+                    quality={90}
                   />
                   <span className="blog-card-tag">Social strategy</span>
                 </div>
@@ -858,7 +867,7 @@ export default function Page() {
                     </svg>
                   </span>
                 </div>
-              </a>
+              </Link>
             </div>
           </section>
           {/* Shared home-page CTA */}
@@ -880,7 +889,7 @@ export default function Page() {
                   >
                     Ready to grow?
                     <span className="cta-heading-accent block text-lime">
-                      Let's get started.
+                      Let&apos;s get started.
                     </span>
                   </h2>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
@@ -908,21 +917,21 @@ export default function Page() {
                     </span>
                   </div>
                   <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <a
+                    <Link
                       href="/register/"
                       className="btn-primary min-h-[52px] px-6"
                     >
                       Create your free account <span aria-hidden="true">↗</span>
-                    </a>
-                    <a
+                    </Link>
+                    <Link
                       href="/services/"
                       className="btn-secondary min-h-[52px] px-6"
                     >
                       Explore services
-                    </a>
+                    </Link>
                   </div>
                 </div>
-                <img
+                <Image
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
@@ -930,6 +939,7 @@ export default function Page() {
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full"
+                  quality={90}
                 />
               </div>
             </div>
@@ -946,13 +956,15 @@ export default function Page() {
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
               <div>
                 <Link href="/" className="inline-flex items-center gap-2.5">
-                  <img
+                  <Image
                     src="/assets/growoxa-logo-transparent.png"
                     alt="Growoxa"
                     className="h-9"
                     style={{ width: "auto", height: "2.25rem" }}
                     width={1271}
                     height={291}
+                    quality={90}
+                    loading="eager"
                   />
                 </Link>
                 <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
@@ -964,28 +976,28 @@ export default function Page() {
                 <h3 className="text-xs font-semibold text-white">Explore</h3>
                 <ul className="mt-4 space-y-3 text-xs text-muted">
                   <li>
-                    <a href="/about/" className="transition">
+                    <Link href="/about/" className="transition">
                       About
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/services/" className="transition">
+                    <Link href="/services/" className="transition">
                       Services
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/api/" className="transition">
+                    <Link href="/api/" className="transition">
                       API
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a
+                    <Link
                       href="/blog/"
                       className="transition text-lime"
                       aria-current="page"
                     >
                       Blog
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -995,9 +1007,9 @@ export default function Page() {
                 </h3>
                 <ul className="mt-4 space-y-3 text-xs text-muted">
                   <li>
-                    <a href="/contact/" className="transition">
+                    <Link href="/contact/" className="transition">
                       Contact support
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a
@@ -1008,19 +1020,19 @@ export default function Page() {
                     </a>
                   </li>
                   <li>
-                    <a href="/terms-of-service/" className="transition">
+                    <Link href="/terms-of-service/" className="transition">
                       Terms of service
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/privacy-policy/" className="transition">
+                    <Link href="/privacy-policy/" className="transition">
                       Privacy policy
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/refund-policy/" className="transition">
+                    <Link href="/refund-policy/" className="transition">
                       Refund policy
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -1130,7 +1142,7 @@ export default function Page() {
           </div>
         </footer>
       </div>
-      <a
+      <Link
         href="/contact/"
         className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
         aria-label="Email PulseGrow support"
@@ -1156,7 +1168,7 @@ export default function Page() {
             strokeLinecap="round"
           />
         </svg>
-      </a>
+      </Link>
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
