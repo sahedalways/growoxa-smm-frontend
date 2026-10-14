@@ -1,5 +1,5 @@
 /* Demo handlers are intentionally honest until PulseGrow has a backend. */
-(function initPulseGrowPageForms() {
+function initPulseGrowPageForms() {
   const UI = window.PulseGrowFormUI;
   if (!UI) return;
 
@@ -246,4 +246,15 @@
   initLoginForm();
   initRegisterForm();
   initResetForm();
-})();
+}
+
+/* Route-aware bootstrap: next/link reuses the document, so this script
+   registers its initializer with the shared interaction runtime instead of
+   running exactly once at evaluation time. A classic full document load still
+   runs it directly. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initPulseGrowPageForms);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPulseGrowPageForms, { once: true });
+  else initPulseGrowPageForms();
+}());

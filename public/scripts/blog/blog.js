@@ -1,5 +1,5 @@
 /* PulseGrow Blog listing: category filters, client-side search and newsletter strip. */
-(function initBlogListing() {
+function initBlogListing() {
   const ready = (callback) => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true });
     else callback();
@@ -112,4 +112,15 @@
       }
     });
   }
-})();
+}
+
+/* Route-aware bootstrap: next/link reuses the document, so this script
+   registers its initializer with the shared interaction runtime instead of
+   running exactly once at evaluation time. A classic full document load still
+   runs it directly. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initBlogListing);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBlogListing, { once: true });
+  else initBlogListing();
+}());
