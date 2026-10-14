@@ -1,9 +1,9 @@
 /* PulseGrow Blog: single source of truth for article metadata.
-   Mirrors the project's page-data convention (see window.ABOUT_PAGE_DATA).
+   Mirrors the project's page-data convention (see window.API_PAGE_DATA).
    Detail pages embed their own content statically for SEO; this module powers
    the listing page (filtering, search incl. tags, counts) and stays CMS-ready:
    each entry maps 1:1 to a future CMS record or Markdown front-matter block. */
-(function initBlogPosts() {
+function initBlogPosts() {
   const POSTS = [
     {
       slug: 'planning-video-launch-week-checklist',
@@ -107,4 +107,15 @@
     bySlug,
     urlFor: (slug) => `/blog/${slug}/`
   });
-})();
+}
+
+/* Route-aware bootstrap: next/link reuses the document, so this script
+   registers its initializer with the shared interaction runtime instead of
+   running exactly once at evaluation time. A classic full document load still
+   runs it directly. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initBlogPosts);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initBlogPosts, { once: true });
+  else initBlogPosts();
+}());

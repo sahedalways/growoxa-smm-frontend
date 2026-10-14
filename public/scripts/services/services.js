@@ -1,5 +1,5 @@
 /* Search the platform-only directory without exposing service-level details. */
-(() => {
+function initPlatformDirectory() {
   const searchInput = document.querySelector('#platform-search');
   const platformGrid = document.querySelector('#platform-grid');
   const resultCount = document.querySelector('#platform-result-count');
@@ -41,4 +41,15 @@
   });
 
   updateDirectory();
-})();
+}
+
+/* Route-aware bootstrap: next/link reuses the document, so this script
+   registers its initializer with the shared interaction runtime instead of
+   running exactly once at evaluation time. A classic full document load still
+   runs it directly. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initPlatformDirectory);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPlatformDirectory, { once: true });
+  else initPlatformDirectory();
+}());

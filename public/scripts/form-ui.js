@@ -1,5 +1,5 @@
 /* Shared form primitives for PulseGrow's static pages. */
-(function initPulseGrowFormUI() {
+function initPulseGrowFormUI() {
   const getErrorElement = (field) => {
     const id = field.dataset.errorId || `${field.id}-error`;
     return document.getElementById(id);
@@ -131,4 +131,15 @@
   });
 
   window.PulseGrowFormUI = Object.freeze({ attach, validateForm, clearFormErrors, setFieldError, setStatus, setBusy });
-})();
+}
+
+/* Route-aware bootstrap: next/link reuses the document, so this script
+   registers its initializer with the shared interaction runtime instead of
+   running exactly once at evaluation time. A classic full document load still
+   runs it directly. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initPulseGrowFormUI);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPulseGrowFormUI, { once: true });
+  else initPulseGrowFormUI();
+}());

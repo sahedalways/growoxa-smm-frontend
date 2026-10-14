@@ -1,6 +1,6 @@
 /* PulseGrow API docs page: renders the API_PAGE_DATA config in public/scripts/api-data.js.
    The page never calls a live API — every response shown is sample data. */
-(function initApiDocs() {
+function initApiDocs() {
   const ready = (callback) => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true });
     else callback();
@@ -815,4 +815,15 @@
       }).join('');
     }
   });
+}
+
+/* Route-aware bootstrap: next/link reuses the document, so this script
+   registers its initializer with the shared interaction runtime instead of
+   running exactly once at evaluation time. A classic full document load still
+   runs it directly. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initApiDocs);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApiDocs, { once: true });
+  else initApiDocs();
 }());

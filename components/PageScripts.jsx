@@ -1,44 +1,37 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import {
+  runRouteScripts,
+  teardownRouteScripts,
+} from "../lib/interaction-runtime.mjs";
 
-// The existing interactions mutate the DOM. Run them only after hydration,
-// in their original dependency order. Ordinary <a> navigation intentionally
-// gives each page a fresh document (and clears listeners, timers and observers).
-const loadedScripts = new Map();
-
-function loadScript(source) {
-  if (!loadedScripts.has(source)) {
-    loadedScripts.set(
-      source,
-      new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = source;
-        script.async = false;
-        script.onload = resolve;
-        script.onerror = () => reject(new Error(`Unable to load ${source}`));
-        document.body.appendChild(script);
-      }),
-    );
-  }
-  return loadedScripts.get(source);
-}
-
+/* The retained interactions mutate the DOM, so they run after hydration and in
+ * their original dependency order. Unlike one-shot loading, the runtime is
+ * route-owned: next/link navigation reuses the document, so the previous
+ * route's listeners, timers and observers are disposed and the new route's
+ * initializers run again. */
 export default function PageScripts({ sources }) {
+  const pathname = usePathname();
+  // A stable key so a fresh array literal per render does not re-run the effect.
+  const sourceKey = sources.join("|");
+
   useEffect(() => {
     let cancelled = false;
-    async function initialize() {
-      for (const source of sources) {
-        if (cancelled) return;
-        await loadScript(source);
-      }
-      if (!cancelled) document.documentElement.dataset.siteReady = "true";
-    }
-    initialize().catch(console.error);
+    // Read the live location so query-only differences are part of the route
+    // identity, without pulling useSearchParams (and its Suspense requirement)
+    // into statically rendered pages.
+    const routeKey = `${window.location.pathname}${window.location.search}`;
+
+    runRouteScripts(sources, routeKey, () => cancelled).catch(console.error);
+
     return () => {
       cancelled = true;
+      teardownRouteScripts();
     };
-  }, [sources]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sourceKey, pathname]);
 
   return null;
 }

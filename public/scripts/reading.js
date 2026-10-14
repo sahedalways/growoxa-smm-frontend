@@ -3,7 +3,7 @@
    highlights the active section on scroll, drives the reading progress bar,
    and handles copy-link share buttons. All hooks are data attributes so the
    same script serves both page types. */
-(function initReading() {
+function initReading() {
   const ready = (callback) => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', callback, { once: true });
     else callback();
@@ -146,4 +146,15 @@
       });
     });
   }
-})();
+}
+
+/* Route-aware bootstrap: next/link reuses the document, so this script
+   registers its initializer with the shared interaction runtime instead of
+   running exactly once at evaluation time. A classic full document load still
+   runs it directly. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initReading);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initReading, { once: true });
+  else initReading();
+}());

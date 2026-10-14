@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1"><stop stop-color="#03130f"/><stop offset="1" stop-color="#010a08"/></linearGradient>
+    <radialGradient id="glow" cx="54%" cy="3%" r="75%"><stop stop-color="#0b342a" stop-opacity=".42"/><stop offset=".62" stop-color="#042019" stop-opacity=".15"/><stop offset="1" stop-color="#010a08" stop-opacity="0"/></radialGradient>
+    <pattern id="texture" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M1 0v2" stroke="#578e7b" stroke-width=".6" stroke-opacity=".24"/></pattern>
+    <linearGradient id="fade" x2="0" y2="1"><stop stop-color="white" stop-opacity=".85"/><stop offset=".52" stop-color="white" stop-opacity=".22"/><stop offset="1" stop-color="black"/></linearGradient>
+    <radialGradient id="vignette"><stop offset=".2" stop-color="#010907" stop-opacity="0"/><stop offset="1" stop-color="#010907" stop-opacity=".65"/></radialGradient>
+    <mask id="textureFade"><rect width="1200" height="600" fill="url(#fade)"/></mask>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1200" height="600" fill="url(#base)"/>
+  <rect width="1200" height="600" fill="url(#glow)"/>
+  <rect width="1200" height="600" fill="url(#texture)" mask="url(#textureFade)"/>
+  <g fill="#0c382b" opacity=".28" filter="url(#soft)">
+    <path d="M-30 200C-8 100 0 34 28 8c24 73-4 118-58 192Z"/>
+    <path d="M-20 190C34 112 85 99 121 104c-28 42-78 76-141 86Z"/>
+    <path d="M-18 153C39 91 82 39 95-3c-72 34-99 78-113 156Z"/>
+    <path d="M-22 249c58-28 90-30 123-7-36 26-82 27-123 7Z"/>
+  </g>
+  <rect width="1200" height="600" fill="url(#vignette)"/>
+</svg>

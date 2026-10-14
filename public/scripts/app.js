@@ -36,7 +36,14 @@ function initPage() {
   if (year) year.textContent = new Date().getFullYear();
 }
 
-onReady(initPage);
+/* Route-aware bootstrap: next/link reuses the document, so register with the
+   shared interaction runtime instead of running exactly once. A classic full
+   document load still uses onReady. */
+(function registerWithRuntime() {
+  const source = document.currentScript ? document.currentScript.src : null;
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initPage);
+  else onReady(initPage);
+}());
 
 function initNav(reduceMotion) {
   const header = document.querySelector('.site-header');

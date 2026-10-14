@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0",
     "build": "npm run build:css && next build",
+    "lint": "eslint .",
     "start": "next start --hostname 0.0.0.0",
     "serve": "npm run dev -- --port 4173",
     "build:css": "tailwindcss -i ./input.css -o ./public/styles.css --minify",
@@ -14,8 +15,11 @@
   "devDependencies": {
     "@playwright/test": "^1.64.0",
     "@sparticuz/chromium": "^153.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.0",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
+    "sharp": "^0.35.5",
     "tailwindcss": "3.4.17"
   },
   "dependencies": {
