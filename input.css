@@ -721,12 +721,10 @@ body.is-page-hidden .btn-primary.uv-btn .uv-points .uv-point { animation-play-st
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .contact-help-art { animation: hero-visual-float 6s ease-in-out infinite; }
 }
-.auth-visual { min-height: 650px; box-shadow: 0 24px 80px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.035); }
-.auth-visual-image { position: absolute; z-index: 0; inset: -2px; display: block; width: calc(100% + 4px); height: calc(100% + 4px); max-width: none; object-fit: cover; object-position: center; }
-.auth-visual-login .auth-visual-image { object-position: center 45%; }
-.auth-visual-register .auth-visual-image { object-position: center 36%; }
-.auth-visual-glow { position: absolute; z-index: 1; top: 11%; right: 8%; width: 55%; height: 42%; border-radius: 50%; background: rgba(71,223,160,.14); filter: blur(70px); animation: campaign-halo 5.6s ease-in-out infinite; pointer-events: none; }
-.auth-visual-shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg,rgba(7,17,13,.06) 0%,rgba(7,17,13,.04) 40%,rgba(7,17,13,.9) 100%),linear-gradient(90deg,rgba(7,17,13,.16),transparent 70%); pointer-events: none; }
+.auth-visual { min-height: 650px; }
+.auth-visual-image { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; object-position: center 43%; opacity: .96; mix-blend-mode: lighten; -webkit-mask-image: radial-gradient(ellipse 60% 66% at 50% 45%, #000 38%, rgba(0,0,0,.84) 50%, rgba(0,0,0,.32) 68%, transparent 100%); mask-image: radial-gradient(ellipse 60% 66% at 50% 45%, #000 38%, rgba(0,0,0,.84) 50%, rgba(0,0,0,.32) 68%, transparent 100%); }
+.auth-visual-glow { position: absolute; z-index: 1; top: 11%; right: 8%; width: 55%; height: 42%; border-radius: 50%; background: rgba(71,223,160,.1); filter: blur(80px); animation: campaign-halo 5.6s ease-in-out infinite; pointer-events: none; }
+.auth-visual-shade { position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg,transparent 44%,rgba(7,17,13,.08) 63%,rgba(7,17,13,.72) 100%); pointer-events: none; }
 .auth-visual-content { position: absolute; z-index: 2; right: 1.25rem; bottom: 1.25rem; left: 1.25rem; display: grid; gap: 1rem; }
 .auth-stat-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
 .auth-stat-chip { display: flex; min-width: 0; flex-direction: column; gap: .25rem; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(7,17,13,.68); padding: .75rem .85rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); backdrop-filter: blur(14px); }

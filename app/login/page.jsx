@@ -415,15 +415,15 @@ export default function Page() {
                 </section>
                 <aside
                   data-about-reveal
-                  className="auth-visual auth-visual-login premium-card relative hidden min-h-[650px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b1711] lg:block"
-                  aria-label="PulseGrow dashboard inspiration"
+                  className="auth-visual relative hidden min-h-[650px] overflow-hidden lg:block"
+                  aria-label="A creator in a headset reviewing social-media growth analytics"
                 >
                   <Image
                     className="auth-visual-image"
-                    src="/assets/pulsegrow-auth-login.png"
-                    width={880}
-                    height={1100}
-                    alt="Illustrated creator reviewing campaign orders and a growth chart on a laptop."
+                    src="/assets/pulsegrow-auth-common.png?v=20261015-contact-style"
+                    width={928}
+                    height={1152}
+                    alt="Illustration of a friendly social-media creator wearing a headset, working at a tablet among glowing analytics and engagement icons."
                     fetchPriority="high"
                     decoding="async"
                     quality={90}
