@@ -22,6 +22,22 @@ const valueIconPaths = [
   ],
 ];
 
+const valueChipIconPaths = [
+  ["M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z", "M12 16v-4M12 8h.01"],
+  [
+    "M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm12 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+    "m8.6 13.5 6.8 4M15.4 6.5l-6.8 4",
+  ],
+  [
+    "M20.9 12.6a9 9 0 1 1-4.5-8.1",
+    "m8.5 11.5 3 3L21 5",
+  ],
+  [
+    "M22 7 13.5 15.5l-5-5L2 17",
+    "M16 7h6v6",
+  ],
+];
+
 export const metadata = {
   title: "About Us | Growoxa",
   description: aboutContent.description,
@@ -420,11 +436,11 @@ export default function Page() {
                 <h2 id="direction-title" className={styles.heading}>
                   Two ideas. <span>One direction.</span>
                 </h2>
+                <p className={styles.directionCopy}>
+                  Our mission shapes what we do today. Our vision gives us a
+                  reason to keep improving tomorrow.
+                </p>
               </div>
-              <p>
-                Our mission shapes what we do today. Our vision gives us a
-                reason to keep improving tomorrow.
-              </p>
             </div>
             <div className={styles.purposeList}>
               {aboutContent.purpose.map((purpose) => (
@@ -502,6 +518,7 @@ export default function Page() {
               src="/assets/about-values-bg.webp"
               alt=""
               aria-hidden="true"
+              unoptimized
               fill
               sizes="100vw"
               className={styles.valuesBackground}
@@ -551,7 +568,26 @@ export default function Page() {
                       </span>
                     </div>
                     <h3>{value.title}</h3>
+                    <span className={styles.valueRule} aria-hidden="true" />
                     <p>{value.description}</p>
+                    <span className={styles.valueChip}>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        {valueChipIconPaths[index].map((path) => (
+                          <path key={path} d={path} />
+                        ))}
+                      </svg>
+                      {value.tag}
+                    </span>
                   </article>
                 ))}
               </div>
