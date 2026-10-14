@@ -1,5 +1,6 @@
 import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata = {
   title: "Create your account | PulseGrow",
@@ -28,49 +29,51 @@ export default function Page() {
               className="flex items-center gap-2.5"
               aria-label="Growoxa home"
             >
-              <img
+              <Image
                 src="/assets/growoxa-logo-transparent.png"
                 alt="Growoxa"
                 className="h-9"
                 style={{ width: "auto", height: "2.25rem" }}
                 width={1271}
                 height={291}
+                quality={90}
+                loading="eager"
               />
             </Link>
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
               </Link>
-              <a className="nav-link transition" href="/about/">
+              <Link className="nav-link transition" href="/about/">
                 About
-              </a>
-              <a className="nav-link transition" href="/services/">
+              </Link>
+              <Link className="nav-link transition" href="/services/">
                 Services
-              </a>
-              <a className="nav-link transition" href="/api/">
+              </Link>
+              <Link className="nav-link transition" href="/api/">
                 API
-              </a>
-              <a className="nav-link transition" href="/blog/">
+              </Link>
+              <Link className="nav-link transition" href="/blog/">
                 Blog
-              </a>
-              <a className="nav-link transition" href="/contact/">
+              </Link>
+              <Link className="nav-link transition" href="/contact/">
                 Contact
-              </a>
+              </Link>
             </div>
             <div className="hidden items-center gap-3 nav:flex">
-              <a
+              <Link
                 href="/login/"
                 className="px-3 py-2 text-[13px] font-semibold text-slate-200 transition"
               >
                 Log in
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/register/"
                 aria-current="page"
                 className="btn-primary min-h-10 rounded-lg px-4 text-[13px]"
               >
                 Sign up <span aria-hidden="true">↗</span>
-              </a>
+              </Link>
             </div>
             <button
               id="menu-toggle"
@@ -121,50 +124,50 @@ export default function Page() {
               >
                 Home
               </Link>
-              <a
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/about/"
               >
                 About
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/services/"
               >
                 Services
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/api/"
               >
                 API
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/blog/"
               >
                 Blog
-              </a>
-              <a
+              </Link>
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/contact/"
               >
                 Contact
-              </a>
+              </Link>
               <div className="mt-1 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
-                <a
+                <Link
                   href="/login/"
                   className="btn-secondary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Log in
-                </a>
-                <a
+                </Link>
+                <Link
                   href="/register/"
                   aria-current="page"
                   className="btn-primary min-h-10 rounded-lg px-3 text-xs"
                 >
                   Sign up <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -183,7 +186,7 @@ export default function Page() {
                   className="auth-visual auth-visual-register premium-card relative hidden min-h-[650px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b1711] lg:order-1 lg:block"
                   aria-label="A creator getting a campaign ready to launch"
                 >
-                  <img
+                  <Image
                     className="auth-visual-image"
                     src="/assets/pulsegrow-auth-register.png"
                     width={900}
@@ -191,6 +194,8 @@ export default function Page() {
                     alt="Illustrated creator preparing a new campaign beside a glowing rocket and checklist."
                     fetchPriority="high"
                     decoding="async"
+                    quality={90}
+                    loading="eager"
                   />
                   <span
                     className="auth-visual-glow auth-visual-glow-top"
@@ -550,8 +555,8 @@ export default function Page() {
                         />
                         <span>
                           I agree to the{" "}
-                          <a href="/terms-of-service/">Terms of Service</a> and{" "}
-                          <a href="/privacy-policy/">Privacy Policy</a>.
+                          <Link href="/terms-of-service/">Terms of Service</Link> and{" "}
+                          <Link href="/privacy-policy/">Privacy Policy</Link>.
                         </span>
                       </label>
                       <p className="pg-help" id="register-terms-help">
@@ -587,12 +592,12 @@ export default function Page() {
                   </form>
                   <p className="mt-6 text-center text-sm text-muted">
                     Already have an account?{" "}
-                    <a
+                    <Link
                       className="font-semibold text-lime underline decoration-lime/30 underline-offset-4"
                       href="/login/"
                     >
                       Log in
-                    </a>
+                    </Link>
                   </p>
                 </section>
               </div>
@@ -611,13 +616,15 @@ export default function Page() {
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
               <div>
                 <Link href="/" className="inline-flex items-center gap-2.5">
-                  <img
+                  <Image
                     src="/assets/growoxa-logo-transparent.png"
                     alt="Growoxa"
                     className="h-9"
                     style={{ width: "auto", height: "2.25rem" }}
                     width={1271}
                     height={291}
+                    quality={90}
+                    loading="eager"
                   />
                 </Link>
                 <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
@@ -629,24 +636,24 @@ export default function Page() {
                 <h3 className="text-xs font-semibold text-white">Explore</h3>
                 <ul className="mt-4 space-y-3 text-xs text-muted">
                   <li>
-                    <a href="/about/" className="transition">
+                    <Link href="/about/" className="transition">
                       About
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/services/" className="transition">
+                    <Link href="/services/" className="transition">
                       Services
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/api/" className="transition">
+                    <Link href="/api/" className="transition">
                       API
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/blog/" className="transition">
+                    <Link href="/blog/" className="transition">
                       Blog
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -656,9 +663,9 @@ export default function Page() {
                 </h3>
                 <ul className="mt-4 space-y-3 text-xs text-muted">
                   <li>
-                    <a href="/contact/" className="transition">
+                    <Link href="/contact/" className="transition">
                       Contact support
-                    </a>
+                    </Link>
                   </li>
                   <li>
                     <a
@@ -669,19 +676,19 @@ export default function Page() {
                     </a>
                   </li>
                   <li>
-                    <a href="/terms-of-service/" className="transition">
+                    <Link href="/terms-of-service/" className="transition">
                       Terms of service
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/privacy-policy/" className="transition">
+                    <Link href="/privacy-policy/" className="transition">
                       Privacy policy
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/refund-policy/" className="transition">
+                    <Link href="/refund-policy/" className="transition">
                       Refund policy
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -791,7 +798,7 @@ export default function Page() {
           </div>
         </footer>
       </div>
-      <a
+      <Link
         href="/contact/"
         className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
         aria-label="Email PulseGrow support"
@@ -817,7 +824,7 @@ export default function Page() {
             strokeLinecap="round"
           />
         </svg>
-      </a>
+      </Link>
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"

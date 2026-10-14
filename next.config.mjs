@@ -8,6 +8,9 @@ const nextConfig = {
     // preserved asset URLs carry query strings, and a restrictive pattern
     // would reject them.
     localPatterns: [{ pathname: "/assets/**" }],
+    // Preserve the crisp look of the existing artwork while still allowing
+    // Next Image to resize and serve modern formats.
+    qualities: [75, 90],
   },
   async redirects() {
     return [
