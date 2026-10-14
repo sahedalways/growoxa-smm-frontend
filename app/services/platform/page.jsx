@@ -617,7 +617,10 @@ export default async function Page({ searchParams }) {
             </div>
           </section>
         </main>
-        <footer className="section-divider border-t border-white/[0.07] bg-[#060e0a]">
+        <footer
+          id="footer"
+          className="section-divider border-t border-white/[0.07] bg-[#060e0a]"
+        >
           <div className="site-container py-8 sm:py-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <Link href="/" className="inline-flex items-center gap-2.5">
@@ -647,11 +650,6 @@ export default async function Page({ searchParams }) {
                 </Link>
               </div>
             </div>
-            <p className="mt-5 border-t border-white/[0.07] pt-4 text-[11px] leading-5 text-slate-500">
-              Growoxa is a concept site. Service names, rates, and descriptions
-              are examples and should be replaced with verified panel details
-              before launch.
-            </p>
           </div>
         </footer>
       </div>

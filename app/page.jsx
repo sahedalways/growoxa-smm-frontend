@@ -595,7 +595,7 @@ export default function Page() {
             >
               SERVICES
             </span>
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
               <div>
                 <p className="mb-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.18em] text-mint">
                   <span className="eyebrow-anim" aria-hidden="true">
@@ -676,11 +676,11 @@ export default function Page() {
                   </span>{" "}
                   your audience is.
                 </h2>
+                <p className="section-copy mt-5">
+                  Choose a platform, compare options, and see the starting
+                  price before you order.
+                </p>
               </div>
-              <p className="section-copy mt-0 max-w-sm sm:pb-1">
-                Choose a platform, compare options, and see the starting price
-                before you order.
-              </p>
             </div>
             <div
               className="service-picker premium-card mt-9 rounded-2xl border border-white/[0.08] bg-[#0b1711]/90 p-4 sm:p-5"
@@ -1088,13 +1088,13 @@ export default function Page() {
                       <div className="min-w-0">
                         <h3
                           id="service-picker-title"
-                          className="text-lg font-semibold tracking-tight text-white"
+                          className="text-2xl font-semibold tracking-tight text-white"
                         >
                           YouTube services
                         </h3>
                         <p
                           id="service-picker-copy"
-                          className="mt-1.5 max-w-md text-xs leading-5 text-muted"
+                          className="mt-2 max-w-md text-[13.5px] leading-6 text-muted"
                         >
                           Compare example options for channels, videos and
                           engagement. Every order includes a clear start
@@ -2765,34 +2765,8 @@ export default function Page() {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <span>Made for creators who keep moving</span>
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1.5 transition"
-                >
-                  Back to top{" "}
-                  <svg
-                    className="h-3.5 w-3.5"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M10 16V4m-5 5 5-5 5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
               </div>
             </div>
-            <p className="mt-4 max-w-4xl text-[11px] leading-5 text-slate-400">
-              Growoxa is a concept site. Service names, prices, statistics,
-              payment options and reviews are examples; replace them with
-              verified panel details before launch. Follow the terms and
-              policies of each social platform.
-            </p>
           </div>
         </footer>
       </div>
