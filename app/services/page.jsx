@@ -310,29 +310,18 @@ export default function Page() {
                   data-intro-order={4}
                   className="hero-intro-item mt-8 flex flex-col gap-3 sm:flex-row"
                 >
-                  <a href="#catalog" className="btn-primary min-h-[52px] px-6">
-                    Browse platforms{" "}
-                    <svg
-                      viewBox="0 0 20 20"
-                      className="h-4 w-4 transition"
-                      fill="none"
-                      aria-hidden="true"
-                    >
-                      <path
-                        d="M10 4.2v11.6m-4.7-4.7 4.7 4.7 4.7-4.7"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </a>
                   <Link
-                    href="/register/"
+                    href="/services/catalog/"
+                    className="btn-primary min-h-[52px] px-6"
+                  >
+                    View service catalog <span aria-hidden="true">↗</span>
+                  </Link>
+                  <a
+                    href="#catalog"
                     className="btn-secondary min-h-[52px] px-6"
                   >
-                    Create a free account <span aria-hidden="true">↗</span>
-                  </Link>
+                    Browse platforms <span aria-hidden="true">↓</span>
+                  </a>
                 </div>
                 <div
                   data-intro-order={5}
@@ -992,6 +981,11 @@ export default function Page() {
                       aria-current="page"
                     >
                       Services
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/services/catalog/" className="transition">
+                      Service catalog
                     </Link>
                   </li>
                   <li>

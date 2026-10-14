@@ -7,6 +7,8 @@ const routes = [
   "/about/",
   "/api/",
   "/services/",
+  "/services/catalog/",
+  "/services/catalog/?platform=instagram",
   "/services/platform/?platform=instagram",
   "/services/platform/?platform=unknown",
   "/blog/",
@@ -128,6 +130,47 @@ for (const route of routes) {
   });
 }
 
+test("blog checklist marks use a centered icon treatment", async ({ page }) => {
+  await page.goto("/blog/planning-video-launch-week-checklist/");
+  await ready(page);
+  const marker = await page
+    .locator(".article-body ul.checklist li")
+    .first()
+    .evaluate((item) => {
+      const style = window.getComputedStyle(item, "::before");
+      return {
+        width: style.width,
+        height: style.height,
+        backgroundImage: style.backgroundImage,
+      };
+    });
+  expect(marker.width).toBe(marker.height);
+  expect(marker.backgroundImage).toContain("data:image/svg+xml");
+});
+
+test("desktop blog table of contents stays sticky while reading", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop");
+  await page.goto("/blog/planning-video-launch-week-checklist/");
+  await ready(page);
+  const tableOfContents = page.locator(
+    'nav[aria-label="Table of contents"]',
+  );
+  await expect(tableOfContents).toBeVisible();
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
+  await page.waitForTimeout(50);
+  const [tocBounds, buttonBounds] = await Promise.all([
+    tableOfContents.boundingBox(),
+    page.locator('aside[aria-label="Article sidebar"] .btn-primary').boundingBox(),
+  ]);
+  expect(tocBounds.y).toBeGreaterThanOrEqual(90);
+  expect(tocBounds.y).toBeLessThan(125);
+  expect(buttonBounds.y).toBeGreaterThanOrEqual(
+    tocBounds.y + tocBounds.height + 12,
+  );
+});
+
 test("mobile navigation opens, closes and works after navigating", async ({
   page,
 }, testInfo) => {
@@ -229,6 +272,59 @@ test("platform search, empty state, and detail links work", async ({
   );
   await expect(page.locator(".platform-service-card")).toHaveCount(3);
   await expect(page).toHaveTitle("Instagram Services | PulseGrow");
+});
+
+test("catalog hero CTA starts smooth scrolling on its first click", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/services/catalog/", { waitUntil: "domcontentloaded" });
+  const catalogSection = page.locator("#service-catalog");
+  await page.getByRole("link", { name: /Browse the catalog/ }).click();
+  await page.waitForTimeout(100);
+  const firstClickPosition = await page.evaluate(() => ({
+    scrollY: window.scrollY,
+    sectionTop: document.querySelector("#service-catalog").getBoundingClientRect().top,
+  }));
+  expect(firstClickPosition.scrollY).toBeGreaterThan(0);
+  expect(firstClickPosition.sectionTop).toBeLessThan(650);
+  await expect(catalogSection).toBeInViewport();
+});
+
+test("service catalog filters, details, and platform shortcuts work", async ({
+  page,
+}) => {
+  await page.goto("/services/catalog/?platform=instagram");
+  await ready(page);
+  await expect(page.locator("#catalog-result-count")).toHaveText(
+    "Showing 3 of 3 example services",
+  );
+  await expect(
+    page.locator(".catalog-service-table .catalog-service-row"),
+  ).toHaveCount(3);
+
+  await page.locator("#catalog-search").fill("reels");
+  await expect(page.locator("#catalog-result-count")).toHaveText(
+    "Showing 1 of 1 example service",
+  );
+  await page.locator("#catalog-search").fill("no-such-service");
+  await expect(page.locator(".catalog-empty-state")).toBeVisible();
+  await page.locator(".catalog-results-summary .catalog-reset-button").click();
+  await expect(page.locator("#catalog-result-count")).toHaveText(
+    "Showing 12 of 33 example services",
+  );
+
+  await page.locator(".catalog-details-toggle:visible").first().click();
+  await expect(page.locator(".catalog-expanded-details:visible").first()).toContainText(
+    "No order can be placed from this page",
+  );
+
+  await page.goto("/services/platform/?platform=instagram");
+  await page.locator(".platform-service-link").first().click();
+  await expect(page).toHaveURL(/\/services\/catalog\/\?platform=instagram$/);
+  await expect(page.locator("#catalog-result-count")).toHaveText(
+    "Showing 3 of 3 example services",
+  );
 });
 
 test("login validation, password visibility, and demo response work", async ({

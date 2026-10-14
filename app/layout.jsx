@@ -1,4 +1,5 @@
 import "../public/styles.css";
+import Script from "next/script";
 
 export const metadata = {
   metadataBase: new URL("https://luminous-fudge-d9f701.netlify.app"),
@@ -14,6 +15,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="bg-night font-sans text-white antialiased">
+        <Script src="/scripts/catalog-scroll.js" strategy="beforeInteractive" />
         {children}
       </body>
     </html>
