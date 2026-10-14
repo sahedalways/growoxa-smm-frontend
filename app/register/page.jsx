@@ -183,15 +183,15 @@ export default function Page() {
               <div className="auth-layout grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
                 <aside
                   data-about-reveal
-                  className="auth-visual auth-visual-register premium-card relative hidden min-h-[650px] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b1711] lg:order-1 lg:block"
-                  aria-label="A creator getting a campaign ready to launch"
+                  className="auth-visual relative hidden min-h-[650px] overflow-hidden lg:order-1 lg:block"
+                  aria-label="A creator in a headset planning social-media growth"
                 >
                   <Image
                     className="auth-visual-image"
-                    src="/assets/pulsegrow-auth-register.png"
-                    width={900}
-                    height={1099}
-                    alt="Illustrated creator preparing a new campaign beside a glowing rocket and checklist."
+                    src="/assets/pulsegrow-auth-common.png?v=20261015-contact-style"
+                    width={928}
+                    height={1152}
+                    alt="Illustration of a friendly social-media creator wearing a headset, working at a tablet among glowing analytics and engagement icons."
                     fetchPriority="high"
                     decoding="async"
                     quality={90}
