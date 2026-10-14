@@ -1,4 +1,5 @@
 import PageScripts from "../../../components/PageScripts";
+import Link from "next/link";
 
 import { findPlatform } from "../../../lib/platforms";
 import PlatformServiceCard from "../../../components/PlatformServiceCard";
@@ -51,8 +52,8 @@ export default async function Page({ searchParams }) {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <a
-              href="/#home"
+            <Link
+              href="/"
               className="flex items-center gap-2.5"
               aria-label="Growoxa home"
             >
@@ -64,11 +65,11 @@ export default async function Page({ searchParams }) {
                 width={1271}
                 height={291}
               />
-            </a>
+            </Link>
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
-              <a className="nav-link transition" href="/#home">
+              <Link className="nav-link transition" href="/">
                 Home
-              </a>
+              </Link>
               <a className="nav-link transition" href="/about/">
                 About
               </a>
@@ -146,12 +147,12 @@ export default async function Page({ searchParams }) {
             hidden
           >
             <div className="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
-              <a
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/#home"
+                href="/"
               >
                 Home
-              </a>
+              </Link>
               <a
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/about/"
@@ -614,7 +615,7 @@ export default async function Page({ searchParams }) {
         <footer className="section-divider border-t border-white/[0.07] bg-[#060e0a]">
           <div className="site-container py-8 sm:py-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <a href="/#home" className="inline-flex items-center gap-2.5">
+              <Link href="/" className="inline-flex items-center gap-2.5">
                 <img
                   src="/assets/growoxa-logo-transparent.png"
                   alt="Growoxa"
@@ -623,7 +624,7 @@ export default async function Page({ searchParams }) {
                   width={1271}
                   height={291}
                 />
-              </a>
+              </Link>
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
                 <a href="/services/" className="transition hover:text-white">
                   All platforms

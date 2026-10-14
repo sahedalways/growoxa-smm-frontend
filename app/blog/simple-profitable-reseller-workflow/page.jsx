@@ -1,4 +1,5 @@
 import PageScripts from "../../../components/PageScripts";
+import Link from "next/link";
 
 export const metadata = {
   title: "How to build a simple, profitable reseller workflow | PulseGrow Blog",
@@ -45,8 +46,8 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <a
-              href="/#home"
+            <Link
+              href="/"
               className="flex items-center gap-2.5"
               aria-label="Growoxa home"
             >
@@ -58,11 +59,11 @@ export default function Page() {
                 width={1271}
                 height={291}
               />
-            </a>
+            </Link>
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
-              <a className="nav-link transition" href="/#home">
+              <Link className="nav-link transition" href="/">
                 Home
-              </a>
+              </Link>
               <a className="nav-link transition" href="/about/">
                 About
               </a>
@@ -140,12 +141,12 @@ export default function Page() {
             hidden
           >
             <div className="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
-              <a
+              <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/#home"
+                href="/"
               >
                 Home
-              </a>
+              </Link>
               <a
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
                 href="/about/"
@@ -204,7 +205,7 @@ export default function Page() {
               <nav aria-label="Breadcrumb">
                 <ol className="breadcrumb-list">
                   <li>
-                    <a href="/">Home</a>
+                    <Link href="/">Home</Link>
                   </li>
                   <li aria-hidden="true" className="breadcrumb-sep">
                     /
@@ -964,7 +965,7 @@ export default function Page() {
           <div className="site-container relative z-10 py-12 sm:py-14">
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
               <div>
-                <a href="/#home" className="inline-flex items-center gap-2.5">
+                <Link href="/" className="inline-flex items-center gap-2.5">
                   <img
                     src="/assets/growoxa-logo-transparent.png"
                     alt="Growoxa"
@@ -973,7 +974,7 @@ export default function Page() {
                     width={1271}
                     height={291}
                   />
-                </a>
+                </Link>
                 <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
                   Thoughtful tools for creators, brands and agencies ready to
                   grow their social presence.

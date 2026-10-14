@@ -86,9 +86,14 @@ function initNav(reduceMotion) {
 
   if (header) {
     let scrollQueued = false;
+    let isCompact = header.classList.contains('is-compact');
     const updateHeader = () => {
-      header.classList.toggle('is-compact', window.scrollY > 20);
-      if (scrollHint) scrollHint.classList.toggle('is-hidden', window.scrollY > 120);
+      const scrollY = window.scrollY;
+      if (isCompact ? scrollY < 12 : scrollY > 44) {
+        isCompact = !isCompact;
+        header.classList.toggle('is-compact', isCompact);
+      }
+      if (scrollHint) scrollHint.classList.toggle('is-hidden', scrollY > 120);
       scrollQueued = false;
     };
     window.addEventListener('scroll', () => {

@@ -145,6 +145,52 @@ test("mobile navigation opens, closes and works after navigating", async ({
   await expect(page.locator("#mobile-menu")).toBeHidden();
 });
 
+test("header scroll state stays stable around its threshold", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await ready(page);
+  const header = page.locator(".site-header");
+  const nav = page.locator(".nav-inner");
+  const scrollTo = async (top) => {
+    await page.evaluate(
+      (scrollTop) => window.scrollTo({ top: scrollTop, behavior: "instant" }),
+      top,
+    );
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+  };
+
+  await scrollTo(30);
+  await expect(header).not.toHaveClass(/is-compact/);
+  await scrollTo(50);
+  await expect(header).toHaveClass(/is-compact/);
+  await expect(nav).toHaveCSS("height", "76px");
+  await scrollTo(30);
+  await expect(header).toHaveClass(/is-compact/);
+  await scrollTo(0);
+  await expect(header).not.toHaveClass(/is-compact/);
+});
+
+test("home navigation updates the route without a hash or full reload", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop");
+  await page.goto("/about/");
+  await ready(page);
+  const documentStart = await page.evaluate(() => performance.timeOrigin);
+
+  await page.getByRole("link", { name: "Home", exact: true }).click();
+
+  await expect(page).toHaveURL(/\/$/);
+  expect(new URL(page.url()).hash).toBe("");
+  expect(await page.evaluate(() => performance.timeOrigin)).toBe(documentStart);
+});
+
 test("home service tabs and FAQ still respond", async ({ page }) => {
   await page.goto("/");
   await ready(page);
