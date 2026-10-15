@@ -202,40 +202,6 @@ export default function Page() {
                     aria-hidden="true"
                   />
                   <div className="auth-visual-shade" aria-hidden="true" />
-                  <div className="auth-visual-content auth-visual-register-content">
-                    <ul className="auth-benefit-list">
-                      <li>
-                        <span className="pg-check" aria-hidden="true">
-                          ✓
-                        </span>
-                        No setup fee
-                      </li>
-                      <li>
-                        <span className="pg-check" aria-hidden="true">
-                          ✓
-                        </span>
-                        Clear service details
-                      </li>
-                      <li>
-                        <span className="pg-check" aria-hidden="true">
-                          ✓
-                        </span>
-                        Track orders in one place
-                      </li>
-                    </ul>
-                    <div
-                      className="auth-social-proof"
-                      aria-label="Rated 4.9 out of 5. Loved by creators and agencies. More than 32 thousand happy customers."
-                    >
-                      <span className="text-lime" aria-hidden="true">
-                        ★★★★★
-                      </span>
-                      <span>
-                        <strong>4.9/5</strong> · Loved by creators &amp;
-                        agencies · <strong>32k+</strong> happy customers
-                      </span>
-                    </div>
-                  </div>
                 </aside>
                 <section
                   data-about-reveal

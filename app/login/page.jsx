@@ -434,41 +434,6 @@ export default function Page() {
                     aria-hidden="true"
                   />
                   <div className="auth-visual-shade" aria-hidden="true" />
-                  <div className="auth-visual-content">
-                    <div
-                      className="auth-stat-row"
-                      aria-label="PulseGrow statistics"
-                    >
-                      <div className="auth-stat-chip">
-                        <strong>2.4M+</strong>
-                        <span>Orders delivered</span>
-                      </div>
-                      <div className="auth-stat-chip">
-                        <strong>24/7</strong>
-                        <span>Support available</span>
-                      </div>
-                    </div>
-                    <article
-                      className="auth-testimonial-card premium-card"
-                      aria-label="Customer testimonial"
-                    >
-                      <div className="flex items-center justify-between gap-4">
-                        <span
-                          className="text-[11px] tracking-[.12em] text-lime"
-                          aria-label="Five stars"
-                        >
-                          ★★★★★
-                        </span>
-                        <span className="text-[10px] uppercase tracking-[.13em] text-muted">
-                          Ava M. · Social media manager
-                        </span>
-                      </div>
-                      <blockquote className="mt-3 text-sm leading-6 text-slate-100">
-                        “The dashboard is clear, and I can track client orders
-                        in one place. It has saved me a few hours every week.”
-                      </blockquote>
-                    </article>
-                  </div>
                 </aside>
               </div>
             </div>

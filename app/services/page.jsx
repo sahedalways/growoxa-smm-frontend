@@ -311,7 +311,7 @@ export default function Page() {
                   className="hero-intro-item mt-8 flex flex-col gap-3 sm:flex-row"
                 >
                   <Link
-                    href="/services/catalog/"
+                    href="/services/catalog/#service-catalog"
                     className="btn-primary min-h-[52px] px-6"
                   >
                     View service catalog <span aria-hidden="true">↗</span>
