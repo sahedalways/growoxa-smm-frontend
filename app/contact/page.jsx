@@ -395,14 +395,17 @@ export default function Page() {
                 className="contact-option-card feature-card premium-card rounded-2xl border border-white/[0.07] bg-[#0d1b13] p-6 sm:p-7"
               >
                 <span className="contact-option-icon mini-icon">
-                  <svg
-                    viewBox="0 0 64 64"
-                    className="h-6 w-6"
+                  <Image
+                    src="/assets/contact-icon-email.png"
+                    alt=""
+                    width={512}
+                    height={512}
+                    className="h-7 w-7"
                     aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href="/assets/pulsegrow-contact-icons.svg#contact-email" />
-                  </svg>
+                    loading="lazy"
+                    decoding="async"
+                    quality={90}
+                  />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-white">
                   Email support
@@ -422,14 +425,17 @@ export default function Page() {
                 className="contact-option-card feature-card premium-card rounded-2xl border border-white/[0.07] bg-mint/[0.06] p-6 sm:p-7"
               >
                 <span className="contact-option-icon mini-icon">
-                  <svg
-                    viewBox="0 0 64 64"
-                    className="h-6 w-6"
+                  <Image
+                    src="/assets/contact-icon-support.png"
+                    alt=""
+                    width={512}
+                    height={512}
+                    className="h-7 w-7"
                     aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href="/assets/pulsegrow-contact-icons.svg#contact-support" />
-                  </svg>
+                    loading="lazy"
+                    decoding="async"
+                    quality={90}
+                  />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-white">
                   24/7 support
@@ -449,14 +455,17 @@ export default function Page() {
                 className="contact-option-card feature-card premium-card rounded-2xl border border-white/[0.07] bg-[#0d1b13] p-6 sm:p-7"
               >
                 <span className="contact-option-icon mini-icon">
-                  <svg
-                    viewBox="0 0 64 64"
-                    className="h-6 w-6"
+                  <Image
+                    src="/assets/contact-icon-order.png"
+                    alt=""
+                    width={512}
+                    height={512}
+                    className="h-7 w-7"
                     aria-hidden="true"
-                    focusable="false"
-                  >
-                    <use href="/assets/pulsegrow-contact-icons.svg#contact-order" />
-                  </svg>
+                    loading="lazy"
+                    decoding="async"
+                    quality={90}
+                  />
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-white">
                   Order help

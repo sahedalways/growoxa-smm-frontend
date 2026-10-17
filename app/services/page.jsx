@@ -473,14 +473,6 @@ export default function Page() {
               >
                 Clear search
               </button>
-              <p
-                id="platform-result-count"
-                className="platform-directory-count"
-                role="status"
-                aria-live="polite"
-              >
-                11 platforms
-              </p>
             </div>
             <p
               id="platform-directory-help"

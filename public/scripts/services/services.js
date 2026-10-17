@@ -6,7 +6,7 @@ function initPlatformDirectory() {
   const clearButton = document.querySelector('#clear-platform-search');
   const emptyState = document.querySelector('#platform-empty-state');
 
-  if (!searchInput || !platformGrid || !resultCount || !clearButton || !emptyState) return;
+  if (!searchInput || !platformGrid || !clearButton || !emptyState) return;
 
   const cards = [...platformGrid.querySelectorAll('[data-platform-card]')];
   const normalize = (value) => value
@@ -26,9 +26,11 @@ function initPlatformDirectory() {
       if (isMatch) visibleCount += 1;
     });
 
-    resultCount.textContent = query
-      ? `${visibleCount} of ${cards.length} platforms`
-      : `${cards.length} platforms`;
+    if (resultCount) {
+      resultCount.textContent = query
+        ? `${visibleCount} of ${cards.length} platforms`
+        : `${cards.length} platforms`;
+    }
     clearButton.hidden = !query;
     emptyState.hidden = visibleCount !== 0;
   };
