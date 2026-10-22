@@ -6,6 +6,9 @@ import styles from "./about.module.css";
 import AboutStoryVisual from "../../components/AboutStoryVisual";
 import AnimatedGrowthMark from "../../components/AnimatedGrowthMark";
 
+import { BrandLogoLink } from "../../components/site/BrandLogo";
+import { SiteFooter } from "../../components/site/SiteFooter";
+import { SupportButton } from "../../components/site/SupportButton";
 const valueIconPaths = [
   [
     "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z",
@@ -71,22 +74,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -631,204 +619,9 @@ export default function Page() {
           </section>
         </main>
         {/* Footer: shared home-page component. */}
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link
-                      href="/about/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/" className="transition">
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="about" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"

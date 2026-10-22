@@ -1,15 +1,38 @@
-/* Demo handlers are intentionally honest until PulseGrow has a backend. */
-function initPulseGrowPageForms() {
-  const UI = window.PulseGrowFormUI;
+/* Demo handlers are intentionally honest until Growoxa has a backend. */
+function initGrowoxaPageForms() {
+  const UI = window.GrowoxaFormUI;
   if (!UI) return;
 
   const wait = (milliseconds = 500) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
 
+  /* The contact form posts to the panel, which files the message as a
+     support ticket — so it lands in the admin queue like any other enquiry.
+     The values are sent and not stored or logged here. */
   async function submitContactForm(formData) {
-    // TODO: connect to a backend/email service. Do not store or log submitted values.
-    void formData;
-    await wait(550);
-    return { status: 'demo' };
+    const payload = {
+      name: String(formData.get('name') || '').trim(),
+      email: String(formData.get('email') || '').trim(),
+      subject: String(formData.get('subject') || '').trim(),
+      message: String(formData.get('message') || '').trim(),
+      order_id: String(formData.get('order_id') || '').trim() || null,
+    };
+
+    const res = await fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const json = await res.json().catch(() => null);
+
+    if (!res.ok) {
+      const message = json?.message || 'Your message could not be sent.';
+      const error = new Error(message);
+      error.fields = json?.errors || null;
+      throw error;
+    }
+
+    return { status: 'sent', data: json?.data };
   }
 
   async function loginUser(credentials) {
@@ -53,11 +76,14 @@ function initPulseGrowPageForms() {
       if (counter && message) counter.textContent = `${message.value.length} / 1000`;
     };
     const revealSuccess = (isDemo) => {
-      if (successTitle) successTitle.textContent = isDemo ? 'Your message is ready.' : 'Thanks for reaching out.';
-      if (successCopy) {
-        successCopy.textContent = isDemo
-          ? 'This demo did not send your message. For a real response, email our support team.'
-          : 'Your message was sent. Our support team will follow up using the email address you provided.';
+      if (successTitle) {
+        successTitle.textContent = isDemo ? 'Your message is ready.' : 'Thanks for reaching out.';
+      }
+      if (successCopy && isDemo) {
+        // A real send keeps the copy the page was rendered with, which names
+        // the address and the reply time the business configured.
+        successCopy.textContent =
+          'This demo did not send your message. For a real response, email our support team.';
       }
       form.hidden = true;
       if (success) {
@@ -254,7 +280,7 @@ function initPulseGrowPageForms() {
    runs it directly. */
 (function registerWithRuntime() {
   const source = document.currentScript ? document.currentScript.src : null;
-  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initPulseGrowPageForms);
-  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPulseGrowPageForms, { once: true });
-  else initPulseGrowPageForms();
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initGrowoxaPageForms);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGrowoxaPageForms, { once: true });
+  else initGrowoxaPageForms();
 }());

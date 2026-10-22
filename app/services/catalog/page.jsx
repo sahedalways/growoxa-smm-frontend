@@ -6,17 +6,18 @@ import ServiceCatalogExplorer from "../../../components/ServiceCatalogExplorer";
 import { serviceCatalog } from "../../../lib/service-catalog";
 import { platforms } from "../../../lib/platforms";
 
+import { BrandLogoLink } from "../../../components/site/BrandLogo";
 export const metadata = {
-  title: "Service Catalog | PulseGrow",
+  title: "Service Catalog | Growoxa",
   description:
-    "Browse PulseGrow's illustrative social media service catalog by platform, service type, and example rate.",
+    "Browse Growoxa's illustrative social media service catalog by platform, service type, and example rate.",
   alternates: {
     canonical: "https://luminous-fudge-d9f701.netlify.app/services/catalog/",
   },
   openGraph: {
-    title: "Service Catalog | PulseGrow",
+    title: "Service Catalog | Growoxa",
     description:
-      "Search and filter illustrative social media service options across PulseGrow's platform directory.",
+      "Search and filter illustrative social media service options across Growoxa's platform directory.",
     type: "website",
     url: "https://luminous-fudge-d9f701.netlify.app/services/catalog/",
     images: [
@@ -53,22 +54,7 @@ export default async function Page({ searchParams }) {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -419,18 +405,7 @@ export default async function Page({ searchParams }) {
         <footer className="section-divider border-t border-white/[0.07] bg-[#060e0a]">
           <div className="site-container py-8 sm:py-10">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <Link href="/" className="inline-flex items-center gap-2.5">
-                <Image
-                  src="/assets/growoxa-logo-transparent.png"
-                  alt="Growoxa"
-                  className="h-9"
-                  style={{ width: "auto", height: "2.25rem" }}
-                  width={1271}
-                  height={291}
-                  quality={90}
-                  loading="eager"
-                />
-              </Link>
+              <BrandLogoLink variant="footer" className="inline-flex items-center gap-2.5" />
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
                 <Link
                   href="/services/"

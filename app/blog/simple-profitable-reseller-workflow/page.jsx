@@ -2,8 +2,13 @@ import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../../components/site/BrandLogo";
+import { SiteFooter } from "../../../components/site/SiteFooter";
+import { SupportButton } from "../../../components/site/SupportButton";
+import BlogArticle from "../../../components/site/BlogArticle";
+import BlogAuthorCard from "../../../components/site/BlogAuthorCard";
 export const metadata = {
-  title: "How to build a simple, profitable reseller workflow | PulseGrow Blog",
+  title: "How to build a simple, profitable reseller workflow | Growoxa Blog",
   description:
     "Shape a reliable offer with predictable margins, a repeatable order flow, and clear tracking for every client request.",
   alternates: {
@@ -12,7 +17,7 @@ export const metadata = {
   },
   openGraph: {
     title:
-      "How to build a simple, profitable reseller workflow | PulseGrow Blog",
+      "How to build a simple, profitable reseller workflow | Growoxa Blog",
     description:
       "Shape a reliable offer with predictable margins, a repeatable order flow, and clear tracking for every client request.",
     type: "article",
@@ -25,7 +30,7 @@ export const metadata = {
       },
     ],
     publishedTime: "2026-09-15",
-    authors: ["PulseGrow Team"],
+    authors: ["Growoxa Team"],
   },
 };
 
@@ -47,22 +52,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -245,14 +235,14 @@ export default function Page() {
                       src="/assets/blog/pulsegrow-author.jpg"
                       width={32}
                       height={32}
-                      alt="Portrait of the PulseGrow content writer"
+                      alt="Portrait of the Growoxa content writer"
                       className="h-8 w-8 rounded-full object-cover"
                       loading="lazy"
                       decoding="async"
                       quality={90}
                     />
                     <span className="font-semibold text-slate-200">
-                      PulseGrow Team
+                      Growoxa Team
                     </span>
                   </span>
                   <span
@@ -352,212 +342,14 @@ export default function Page() {
                   quality={90}
                 />
               </figure>
-              <details className="toc-details mt-8 lg:hidden" data-toc>
-                <summary>
-                  On this page{" "}
-                  <svg
-                    className="toc-caret h-4 w-4"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="m5 7.5 5 5 5-5"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </summary>
-                <ol className="toc-list" data-toc-list />
-              </details>
-              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
-                <div className="article-body min-w-0" data-toc-source>
-                  <p>
-                    Reselling social media services can be a steady business —
-                    or a daily scramble of direct messages, spreadsheets and
-                    forgotten follow-ups. The difference is rarely the services
-                    themselves. It is the workflow around them: how offers are
-                    presented, how orders move forward, and how every request is
-                    tracked.
-                  </p>
-                  <p>
-                    This playbook gives you a simple, repeatable setup in five
-                    parts. Nothing here requires expensive software. A clear
-                    offer page, a consistent order flow and one tracking sheet
-                    will carry you surprisingly far.
-                  </p>
-                  <h2>Shape an offer clients understand</h2>
-                  <p>
-                    Clients buy clarity. If your offer takes three messages to
-                    explain, many buyers will drift away before they ever order.
-                    Aim for packages a new visitor can grasp in seconds: what
-                    they get, how much it costs, and how fast it starts.
-                  </p>
-                  <p>
-                    Three packages per service is a practical default — a small
-                    test option, a popular middle option, and a larger one for
-                    serious campaigns. Fewer choices make decisions easier, and
-                    the small option gives cautious buyers a low-risk first
-                    step.
-                  </p>
-                  <p>
-                    Your words matter as much as your prices. Our companion
-                    playbook on{" "}
-                    <Link href="/blog/clear-service-descriptions-clients-trust/">
-                      writing clear service descriptions your clients trust
-                    </Link>{" "}
-                    shows how to spell out what is included, how delivery works,
-                    and what you need from the client.
-                  </p>
-                  <h2>Set your margins before you take orders</h2>
-                  <p>
-                    Profitable reselling starts with simple maths, done once and
-                    reviewed monthly. For each package, subtract your cost from
-                    your price; the remainder has to cover your time, payment
-                    fees and the occasional refund or refill. If it does not,
-                    the package is too cheap.
-                  </p>
-                  <p>
-                    For example, a simple margin sheet might track three starter
-                    packages like this:
-                  </p>
-                  <div className="article-table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Package</th>
-                          <th>Your cost</th>
-                          <th>Client price</th>
-                          <th>Margin</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Starter test</td>
-                          <td>$4.00</td>
-                          <td>$9.00</td>
-                          <td>$5.00</td>
-                        </tr>
-                        <tr>
-                          <td>Popular pick</td>
-                          <td>$11.00</td>
-                          <td>$24.00</td>
-                          <td>$13.00</td>
-                        </tr>
-                        <tr>
-                          <td>Campaign size</td>
-                          <td>$28.00</td>
-                          <td>$59.00</td>
-                          <td>$31.00</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p>
-                    These are example numbers, not advice for your market — your
-                    costs, fees and positioning will differ. The habit is what
-                    matters: never launch a package without writing its margin
-                    down first.
-                  </p>
-                  <h2>Build a repeatable order flow</h2>
-                  <p>
-                    Every order should travel the same five steps, whether the
-                    client spends nine dollars or ninety. A fixed flow prevents
-                    skipped confirmations, wrong links and “I thought you
-                    started it” confusion.
-                  </p>
-                  <ol>
-                    <li>
-                      <strong>Intake:</strong> collect the service, package,
-                      target link and any notes in one message or form.
-                    </li>
-                    <li>
-                      <strong>Confirm:</strong> repeat the details back and
-                      confirm payment before anything else moves.
-                    </li>
-                    <li>
-                      <strong>Place:</strong> submit the order to your provider
-                      and save the provider’s order reference next to yours, for
-                      example <code>PG-2041</code>.
-                    </li>
-                    <li>
-                      <strong>Track:</strong> update the status —{" "}
-                      <code>awaiting_link</code>, <code>in_progress</code>,{" "}
-                      <code>delivered</code> — so nothing sits guessing.
-                    </li>
-                    <li>
-                      <strong>Close:</strong> tell the client it is done, share
-                      a short summary, and invite the next order.
-                    </li>
-                  </ol>
-                  <p>
-                    Write these steps where you will see them, and follow them
-                    in order every time. Boring consistency is the whole trick.
-                  </p>
-                  <h2>Track every request in one place</h2>
-                  <p>
-                    One list holds every order; everything else is commentary. A
-                    spreadsheet works fine to start, as long as each row answers
-                    the questions you will be asked later: who ordered, what
-                    they ordered, where things stand, and what was promised.
-                  </p>
-                  <ul className="checklist">
-                    <li>
-                      Client name and contact, plus your own order reference.
-                    </li>
-                    <li>Service, package, target link and quantity.</li>
-                    <li>
-                      Amount charged, amount it cost you, and payment status.
-                    </li>
-                    <li>Current status and the date it last changed.</li>
-                    <li>
-                      Delivery notes: start time, refill window and any
-                      guarantees stated.
-                    </li>
-                  </ul>
-                  <p>
-                    Review this list daily. Anything older than its expected
-                    delivery window gets attention first — a quick provider
-                    check or an honest update to the client beats silence every
-                    time.
-                  </p>
-                  <h2>Handle delays and questions calmly</h2>
-                  <p>
-                    Delays happen in every service business. What clients
-                    remember is how you handled them. Keep two short message
-                    templates ready: one for “checking on your order now, update
-                    within a few hours,” and one for explaining the outcome
-                    honestly once you know it.
-                  </p>
-                  <p>
-                    Never promise what you cannot control. State the delivery
-                    estimate your provider lists, mention the refill window
-                    where one exists, and keep support messages factual. When
-                    you need provider help, include the order reference right
-                    away — it is the fastest route to a useful answer.
-                  </p>
-                  <hr />
-                  <p>
-                    A profitable reseller workflow is not complicated: a clear
-                    offer, written-down margins, the same five steps for every
-                    order, one tracking list, and honest communication when
-                    things wobble. Set it up once, then let routine do the heavy
-                    lifting.
-                  </p>
-                  <p>
-                    Ready to run it from one place?{" "}
-                    <Link href="/services/">Explore the PulseGrow services</Link> with
-                    upfront details and pricing — or{" "}
-                    <Link href="/register/">create a free account</Link> and track
-                    every order from a single dashboard.
-                  </p>
+              <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
+                <div className="order-2 min-w-0 lg:order-1">
+                <BlogArticle slug="simple-profitable-reseller-workflow" />
                 </div>
-                <aside className="min-w-0" aria-label="Article sidebar">
+                <aside className="order-1 min-w-0 lg:order-2" aria-label="Article sidebar">
                   <div className="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
                     <nav
-                      className="toc-card hidden lg:block"
+                      className="toc-card"
                       data-toc
                       aria-label="Table of contents"
                     >
@@ -599,38 +391,7 @@ export default function Page() {
                   <span className="tag-chip">clients</span>
                 </div>
               </section>
-              <section
-                className="mt-8 max-w-3xl rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-6 sm:p-8"
-                aria-labelledby="author-title"
-              >
-                <div className="flex items-start gap-4">
-                  <Image
-                    src="/assets/blog/pulsegrow-author.jpg"
-                    width={56}
-                    height={56}
-                    alt="Portrait of the PulseGrow content writer"
-                    className="h-14 w-14 shrink-0 rounded-2xl object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    quality={90}
-                  />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
-                      Written by
-                    </p>
-                    <h2
-                      id="author-title"
-                      className="mt-1 text-lg font-semibold text-white"
-                    >
-                      PulseGrow Team
-                    </h2>
-                    <p className="mt-2 text-sm leading-7 text-muted">
-                      [PLACEHOLDER: Replace with the author&apos;s name and short
-                      bio.]
-                    </p>
-                  </div>
-                </div>
-              </section>
+              <BlogAuthorCard slug="simple-profitable-reseller-workflow" />
               <nav
                 className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2"
                 aria-label="More articles"
@@ -965,204 +726,9 @@ export default function Page() {
             </div>
           </section>
         </main>
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="blog" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
@@ -1190,7 +756,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html:
-            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "How to build a simple, profitable reseller workflow",\n      "description": "Shape a reliable offer with predictable margins, a repeatable order flow, and clear tracking for every client request.",\n      "datePublished": "2026-09-15",\n      "dateModified": "2026-09-15",\n      "author": { "@type": "Organization", "name": "PulseGrow Team" },\n      "publisher": { "@type": "Organization", "name": "PulseGrow" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-reseller-workflow.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/simple-profitable-reseller-workflow/"\n    }',
+            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "How to build a simple, profitable reseller workflow",\n      "description": "Shape a reliable offer with predictable margins, a repeatable order flow, and clear tracking for every client request.",\n      "datePublished": "2026-09-15",\n      "dateModified": "2026-09-15",\n      "author": { "@type": "Organization", "name": "Growoxa Team" },\n      "publisher": { "@type": "Organization", "name": "Growoxa" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-reseller-workflow.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/simple-profitable-reseller-workflow/"\n    }',
         }}
       />
       <PageScripts

@@ -1,31 +1,36 @@
 window.API_PAGE_DATA = {
         config: {
-          // Base URL of the real panel API. No requests are made from this page.
-          API_BASE_URL: 'https://[PLACEHOLDER: your panel domain]/api/v2',
-          API_VERSION: 'v2',
+          // Base URL of the real panel API. The page overwrites this with the
+          // live address the server knows; the value here is the fallback.
+          API_BASE_URL: 'https://panel.example.com/api',
+          API_VERSION: 'v1',
           HTTP_METHOD: 'POST',
           CONTENT_TYPE: 'application/x-www-form-urlencoded',
           // Shown in the parameters table. Never a real key.
           API_KEY_PLACEHOLDER: 'YOUR_API_KEY',
           // Environment variable used by the PHP / Python / Node.js examples.
-          API_KEY_ENV_VAR: 'PULSEGROW_API_KEY',
+          API_KEY_ENV_VAR: 'GROWOXA_API_KEY',
           // Maximum order IDs accepted by `action=status` with the `orders` parameter.
           MAX_ORDERS_PER_STATUS_REQUEST: 100,
-          // TODO (backend): confirm the real throttle before launch.
-          RATE_LIMIT: '[PLACEHOLDER: requests per minute]',
-          // TODO (backend): confirm whether a sandbox / test mode exists.
-          SANDBOX_MODE: '[PLACEHOLDER: confirm whether a sandbox or test mode is available]',
-          RELEASE_DATE: '[PLACEHOLDER: date]',
+          // The quote endpoint accepts 60 a minute; creating a deposit is
+          // capped at 10 because each one is reviewed by a human.
+          RATE_LIMIT: '60 requests per minute',
+          SANDBOX_MODE:
+            'There is no sandbox. The cheapest safe test is one small order on the lowest-minimum service, placed from your server with the key held in an environment variable.',
+          RELEASE_DATE: '22 October 2026',
           LOGIN_URL: '/login/',
           REGISTER_URL: '/register/',
-          CONTACT_URL: '/contact/'
+          CONTACT_URL: '/contact/',
+          // Where the customer generates and revokes their keys.
+          ACCOUNT_URL: '/dashboard/account/',
+          DOCS_URL: '/api/docs/'
         },
 
         audiences: [
           {
             icon: 'pg-audience-reseller',
             title: 'Resellers',
-            copy: 'Plug PulseGrow services straight into your own panel and keep your margin under your control.'
+            copy: 'Plug Growoxa services straight into your own panel and keep your margin under your control.'
           },
           {
             icon: 'pg-audience-agency',
@@ -42,11 +47,12 @@ window.API_PAGE_DATA = {
         faq: [
           {
             question: 'Where do I find my API key?',
-            answer: 'Log in, open your account area and go to **API settings**. Copy the key from there and store it in an environment variable on your server. TODO: confirm the exact menu path once the account API settings screen exists.'
+            answer: 'Log in, open **Account** and switch to the **API keys** tab. Generate a key there, copy it — it is shown once and never again — and store it in an environment variable on your server.'
           },
           {
             question: 'Is there a rate limit?',
-            answer: 'Yes — [PLACEHOLDER: requests per minute]. Cache the service list, batch your status calls with the multiple-orders endpoint and back off if you receive a throttling response. TODO (backend): confirm the exact figure.'
+            answer:
+              'Yes — the quote endpoint accepts 60 requests per minute, and creating a deposit is capped at 10 because each one is reviewed by a human. Cache the service list, batch your status calls with the multiple-orders endpoint and back off if you receive a throttling response.'
           },
           {
             question: 'How do I avoid duplicate orders?',
@@ -54,7 +60,8 @@ window.API_PAGE_DATA = {
           },
           {
             question: 'Can I test without spending money?',
-            answer: '[PLACEHOLDER: confirm whether a sandbox or test mode is available] Until that is confirmed, the cheapest safe test is a single small order on the lowest minimum service, placed from your server with your key held in an environment variable.'
+            answer:
+              'There is no sandbox or test mode. The cheapest safe test is a single small order on the lowest-minimum service, placed from your server with your key held in an environment variable.'
           },
           {
             question: 'Who do I contact for API help?',
@@ -71,6 +78,9 @@ window.API_PAGE_DATA = {
             blocks: [
               {
                 type: 'api-info'
+              },
+              {
+                type: 'keycard'
               }
             ]
           },
@@ -110,7 +120,7 @@ window.API_PAGE_DATA = {
                   { name: 'name', description: 'Human-readable service name, as shown on the panel.' },
                   { name: 'type', description: 'Service type — decides which extra fields an order needs (`Default`, `Drip Feed`, `Custom Comments`, `Mentions`, `Poll`, …).' },
                   { name: 'category', description: 'Category and platform the service belongs to.' },
-                  { name: 'rate', description: 'Price per 1000 units, as a string.' },
+                  { name: 'rate', description: 'Price per unit, as a string. The total is `rate` × `quantity`.' },
                   { name: 'min', description: 'Minimum quantity for one order.' },
                   { name: 'max', description: 'Maximum quantity for one order.' },
                   { name: 'refill', description: 'Whether the service supports refills.' },
@@ -242,7 +252,7 @@ window.API_PAGE_DATA = {
                   'Example response only — including one order that returns an error, so you can see the shape.',
                   'Send the IDs as one comma-separated string, not as an array parameter.',
                   'Always handle a per-order `error` key: one bad ID must not break your whole batch.',
-                  '[PLACEHOLDER: confirm the maximum number of order IDs per request with the backend.]'
+                  'The endpoint accepts up to 100 order IDs in one call. Split larger batches rather than sending them all at once.'
                 ]
               }
             ]
@@ -283,7 +293,7 @@ window.API_PAGE_DATA = {
                   'Example response only — `refill` is an illustrative sample ID.',
                   'Send either `order` or `orders`, not both.',
                   'Only services with `refill: true` in the service list can be refilled, and only inside their refill window.',
-                  '[PLACEHOLDER: match backend — confirm the exact bulk refill response shape.]'
+                  'A bulk refill answers with one row per order, each carrying its own `status` and `error`.'
                 ]
               }
             ]
@@ -322,7 +332,7 @@ window.API_PAGE_DATA = {
                 ],
                 notes: [
                   'Example response only — statuses above are illustrative sample data.',
-                  '[PLACEHOLDER: match backend — confirm the refill status values and the bulk response shape.]',
+                  'The statuses below are the ones the panel actually returns, in the order a refill moves through them.',
                   'Poll refills far less often than orders; a refill usually takes much longer to resolve.'
                 ]
               }
@@ -410,7 +420,8 @@ window.API_PAGE_DATA = {
                   { label: 'Completed', tone: 'lime', meaning: 'The full quantity has been delivered.' },
                   { label: 'Partial', tone: 'violet', meaning: 'Only part of the order could be delivered; the remainder is usually refunded.' },
                   { label: 'Canceled', tone: 'error', meaning: 'The order was cancelled and will not continue.' },
-                  { label: '[PLACEHOLDER: extra status]', tone: 'muted', meaning: '[PLACEHOLDER: confirm whether the backend returns any other status values, for example Processing or Refunded.]' }
+                  { label: 'Refunded', tone: 'muted', meaning: 'The order was refunded because the provider could not deliver it.' },
+                  { label: 'Failed', tone: 'muted', meaning: 'The order could not be started at all and was not charged.' }
                 ]
               }
             ]
@@ -425,7 +436,7 @@ window.API_PAGE_DATA = {
               {
                 type: 'prose',
                 paragraphs: [
-                  'Failed calls return a JSON object with an `error` key instead of the data you asked for. Handle it on every call — a `200 OK` response can still be an error.'
+                  'Failed calls answer with a non-2xx status and a JSON object carrying an `error` key instead of the data you asked for. Handle it on every call.'
                 ]
               },
               {
@@ -446,8 +457,9 @@ window.API_PAGE_DATA = {
               {
                 type: 'callout',
                 tone: 'info',
-                title: 'Exact wording is not final',
-                copy: 'These messages follow the usual SMM panel API v2 wording. [PLACEHOLDER: match backend — replace them with the exact strings your panel returns so you can match on them safely.]'
+                title: 'Match on the code, not the wording',
+                copy:
+                  'The panel answers with the usual SMM panel wording. Match on the `code` field rather than the message text, so a rewording never breaks your integration.'
               }
             ]
           },
@@ -472,7 +484,8 @@ window.API_PAGE_DATA = {
                 type: 'callout',
                 tone: 'info',
                 title: 'Rate limits',
-                copy: 'Requests are limited to [PLACEHOLDER: requests per minute]. Space out your polling, batch your status calls and back off if you are throttled. TODO (backend): confirm the exact figure and any per-endpoint limits.'
+                copy:
+                  'Quote requests are limited to 60 per minute and creating a deposit to 10 per minute. Space out your polling, batch your status calls and back off if you are throttled.'
               }
             ]
           },
@@ -487,16 +500,16 @@ window.API_PAGE_DATA = {
                 type: 'timeline',
                 items: [
                   {
-                    version: 'v2',
-                    date: '[PLACEHOLDER: date]',
+                    version: 'v1',
+                    date: '22 October 2026',
                     title: 'Initial public API',
-                    copy: 'Service list, add order, order status, multiple orders status, refills, cancel and balance — following the common SMM panel API v2 format.'
+                    copy: 'Service list, add order, order status, multiple orders status, refills, cancel and balance — following the common SMM panel API format.'
                   },
                   {
-                    version: '[PLACEHOLDER: next version]',
-                    date: '[PLACEHOLDER: date]',
+                    version: 'Next',
+                    date: 'Coming soon',
                     title: 'Planned',
-                    copy: '[PLACEHOLDER: add upcoming API changes here.]'
+                    copy: 'Webhooks for order updates and a single endpoint for deposit quotes across every payment method.'
                   }
                 ]
               },
@@ -510,3 +523,10 @@ window.API_PAGE_DATA = {
           }
         ]
       };
+
+/* The page injects the live panel address and support address before these
+   scripts run. They win over the fallbacks above, so the docs never point
+   at a domain that is not serving. */
+if (window.GROWOXA_SITE && window.GROWOXA_SITE.apiBaseUrl) {
+  window.API_PAGE_DATA.config.API_BASE_URL = window.GROWOXA_SITE.apiBaseUrl;
+}

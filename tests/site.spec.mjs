@@ -154,15 +154,17 @@ test("desktop blog table of contents stays sticky while reading", async ({
   test.skip(testInfo.project.name !== "desktop");
   await page.goto("/blog/planning-video-launch-week-checklist/");
   await ready(page);
-  const tableOfContents = page.locator(
-    'nav[aria-label="Table of contents"]',
-  );
+  const tableOfContents = page.locator('nav[aria-label="Table of contents"]');
   await expect(tableOfContents).toBeVisible();
-  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
+  await page.evaluate(() =>
+    window.scrollTo({ top: 1200, behavior: "instant" }),
+  );
   await page.waitForTimeout(50);
   const [tocBounds, buttonBounds] = await Promise.all([
     tableOfContents.boundingBox(),
-    page.locator('aside[aria-label="Article sidebar"] .btn-primary').boundingBox(),
+    page
+      .locator('aside[aria-label="Article sidebar"] .btn-primary')
+      .boundingBox(),
   ]);
   expect(tocBounds.y).toBeGreaterThanOrEqual(90);
   expect(tocBounds.y).toBeLessThan(125);
@@ -271,7 +273,7 @@ test("platform search, empty state, and detail links work", async ({
     "Instagram services",
   );
   await expect(page.locator(".platform-service-card")).toHaveCount(3);
-  await expect(page).toHaveTitle("Instagram Services | PulseGrow");
+  await expect(page).toHaveTitle("Instagram Services | Growoxa");
 });
 
 test("catalog hero CTA starts smooth scrolling on its first click", async ({
@@ -284,7 +286,9 @@ test("catalog hero CTA starts smooth scrolling on its first click", async ({
   await page.waitForTimeout(100);
   const firstClickPosition = await page.evaluate(() => ({
     scrollY: window.scrollY,
-    sectionTop: document.querySelector("#service-catalog").getBoundingClientRect().top,
+    sectionTop: document
+      .querySelector("#service-catalog")
+      .getBoundingClientRect().top,
   }));
   expect(firstClickPosition.scrollY).toBeGreaterThan(0);
   expect(firstClickPosition.sectionTop).toBeLessThan(650);
@@ -315,9 +319,9 @@ test("service catalog filters, details, and platform shortcuts work", async ({
   );
 
   await page.locator(".catalog-details-toggle:visible").first().click();
-  await expect(page.locator(".catalog-expanded-details:visible").first()).toContainText(
-    "No order can be placed from this page",
-  );
+  await expect(
+    page.locator(".catalog-expanded-details:visible").first(),
+  ).toContainText("No order can be placed from this page");
 
   await page.goto("/services/platform/?platform=instagram");
   await page.locator(".platform-service-link").first().click();

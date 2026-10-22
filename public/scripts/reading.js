@@ -1,4 +1,4 @@
-/* PulseGrow reading experience: shared by blog detail pages and the
+/* Growoxa reading experience: shared by blog detail pages and the
    Privacy Policy page. Builds a sticky table of contents from headings,
    highlights the active section on scroll, drives the reading progress bar,
    and handles copy-link share buttons. All hooks are data attributes so the
@@ -13,6 +13,14 @@ function initReading() {
     initProgress();
     initTableOfContents();
     initCopyLink();
+  });
+
+  /* The article body is rendered from the panel after the page has loaded, so
+     the table of contents and the reading progress have to be built again
+     once the content arrives. */
+  window.addEventListener('blog:body-ready', () => {
+    initProgress();
+    initTableOfContents();
   });
 
   function initProgress() {
@@ -53,6 +61,11 @@ function initReading() {
       document.querySelectorAll('[data-toc]').forEach((block) => { block.hidden = true; });
       return;
     }
+
+    /* The body can arrive after the page does (it comes from the panel), so
+       a block hidden on the first pass has to be shown again once the
+       headings are there. */
+    document.querySelectorAll('[data-toc]').forEach((block) => { block.hidden = false; });
 
     const usedIds = new Set();
     headings.forEach((heading) => {

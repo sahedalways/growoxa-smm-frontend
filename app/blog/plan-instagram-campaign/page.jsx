@@ -2,8 +2,13 @@ import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../../components/site/BrandLogo";
+import { SiteFooter } from "../../../components/site/SiteFooter";
+import { SupportButton } from "../../../components/site/SupportButton";
+import BlogArticle from "../../../components/site/BlogArticle";
+import BlogAuthorCard from "../../../components/site/BlogAuthorCard";
 export const metadata = {
-  title: "A better way to plan your next Instagram campaign | PulseGrow Blog",
+  title: "A better way to plan your next Instagram campaign | Growoxa Blog",
   description:
     "Set a clear objective, build a realistic posting rhythm, and use simple checkpoints to learn what resonates with your audience.",
   alternates: {
@@ -11,7 +16,7 @@ export const metadata = {
       "https://luminous-fudge-d9f701.netlify.app/blog/plan-instagram-campaign/",
   },
   openGraph: {
-    title: "A better way to plan your next Instagram campaign | PulseGrow Blog",
+    title: "A better way to plan your next Instagram campaign | Growoxa Blog",
     description:
       "Set a clear objective, build a realistic posting rhythm, and use simple checkpoints to learn what resonates with your audience.",
     type: "article",
@@ -24,7 +29,7 @@ export const metadata = {
       },
     ],
     publishedTime: "2026-09-22",
-    authors: ["PulseGrow Team"],
+    authors: ["Growoxa Team"],
   },
 };
 
@@ -46,22 +51,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -244,14 +234,14 @@ export default function Page() {
                       src="/assets/blog/pulsegrow-author.jpg"
                       width={32}
                       height={32}
-                      alt="Portrait of the PulseGrow content writer"
+                      alt="Portrait of the Growoxa content writer"
                       className="h-8 w-8 rounded-full object-cover"
                       loading="lazy"
                       decoding="async"
                       quality={90}
                     />
                     <span className="font-semibold text-slate-200">
-                      PulseGrow Team
+                      Growoxa Team
                     </span>
                   </span>
                   <span
@@ -351,210 +341,14 @@ export default function Page() {
                   quality={90}
                 />
               </figure>
-              <details className="toc-details mt-8 lg:hidden" data-toc>
-                <summary>
-                  On this page{" "}
-                  <svg
-                    className="toc-caret h-4 w-4"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="m5 7.5 5 5 5-5"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </summary>
-                <ol className="toc-list" data-toc-list />
-              </details>
-              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
-                <div className="article-body min-w-0" data-toc-source>
-                  <p>
-                    Most Instagram campaigns do not fail because the content is
-                    bad. They fail because the plan is fuzzy: no clear
-                    objective, a posting schedule nobody can keep, and no
-                    checkpoints to learn from. The result is a burst of effort,
-                    a quiet fade, and very little insight.
-                  </p>
-                  <p>
-                    This guide offers a calmer approach. You will set one
-                    objective, build a rhythm that fits your week, and add
-                    simple checkpoints so every campaign teaches you something
-                    for the next one. It works for a product launch, a seasonal
-                    push, or simply a month of more intentional posting.
-                  </p>
-                  <h2>Start with one clear objective</h2>
-                  <p>
-                    Every choice in a campaign — format, caption, call to action
-                    — becomes easier once the objective is specific. “Grow on
-                    Instagram” is not an objective; it is a wish. A useful
-                    objective names the audience, the action, and the timeframe.
-                  </p>
-                  <p>
-                    For example, a small shop might write: “Over the next four
-                    weeks, get 300 profile visits from Reels viewers so more
-                    local shoppers discover the new collection.” That single
-                    sentence decides the format (Reels), the metric (profile
-                    visits from Reels), and the review date (four weeks out).
-                  </p>
-                  <p>
-                    Pick one primary objective and, at most, one supporting
-                    signal. If everything is the goal, nothing gets your full
-                    attention.
-                  </p>
-                  <h2>Build a posting rhythm you can sustain</h2>
-                  <p>
-                    Consistency beats intensity. Three thoughtful posts a week,
-                    kept up for two months, will teach you more than fourteen
-                    posts in a frantic week followed by silence. Look at your
-                    real calendar — work, family, client deadlines — and choose
-                    a rhythm you can keep on a tired week, not just an inspired
-                    one.
-                  </p>
-                  <p>
-                    A practical starting mix is two short videos, one carousel
-                    or single image, and a few Stories that take minutes to
-                    make. Video earns discovery, carousels earn saves, and
-                    Stories keep the conversation warm between bigger posts.
-                  </p>
-                  <h3>A simple weekly template</h3>
-                  <p>
-                    For example, a steady week might look like this. Treat it as
-                    a starting point and adjust the days to fit your own
-                    schedule.
-                  </p>
-                  <div className="article-table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Day</th>
-                          <th>Format</th>
-                          <th>Purpose</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Monday</td>
-                          <td>Short video</td>
-                          <td>Reach new viewers with one useful idea</td>
-                        </tr>
-                        <tr>
-                          <td>Wednesday</td>
-                          <td>Carousel</td>
-                          <td>Earn saves with a step-by-step breakdown</td>
-                        </tr>
-                        <tr>
-                          <td>Friday</td>
-                          <td>Short video or photo</td>
-                          <td>Show the human side: process, customer, story</td>
-                        </tr>
-                        <tr>
-                          <td>Daily</td>
-                          <td>Stories (2–3 slides)</td>
-                          <td>
-                            Polls, questions and behind-the-scenes moments
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <h2>Use checkpoints to learn what resonates</h2>
-                  <p>
-                    A checkpoint is a short, scheduled pause where you compare
-                    what happened against your objective. Without them, you are
-                    guessing; with them, patterns appear quickly. Two
-                    checkpoints per month is enough for most campaigns.
-                  </p>
-                  <p>
-                    At each checkpoint, look at a small set of signals rather
-                    than every number on the screen. Saves and shares tell you
-                    the content was worth keeping. Profile visits and follows
-                    tell you curiosity turned into interest. Comments tell you a
-                    conversation started. One glance at these four beats an hour
-                    lost in dashboards.
-                  </p>
-                  <blockquote>
-                    <p>
-                      Plan the rhythm first, then let the numbers argue with it.
-                      A plan you can measure is a plan you can improve.
-                    </p>
-                  </blockquote>
-                  <p>
-                    If you want a ready-made structure for this, our guide to{" "}
-                    <Link href="/blog/meaningful-metrics-audience-growth/">
-                      meaningful metrics to watch as your audience grows
-                    </Link>{" "}
-                    walks through a one-page scorecard you can reuse here.
-                  </p>
-                  <h2>Keep your creative process light</h2>
-                  <p>
-                    Heavy processes kill good rhythms. Keep creation simple: one
-                    filming session for the week’s videos, a small set of
-                    caption templates, and a folder of recurring ideas you can
-                    rotate. Done well, a week of content fits into a single
-                    focused afternoon.
-                  </p>
-                  <ul className="checklist">
-                    <li>
-                      Batch similar work: film all videos in one session, write
-                      all captions in another.
-                    </li>
-                    <li>
-                      Reuse winners: turn a strong post into a Story series,
-                      then into next month’s carousel.
-                    </li>
-                    <li>
-                      Cap editing time: set a timer so polish never delays
-                      publishing.
-                    </li>
-                    <li>
-                      Prepare fallback posts: two evergreen drafts for weeks
-                      when life gets busy.
-                    </li>
-                  </ul>
-                  <p>
-                    Remember to follow Instagram’s rules and community
-                    guidelines as you plan — authentic content posted steadily
-                    always outperforms shortcuts that risk your account.
-                  </p>
-                  <h2>Review, then plan the next round</h2>
-                  <p>
-                    When the campaign ends, hold a short review before planning
-                    anything new. Thirty minutes is enough. Ask three questions:
-                    what should we keep, what should we drop, and what deserves
-                    one experiment next time? Write the answers down; future you
-                    will be grateful.
-                  </p>
-                  <p>
-                    Then set the next objective using what you learned. Maybe
-                    Reels drove visits but carousels drove saves — the next
-                    round can lean into both with clearer roles. Each cycle
-                    compounds, and after a few rounds you will have a playbook
-                    that is genuinely yours.
-                  </p>
-                  <hr />
-                  <p>
-                    A better campaign is rarely a bigger campaign. It is a
-                    clearer one: one objective, one sustainable rhythm, and
-                    honest checkpoints along the way. Start small, keep notes,
-                    and let each round sharpen the next.
-                  </p>
-                  <p>
-                    When you are ready to support your plan,{" "}
-                    <Link href="/services/">explore the PulseGrow services</Link> for
-                    steady, trackable options — or{" "}
-                    <Link href="/register/">create a free account</Link> and keep
-                    every order organised from one dashboard.
-                  </p>
+              <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
+                <div className="order-2 min-w-0 lg:order-1">
+                <BlogArticle slug="plan-instagram-campaign" />
                 </div>
-                <aside className="min-w-0" aria-label="Article sidebar">
+                <aside className="order-1 min-w-0 lg:order-2" aria-label="Article sidebar">
                   <div className="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
                     <nav
-                      className="toc-card hidden lg:block"
+                      className="toc-card"
                       data-toc
                       aria-label="Table of contents"
                     >
@@ -596,38 +390,7 @@ export default function Page() {
                   <span className="tag-chip">engagement</span>
                 </div>
               </section>
-              <section
-                className="mt-8 max-w-3xl rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-6 sm:p-8"
-                aria-labelledby="author-title"
-              >
-                <div className="flex items-start gap-4">
-                  <Image
-                    src="/assets/blog/pulsegrow-author.jpg"
-                    width={56}
-                    height={56}
-                    alt="Portrait of the PulseGrow content writer"
-                    className="h-14 w-14 shrink-0 rounded-2xl object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    quality={90}
-                  />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
-                      Written by
-                    </p>
-                    <h2
-                      id="author-title"
-                      className="mt-1 text-lg font-semibold text-white"
-                    >
-                      PulseGrow Team
-                    </h2>
-                    <p className="mt-2 text-sm leading-7 text-muted">
-                      [PLACEHOLDER: Replace with the author&apos;s name and short
-                      bio.]
-                    </p>
-                  </div>
-                </div>
-              </section>
+              <BlogAuthorCard slug="plan-instagram-campaign" />
               <nav
                 className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2"
                 aria-label="More articles"
@@ -960,204 +723,9 @@ export default function Page() {
             </div>
           </section>
         </main>
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="blog" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
@@ -1185,7 +753,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html:
-            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "A better way to plan your next Instagram campaign",\n      "description": "Set a clear objective, build a realistic posting rhythm, and use simple checkpoints to learn what resonates with your audience.",\n      "datePublished": "2026-09-22",\n      "dateModified": "2026-09-22",\n      "author": { "@type": "Organization", "name": "PulseGrow Team" },\n      "publisher": { "@type": "Organization", "name": "PulseGrow" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-instagram-campaign.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/plan-instagram-campaign/"\n    }',
+            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "A better way to plan your next Instagram campaign",\n      "description": "Set a clear objective, build a realistic posting rhythm, and use simple checkpoints to learn what resonates with your audience.",\n      "datePublished": "2026-09-22",\n      "dateModified": "2026-09-22",\n      "author": { "@type": "Organization", "name": "Growoxa Team" },\n      "publisher": { "@type": "Organization", "name": "Growoxa" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-instagram-campaign.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/plan-instagram-campaign/"\n    }',
         }}
       />
       <PageScripts

@@ -1,12 +1,45 @@
 import PageScripts from "../components/PageScripts";
+import ServicePicker from "../components/ServicePicker";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata = {
-  title: "PulseGrow — Social growth, simplified",
-  description:
-    "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
-};
+import { BrandLogoLink } from "../components/site/BrandLogo";
+import { getSiteSettings } from "../lib/siteSettings";
+import { SiteFooter } from "../components/site/SiteFooter";
+import { SupportButton } from "../components/site/SupportButton";
+import TestimonialMarquee from "../components/site/TestimonialMarquee";
+/* The home page's browser-tab title, shown next to the favicon.
+ *
+ * The tagline is fixed — it is the claim the site makes — while the brand
+ * name comes from Admin → Settings, so a rename reaches the tab title
+ * without a redeploy. */
+export async function generateMetadata() {
+  const settings = await getSiteSettings();
+  const brand = settings?.site_name || "Growoxa";
+
+  return {
+    title: `Best SMM Panel In Bangladesh | ${brand}`,
+    description:
+      "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
+    alternates: {
+      canonical: "https://luminous-fudge-d9f701.netlify.app/",
+    },
+    openGraph: {
+      title: `Best SMM Panel In Bangladesh | ${brand}`,
+      description:
+        "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
+      type: "website",
+      url: "https://luminous-fudge-d9f701.netlify.app/",
+      images: [
+        {
+          url: "/assets/og-api.png",
+          width: 1200,
+          height: 630,
+        },
+      ],
+    },
+  };
+}
 
 export default function Page() {
   return (
@@ -24,22 +57,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -284,12 +302,16 @@ export default function Page() {
                 </h1>
                 <p
                   data-intro-order={3}
-                  className="hero-intro-item mt-6 max-w-[520px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8"
+                  className="hero-intro-item mt-6 max-w-[560px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8"
                 >
-                  Grow your social presence without the guesswork. Get reliable
-                  services, transparent pricing and a dashboard that keeps every
-                  order easy to track.
+                  Grow your social presence without the guesswork. Top up with{" "}
+                  <span className="font-semibold text-white">
+                    bKash or Nagad
+                  </span>{" "}
+                  in seconds and get reliable services, transparent pricing and
+                  a dashboard that keeps every order easy to track.
                 </p>
+
                 <div
                   data-intro-order={4}
                   className="hero-intro-item mt-8 flex flex-col gap-3 sm:flex-row"
@@ -313,7 +335,7 @@ export default function Page() {
                         strokeLinejoin="round"
                       />
                     </svg>
-                    </Link>
+                  </Link>
                   <Link
                     href="/services/"
                     className="btn-secondary min-h-[52px] px-6"
@@ -568,7 +590,7 @@ export default function Page() {
                       </p>
                     </div>
                     <p className="mt-6 border-t border-white/10 pt-4 text-sm font-semibold text-lime">
-                      PulseGrow
+                      Growoxa
                     </p>
                   </article>
                   <article className="feature-card premium-card flex min-h-[190px] flex-col justify-between rounded-2xl border border-white/[0.07] bg-mint/[0.06] p-6">
@@ -677,466 +699,18 @@ export default function Page() {
                   your audience is.
                 </h2>
                 <p className="section-copy mt-5">
-                  Choose a platform, compare options, and see the starting
-                  price before you order.
+                  Choose a platform, compare options, and see the starting price
+                  before you order.
                 </p>
               </div>
             </div>
-            <div
-              className="service-picker premium-card mt-9 rounded-2xl border border-white/[0.08] bg-[#0b1711]/90 p-4 sm:p-5"
-              data-service-picker
-            >
-              <div className="mb-3 text-center">
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[.16em] text-mint">
-                    Choose a platform
-                  </p>
-                  <p className="mt-1 text-[11px] text-muted">
-                    Select a network to explore its example services.
-                  </p>
-                </div>
-              </div>
-              <div
-                className="service-picker-tabs"
-                role="tablist"
-                aria-label="Choose a platform"
-                aria-orientation="horizontal"
-              >
-                <button
-                  id="service-tab-youtube"
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="service-picker-panel"
-                  tabIndex={0}
-                  className="service-picker-tab is-active"
-                  data-service-tab="youtube"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#FF0000" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path d="M8 5.5v13l11-6.5z" fill="#fff" />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">YouTube</span>
-                </button>
-                <button
-                  id="service-tab-facebook"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="facebook"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#1877F2" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        fill="#fff"
-                        d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.5 1.6-1.5h1.7V3.1c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7v1.9h-3v3.2h3V21z"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">Facebook</span>
-                </button>
-                <button
-                  id="service-tab-instagram"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="instagram"
-                >
-                  <span
-                    className="service-picker-mark brand-ig"
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <rect
-                        x="3.5"
-                        y="3.5"
-                        width={17}
-                        height={17}
-                        rx={5}
-                        fill="none"
-                        stroke="#fff"
-                        strokeWidth="1.7"
-                      />
-                      <circle
-                        cx={12}
-                        cy={12}
-                        r={4}
-                        fill="none"
-                        stroke="#fff"
-                        strokeWidth="1.7"
-                      />
-                      <circle cx="17.4" cy="6.8" r="1.1" fill="#fff" />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">Instagram</span>
-                </button>
-                <button
-                  id="service-tab-tiktok"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="tiktok"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{
-                      "--brand-bg": "#000",
-                      "--brand-bd": "rgba(255,255,255,.2)",
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M14.5 3v11.1a4 4 0 1 1-3.2-3.9M14.5 3c.4 3.1 2.1 4.8 5 5.3"
-                        fill="none"
-                        stroke="#FE2C55"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        transform="translate(-1.1 0)"
-                      />
-                      <path
-                        d="M14.5 3v11.1a4 4 0 1 1-3.2-3.9M14.5 3c.4 3.1 2.1 4.8 5 5.3"
-                        fill="none"
-                        stroke="#25F4EE"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        transform="translate(1.1 0)"
-                      />
-                      <path
-                        d="M14.5 3v11.1a4 4 0 1 1-3.2-3.9M14.5 3c.4 3.1 2.1 4.8 5 5.3"
-                        fill="none"
-                        stroke="#fff"
-                        strokeWidth="2.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">TikTok</span>
-                </button>
-                <button
-                  id="service-tab-telegram"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="telegram"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#229ED9" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        fill="#fff"
-                        d="M21 4 3.5 10.8c-.9.4-.8 1 .1 1.3l4.4 1.4 1.7 5.1c.2.6.1.8.7.8.4 0 .7-.2 1-.5l2.1-2 4.1 3c.7.5 1.2.2 1.4-.6L22 5.2c.2-1-.4-1.5-1-1.2ZM9 13l8.8-5.5c.4-.2.6-.1.3.2l-7.2 6.7-.3 3.1z"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">Telegram</span>
-                </button>
-                <button
-                  id="service-tab-x"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="x"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{
-                      "--brand-bg": "#000",
-                      "--brand-bd": "rgba(255,255,255,.2)",
-                    }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        fill="#fff"
-                        d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">X / Twitter</span>
-                </button>
-                <button
-                  id="service-tab-linkedin"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="linkedin"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#0A66C2" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        fill="#fff"
-                        d="M5.5 9.2h3v9.3h-3zM7 5.4a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM11 9.2h2.9v1.3c.5-.9 1.4-1.6 2.8-1.6 2.8 0 3.3 1.8 3.3 4.1v5.5h-3v-4.9c0-1.2 0-2.5-1.6-2.5s-1.8 1.2-1.8 2.4v5h-3z"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">LinkedIn</span>
-                </button>
-                <button
-                  id="service-tab-discord"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="discord"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#5865F2" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M7.2 6.1a17 17 0 0 1 9.6 0l2.6 10.1a13 13 0 0 1-4 2.1l-.9-1.4a9 9 0 0 0 1.6-.7 13 13 0 0 1-8.2 0 9 9 0 0 0 1.6.7l-.9 1.4a13 13 0 0 1-4-2.1z"
-                        fill="none"
-                        stroke="#fff"
-                        strokeWidth="1.6"
-                        strokeLinejoin="round"
-                      />
-                      <circle cx={9} cy="12.2" r="1.1" fill="#fff" />
-                      <circle cx={15} cy="12.2" r="1.1" fill="#fff" />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">Discord</span>
-                </button>
-                <button
-                  id="service-tab-spotify"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="spotify"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#1DB954" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M6.5 9.5c3.8-1.1 7.9-.7 11 1M7.3 12.5c3-.8 6.5-.5 9.1.9M8 15.3c2.3-.5 4.6-.2 6.8.9"
-                        fill="none"
-                        stroke="#000"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">Spotify</span>
-                </button>
-                <button
-                  id="service-tab-twitch"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="twitch"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#9146FF" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M5 4h16v11l-4.3 4.1h-3.8L10 22v-2.9H6z"
-                        fill="none"
-                        stroke="#fff"
-                        strokeWidth="1.7"
-                        strokeLinejoin="round"
-                      />
-                      <path
-                        d="M11 8v5m4-5v5"
-                        stroke="#fff"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">Twitch</span>
-                </button>
-                <button
-                  id="service-tab-soundcloud"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="soundcloud"
-                >
-                  <span
-                    className="service-picker-mark brand"
-                    style={{ "--brand-bg": "#FF5500" }}
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M4 14.5v3m3-5.5v5.5m3-9v9m3-12v12m3-8v8h3a3 3 0 0 0 0-6 3.6 3.6 0 0 0-6.6-1.7"
-                        fill="none"
-                        stroke="#fff"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">SoundCloud</span>
-                </button>
-                <button
-                  id="service-tab-traffic"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="service-picker-panel"
-                  tabIndex={-1}
-                  className="service-picker-tab"
-                  data-service-tab="traffic"
-                >
-                  <span className="service-picker-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path
-                        d="M4 19h16M6 16v-4m4 4V9m4 7V6m4 10V3"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.7"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        d="m5 9 5-3 4 1 5-4m-3 0h3v3"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span className="service-picker-tab-name">
-                    Website Traffic
-                  </span>
-                </button>
-              </div>
-              <div
-                id="service-picker-panel"
-                className="service-picker-panel mt-4"
-                role="tabpanel"
-                aria-labelledby="service-tab-youtube"
-                tabIndex={0}
-              >
-                <div className="service-panel-header">
-                  <div className="service-panel-copy-block">
-                    <p className="service-panel-kicker">
-                      <span className="service-panel-kicker-dot" />
-                      Platform spotlight{" "}
-                      <span className="service-panel-kicker-separator">
-                        /
-                      </span>{" "}
-                      <span id="service-picker-category">Video</span>
-                    </p>
-                    <div className="service-panel-title-row">
-                      <span
-                        id="service-picker-icon"
-                        className="service-panel-icon"
-                        aria-hidden="true"
-                      >
-                        YT
-                      </span>
-                      <div className="min-w-0">
-                        <h3
-                          id="service-picker-title"
-                          className="text-2xl font-semibold tracking-tight text-white"
-                        >
-                          YouTube services
-                        </h3>
-                        <p
-                          id="service-picker-copy"
-                          className="mt-2 max-w-md text-[13.5px] leading-6 text-muted"
-                        >
-                          Compare example options for channels, videos and
-                          engagement. Every order includes a clear start
-                          estimate, live status tracking and a listed refill
-                          window, so you can plan uploads, campaigns and
-                          launches with confidence before you spend.
-                        </p>
-                      </div>
-                    </div>
-                    <Link
-                      id="service-picker-link"
-                      href="/register/"
-                      className="btn-primary mt-4 min-h-10 rounded-lg px-4 text-xs inline-flex items-center gap-2"
-                    >
-                      <span id="service-picker-link-label">
-                        View YouTube services
-                      </span>
-                      <span aria-hidden="true">↗</span>
-                    </Link>
-                  </div>
-                  <div className="service-panel-graphic" aria-hidden="true">
-                    <Image
-                      id="service-picker-image"
-                      src="/assets/youtube-platform-showcase.png"
-                      width={577}
-                      height={433}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      style={{ filter: "drop-shadow(0 0 0 transparent)" }}
-                      quality={90}
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ServicePicker />
             <div className="mt-5 flex justify-center">
               <Link
                 href="/services/"
                 className="btn-secondary min-h-11 px-5 text-xs"
               >
-                Browse all service examples{" "}
+                Browse all services{" "}
                 <svg
                   className="h-4 w-4 text-mint"
                   viewBox="0 0 20 20"
@@ -1473,7 +1047,7 @@ export default function Page() {
           <section
             id="blog"
             className="section-divider relative isolate overflow-hidden site-container section-space ghost-section"
-            aria-label="PulseGrow blog"
+            aria-label="Growoxa blog"
           >
             <span
               className="ghost-heading"
@@ -1705,7 +1279,10 @@ export default function Page() {
               </Link>
             </div>
             <div className="mt-8 flex justify-center">
-              <Link href="/blog/" className="btn-secondary min-h-11 px-5 text-xs">
+              <Link
+                href="/blog/"
+                className="btn-secondary min-h-11 px-5 text-xs"
+              >
                 View all articles{" "}
                 <svg
                   className="h-4 w-4 text-mint"
@@ -1802,268 +1379,10 @@ export default function Page() {
                 </h2>
                 <p className="section-copy">
                   Real stories from creators, agencies and brands growing with
-                  PulseGrow.
+                  Growoxa.
                 </p>
               </div>
-              <div
-                className="review-marquee-pair mt-9 hidden gap-3 lg:grid"
-                role="group"
-                aria-label="Customer review marquee"
-              >
-                <div
-                  className="review-marquee-row review-marquee-top"
-                  tabIndex={0}
-                  aria-label="Customer reviews, first row"
-                >
-                  <div className="review-marquee-track">
-                    <div className="review-marquee-group">
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="text-[11px] tracking-[.12em] text-lime"
-                            aria-label="Five stars"
-                          >
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Instagram</span>
-                        </div>
-                        <blockquote>
-                          “The dashboard is clear, and I can track client orders
-                          in one place. It has saved me a few hours every week.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials">AM</span>Ava M.{" "}
-                          <small>Social media manager</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="text-[11px] tracking-[.12em] text-lime"
-                            aria-label="Five stars"
-                          >
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">YouTube</span>
-                        </div>
-                        <blockquote>
-                          “The support team gets back to me, and the order
-                          history makes it easy to check what’s running during a
-                          launch.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-blue">
-                            JL
-                          </span>
-                          Jonah L. <small>Agency founder</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="text-[11px] tracking-[.12em] text-lime"
-                            aria-label="Five stars"
-                          >
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Agency</span>
-                        </div>
-                        <blockquote>
-                          “I started with a small test, checked the delivery
-                          notes, then scaled the services that fit my clients.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-pink">
-                            RK
-                          </span>
-                          Riya K. <small>Content creator</small>
-                        </p>
-                      </article>
-                    </div>
-                    <div className="review-marquee-group" aria-hidden="true">
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] tracking-[.12em] text-lime">
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Instagram</span>
-                        </div>
-                        <blockquote>
-                          “The dashboard is clear, and I can track client orders
-                          in one place. It has saved me a few hours every week.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials">AM</span>Ava M.{" "}
-                          <small>Social media manager</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] tracking-[.12em] text-lime">
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">YouTube</span>
-                        </div>
-                        <blockquote>
-                          “The support team gets back to me, and the order
-                          history makes it easy to check what’s running during a
-                          launch.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-blue">
-                            JL
-                          </span>
-                          Jonah L. <small>Agency founder</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] tracking-[.12em] text-lime">
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Agency</span>
-                        </div>
-                        <blockquote>
-                          “I started with a small test, checked the delivery
-                          notes, then scaled the services that fit my clients.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-pink">
-                            RK
-                          </span>
-                          Riya K. <small>Content creator</small>
-                        </p>
-                      </article>
-                    </div>
-                  </div>
-                </div>
-                <div
-                  className="review-marquee-row review-marquee-bottom"
-                  aria-hidden="true"
-                >
-                  <div className="review-marquee-track">
-                    <div className="review-marquee-group">
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="text-[11px] tracking-[.12em] text-lime"
-                            aria-label="Five stars"
-                          >
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Agency</span>
-                        </div>
-                        <blockquote>
-                          “I started with a small test, checked the delivery
-                          notes, then scaled the services that fit my clients.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-pink">
-                            RK
-                          </span>
-                          Riya K. <small>Content creator</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="text-[11px] tracking-[.12em] text-lime"
-                            aria-label="Five stars"
-                          >
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Instagram</span>
-                        </div>
-                        <blockquote>
-                          “The dashboard is clear, and I can track client orders
-                          in one place. It has saved me a few hours every week.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials">AM</span>Ava M.{" "}
-                          <small>Social media manager</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span
-                            className="text-[11px] tracking-[.12em] text-lime"
-                            aria-label="Five stars"
-                          >
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">YouTube</span>
-                        </div>
-                        <blockquote>
-                          “The support team gets back to me, and the order
-                          history makes it easy to check what’s running during a
-                          launch.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-blue">
-                            JL
-                          </span>
-                          Jonah L. <small>Agency founder</small>
-                        </p>
-                      </article>
-                    </div>
-                    <div className="review-marquee-group" aria-hidden="true">
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] tracking-[.12em] text-lime">
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Agency</span>
-                        </div>
-                        <blockquote>
-                          “I started with a small test, checked the delivery
-                          notes, then scaled the services that fit my clients.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-pink">
-                            RK
-                          </span>
-                          Riya K. <small>Content creator</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] tracking-[.12em] text-lime">
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">Instagram</span>
-                        </div>
-                        <blockquote>
-                          “The dashboard is clear, and I can track client orders
-                          in one place. It has saved me a few hours every week.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials">AM</span>Ava M.{" "}
-                          <small>Social media manager</small>
-                        </p>
-                      </article>
-                      <article className="marquee-review-card premium-card">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] tracking-[.12em] text-lime">
-                            ★★★★★
-                          </span>
-                          <span className="review-platform">YouTube</span>
-                        </div>
-                        <blockquote>
-                          “The support team gets back to me, and the order
-                          history makes it easy to check what’s running during a
-                          launch.”
-                        </blockquote>
-                        <p>
-                          <span className="review-initials review-initials-blue">
-                            JL
-                          </span>
-                          Jonah L. <small>Agency founder</small>
-                        </p>
-                      </article>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <TestimonialMarquee />
               <div
                 id="review-carousel"
                 className="review-carousel mt-9 lg:hidden"
@@ -2603,201 +1922,10 @@ export default function Page() {
           </section>
         </main>
         {/* Footer */}
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/" className="transition">
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
       {/* Floating support shortcut */}
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"

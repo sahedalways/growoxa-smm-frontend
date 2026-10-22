@@ -1,4 +1,4 @@
-# PulseGrow — Premium Overlay Layer
+# Growoxa — Premium Overlay Layer
 
 ## Changes
 
@@ -20,7 +20,7 @@
 - **3.5 Reviews:** Added one two-row desktop review marquee with hover/focus pause; retained the existing small-screen carousel and controls.
 - **3.6 Timeline:** Added active-step pulses and a scroll-filled progress line.
 - **3.7 Service picker:** Added keyboard-operable platform tabs with click, arrow-key, Home/End navigation and an updating example-rate panel; expanded to 12 platform options in the latest pass.
-- **3.8 Footer:** Added an oversized, low-contrast PulseGrow wordmark without changing the existing logo lockup.
+- **3.8 Footer:** Added an oversized, low-contrast Growoxa wordmark without changing the existing logo lockup.
 - **3.9 Stats strip:** Replaced the per-cell patterns with a unified deep-green gradient, soft mint glow, and restrained inset/shadow depth.
 - **3.10 Platform browser:** Expanded the picker to 12 responsive platform tabs with monochrome inline glyphs, a dynamic detail/rates panel, and click plus arrow/Home/End keyboard support. Added an original emerald-green image-and-copy CTA beneath it; reference colors/artwork were not reused.
 - **Finishing touches:** Added a once-per-session hero intro, rolling stat digits, motion tokens, and hidden-tab pause behavior. Pointer-triggered visual hover effects were removed while keyboard focus styling and marquee pause behavior remain. Existing mobile menu, account modal, pricing/search/calculator, API copy/tabs, FAQ, newsletter, and other interactions remain in place.

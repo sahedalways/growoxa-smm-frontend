@@ -1,9 +1,8 @@
 import "../public/styles.css";
 import Script from "next/script";
+import { SiteProvider } from "../components/site/SiteContext";
 
-export const metadata = {
-  metadataBase: new URL("https://luminous-fudge-d9f701.netlify.app"),
-};
+export const metadataBase = new URL("https://luminous-fudge-d9f701.netlify.app");
 
 export const viewport = {
   width: "device-width",
@@ -16,7 +15,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="bg-night font-sans text-white antialiased">
         <Script src="/scripts/catalog-scroll.js" strategy="beforeInteractive" />
-        {children}
+        <SiteProvider>{children}</SiteProvider>
       </body>
     </html>
   );

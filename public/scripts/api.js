@@ -1,4 +1,4 @@
-/* PulseGrow API docs page: renders the API_PAGE_DATA config in public/scripts/api-data.js.
+/* Growoxa API docs page: renders the API_PAGE_DATA config in public/scripts/api-data.js.
    The page never calls a live API — every response shown is sample data. */
 function initApiDocs() {
   const ready = (callback) => {
@@ -447,11 +447,11 @@ function initApiDocs() {
                 <svg viewBox="0 0 20 20" fill="none"><path d="M7 4.5 3.5 10 7 15.5M13 4.5l3.5 5-3.5 6M11.5 3.5 8.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
               <div>
-                <p class="api-info-kicker">PulseGrow API</p>
+                <p class="api-info-kicker">Growoxa API</p>
                 <h3 id="api-info-title" class="api-info-title">API information</h3>
               </div>
             </div>
-            <span class="api-info-version">${escapeHtml(config.API_VERSION || 'v2')}</span>
+            <span class="api-info-version">${escapeHtml(config.API_VERSION || 'v1')}</span>
           </div>
           <dl class="api-info-grid">
             <div class="api-info-row">
@@ -481,7 +481,7 @@ function initApiDocs() {
             <div>
               <p class="doc-baseurl-label">Base URL</p>
               <p class="doc-baseurl-value"><code class="doc-inline-code">${escapeHtml(baseUrl)}</code></p>
-              <p class="doc-baseurl-note">Version ${escapeHtml(config.API_VERSION || 'v2')} &middot; ${escapeHtml(config.HTTP_METHOD || 'POST')} &middot; ${escapeHtml(config.CONTENT_TYPE || 'application/x-www-form-urlencoded')}</p>
+              <p class="doc-baseurl-note">Version ${escapeHtml(config.API_VERSION || 'v1')} &middot; ${escapeHtml(config.HTTP_METHOD || 'POST')} &middot; ${escapeHtml(config.CONTENT_TYPE || 'application/x-www-form-urlencoded')}</p>
             </div>
             ${copyHtml('Copy the API base URL', blockUid)}
           </div>`;
@@ -493,7 +493,7 @@ function initApiDocs() {
             alt="" loading="lazy" decoding="async" />
           <ol class="api-flow-labels">
             <li><span class="api-flow-index" aria-hidden="true">01</span>Your app or site</li>
-            <li><span class="api-flow-index" aria-hidden="true">02</span>PulseGrow API</li>
+            <li><span class="api-flow-index" aria-hidden="true">02</span>Growoxa API</li>
             <li><span class="api-flow-index" aria-hidden="true">03</span>Order delivery &amp; status</li>
           </ol>
         </div>`,
@@ -504,7 +504,7 @@ function initApiDocs() {
             <img class="doc-keycard-icon" src="../assets/pulsegrow-api-key.svg" width="160" height="160" alt="" loading="lazy" decoding="async" />
             <div>
               <h3 class="doc-block-title">Your API key</h3>
-              <p>Your key lives in your account area only. Keep it in an environment variable on your server and never commit it.</p>
+              <p>Your key lives in your account area only. Generate it from <strong>Account &rarr; API keys</strong>, keep it in an environment variable on your server and never commit it.</p>
             </div>
           </div>
           <div class="doc-key-mask-row">
@@ -512,9 +512,10 @@ function initApiDocs() {
             <span class="status-badge status-badge--muted">Not connected</span>
           </div>
           <div class="doc-keycard-actions">
-            <a class="btn-primary min-h-11 px-5 text-xs" href="${escapeHtml(config.LOGIN_URL || '/login/')}">Log in to view your API key</a>
+            <a class="btn-primary min-h-11 px-5 text-xs" href="${escapeHtml(config.ACCOUNT_URL || '/dashboard/account/')}">Manage your API keys</a>
+            <a class="btn-secondary min-h-11 px-5 text-xs" href="${escapeHtml(config.DOCS_URL || '/api/docs/')}">Read the documentation</a>
           </div>
-          <p class="doc-keycard-todo"><strong>TODO:</strong> connect to account API settings — masked key display, reveal, copy and <em>Regenerate key</em> with a confirmation dialog (old keys stop working immediately) once the backend exposes them. Nothing here generates or displays a key.</p>
+          <p class="doc-keycard-todo">The key is shown <strong>once</strong>, right after you generate it — copy it then. Revoke it from the same screen the moment you think it may have leaked.</p>
         </div>`,
 
       snippet: (block) => `

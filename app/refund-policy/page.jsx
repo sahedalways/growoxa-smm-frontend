@@ -2,17 +2,21 @@ import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../components/site/BrandLogo";
+import { SiteFooter } from "../../components/site/SiteFooter";
+import { SupportButton } from "../../components/site/SupportButton";
+import { getLegalSettings } from "../../lib/siteSettings";
 export const metadata = {
-  title: "Refund Policy | PulseGrow",
+  title: "Refund Policy | Growoxa",
   description:
-    "A plain-language explanation of when and how PulseGrow refunds orders — what is covered, what is not, and how to request a refund.",
+    "A plain-language explanation of when and how Growoxa refunds orders — what is covered, what is not, and how to request a refund.",
   alternates: {
     canonical: "https://luminous-fudge-d9f701.netlify.app/refund-policy/",
   },
   openGraph: {
-    title: "Refund Policy | PulseGrow",
+    title: "Refund Policy | Growoxa",
     description:
-      "A plain-language explanation of when and how PulseGrow refunds orders — what is covered, what is not, and how to request a refund.",
+      "A plain-language explanation of when and how Growoxa refunds orders — what is covered, what is not, and how to request a refund.",
     type: "website",
     url: "https://luminous-fudge-d9f701.netlify.app/refund-policy/",
     images: [
@@ -25,7 +29,17 @@ export const metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const {
+    supportEmail,
+    effectiveDate,
+    lastUpdated,
+    refundRequestWindow,
+    refundOriginalMethod,
+    refundResponseTime,
+    refundProviderTimes,
+  } = await getLegalSettings();
+
   return (
     <>
       <a
@@ -41,22 +55,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -299,15 +298,11 @@ export default function Page() {
                 >
                   <p>
                     Effective date:{" "}
-                    <span className="legal-placeholder font-semibold">
-                      [PLACEHOLDER: add effective date]
-                    </span>
+                    <span className="font-semibold">{effectiveDate}</span>
                   </p>
                   <p>
                     Last updated:{" "}
-                    <span className="legal-placeholder font-semibold">
-                      [PLACEHOLDER: add last updated date]
-                    </span>
+                    <span className="font-semibold">{lastUpdated}</span>
                   </p>
                 </div>
               </div>
@@ -345,7 +340,7 @@ export default function Page() {
                   <section id="overview" aria-labelledby="overview-title">
                     <h2 id="overview-title">Overview and scope</h2>
                     <p>
-                      This policy explains when orders placed on PulseGrow are
+                      This policy explains when orders placed on Growoxa are
                       refunded, how refund amounts are calculated, and how to
                       request one. It applies to every order placed through the
                       panel or the <Link href="/api/">API</Link> and forms part of our{" "}
@@ -398,8 +393,8 @@ export default function Page() {
                     </ul>
                     <p>
                       Refund requests must be made within{" "}
-                      <span className="legal-placeholder font-semibold">
-                        [PLACEHOLDER: confirm request window, e.g. 30 days]
+                      <span className="font-semibold">
+                        {refundRequestWindow}
                       </span>{" "}
                       of the order date.
                     </p>
@@ -497,7 +492,7 @@ export default function Page() {
                     <ul>
                       <li>
                         <strong>Balance credit (default):</strong> refunds are
-                        returned to your PulseGrow balance immediately on
+                        returned to your Growoxa balance immediately on
                         approval, ready to spend on any service. There is no fee
                         for balance refunds.
                       </li>
@@ -506,10 +501,7 @@ export default function Page() {
                         law requires it, or where we cannot resolve the issue
                         with balance credit, we refund to the payment method
                         used for the top-up.{" "}
-                        <span className="legal-placeholder">
-                          [PLACEHOLDER: confirm when original-method refunds
-                          apply]
-                        </span>
+                        {refundOriginalMethod}
                       </li>
                     </ul>
                   </section>
@@ -531,8 +523,8 @@ export default function Page() {
                       <li>
                         Contact us through the{" "}
                         <Link href="/contact/">contact page</Link> or email{" "}
-                        <a href="mailto:support@pulsegrow.com">
-                          support@pulsegrow.com
+                        <a href={`mailto:${supportEmail}`}>
+                          {supportEmail}
                         </a>{" "}
                         with the order ID and a short description of the
                         problem.
@@ -550,8 +542,8 @@ export default function Page() {
                     </ol>
                     <p>
                       We aim to respond within{" "}
-                      <span className="legal-placeholder font-semibold">
-                        [PLACEHOLDER: confirm response time, e.g. 24–48 hours]
+                      <span className="font-semibold">
+                        {refundResponseTime}
                       </span>
                       , seven days a week.
                     </p>
@@ -568,9 +560,7 @@ export default function Page() {
                       request is approved — usually the same day. Refunds to an
                       original payment method depend on the payment provider and
                       typically take 5–10 business days after approval{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: confirm provider processing times]
-                      </span>
+                      {refundProviderTimes}
                       . We will always confirm the expected timing in our reply
                       to your request.
                     </p>
@@ -609,8 +599,8 @@ export default function Page() {
                     <h2 id="contact-us-title">Contact us</h2>
                     <p>
                       Questions about a refund or this policy? Reach us at{" "}
-                      <a href="mailto:support@pulsegrow.com">
-                        support@pulsegrow.com
+                      <a href={`mailto:${supportEmail}`}>
+                        {supportEmail}
                       </a>
                       , or send a message through our{" "}
                       <Link href="/contact/">contact page</Link> with your order ID
@@ -671,11 +661,12 @@ export default function Page() {
                     >
                       Contact support
                     </Link>
+                    {" "}
                     <a
-                      href="mailto:support@pulsegrow.com"
+                      href={`mailto:${supportEmail}`}
                       className="mt-3 inline-block break-all text-xs font-semibold text-mint"
                     >
-                      support@pulsegrow.com
+                      {supportEmail}
                     </a>
                   </div>
                 </div>
@@ -758,204 +749,9 @@ export default function Page() {
           </section>
         </main>
         {/* Footer: shared home-page component. */}
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/" className="transition">
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/refund-policy/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="refund" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"

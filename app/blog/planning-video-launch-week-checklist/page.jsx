@@ -2,8 +2,13 @@ import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../../components/site/BrandLogo";
+import { SiteFooter } from "../../../components/site/SiteFooter";
+import { SupportButton } from "../../../components/site/SupportButton";
+import BlogArticle from "../../../components/site/BlogArticle";
+import BlogAuthorCard from "../../../components/site/BlogAuthorCard";
 export const metadata = {
-  title: "Planning a video launch week: a simple checklist | PulseGrow Blog",
+  title: "Planning a video launch week: a simple checklist | Growoxa Blog",
   description:
     "A calm, day-by-day plan for release week: what to prepare, when to post, and how to keep momentum after launch day.",
   alternates: {
@@ -11,7 +16,7 @@ export const metadata = {
       "https://luminous-fudge-d9f701.netlify.app/blog/planning-video-launch-week-checklist/",
   },
   openGraph: {
-    title: "Planning a video launch week: a simple checklist | PulseGrow Blog",
+    title: "Planning a video launch week: a simple checklist | Growoxa Blog",
     description:
       "A calm, day-by-day plan for release week: what to prepare, when to post, and how to keep momentum after launch day.",
     type: "article",
@@ -24,7 +29,7 @@ export const metadata = {
       },
     ],
     publishedTime: "2026-10-06",
-    authors: ["PulseGrow Team"],
+    authors: ["Growoxa Team"],
   },
 };
 
@@ -46,22 +51,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -244,14 +234,14 @@ export default function Page() {
                       src="/assets/blog/pulsegrow-author.jpg"
                       width={32}
                       height={32}
-                      alt="Portrait of the PulseGrow content writer"
+                      alt="Portrait of the Growoxa content writer"
                       className="h-8 w-8 rounded-full object-cover"
                       loading="lazy"
                       decoding="async"
                       quality={90}
                     />
                     <span className="font-semibold text-slate-200">
-                      PulseGrow Team
+                      Growoxa Team
                     </span>
                   </span>
                   <span
@@ -351,211 +341,14 @@ export default function Page() {
                   quality={90}
                 />
               </figure>
-              <details className="toc-details mt-8 lg:hidden" data-toc>
-                <summary>
-                  On this page{" "}
-                  <svg
-                    className="toc-caret h-4 w-4"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="m5 7.5 5 5 5-5"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </summary>
-                <ol className="toc-list" data-toc-list />
-              </details>
-              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
-                <div className="article-body min-w-0" data-toc-source>
-                  <p>
-                    Launch day gets all the attention, but launch <em>week</em>{" "}
-                    is where videos find their audience. The first video earns
-                    the premiere; the days around it earn the compounding views,
-                    the returning viewers and the subscribers who stick around
-                    for video two.
-                  </p>
-                  <p>
-                    This checklist breaks a video launch week into calm, doable
-                    pieces: what to prepare before release, how to handle launch
-                    day itself, and how to keep momentum through day seven.
-                    Adjust the days to your schedule — the sequence matters more
-                    than the exact dates.
-                  </p>
-                  <h2>Before launch day: prepare the essentials</h2>
-                  <p>
-                    Rushing metadata ten minutes before publishing is how good
-                    videos get weak titles. Prepare everything at least a day
-                    early, when you can still think clearly about what would
-                    make a stranger click.
-                  </p>
-                  <ul className="checklist">
-                    <li>
-                      Two or three title options, each promising one clear
-                      benefit or curiosity.
-                    </li>
-                    <li>
-                      A thumbnail that reads well at small sizes, checked on
-                      your phone.
-                    </li>
-                    <li>
-                      A description with a two-line summary, key links and
-                      chapter timestamps for longer videos.
-                    </li>
-                    <li>
-                      An end screen pointing to your best next video, plus a
-                      pinned comment with one question.
-                    </li>
-                    <li>
-                      One short clip cut for vertical feeds, ready to post on
-                      day two or three.
-                    </li>
-                  </ul>
-                  <p>
-                    Preparation is also the moment to re-read the platform’s
-                    rules on titles, thumbnails and promotions, so nothing in
-                    your launch risks a strike or removal.
-                  </p>
-                  <h2>Launch day: a calm hour-by-hour plan</h2>
-                  <p>
-                    Launch day works best as a short list, not a vigil. Publish,
-                    announce, engage — then step away and let the video breathe.
-                    For example, a relaxed launch day might run like this:
-                  </p>
-                  <ol>
-                    <li>
-                      <strong>Publish (+0h):</strong> upload with your prepared
-                      title, thumbnail and description; double-check links and
-                      visibility.
-                    </li>
-                    <li>
-                      <strong>Announce (+1h):</strong> one post where your
-                      audience already gathers — community tab, Stories or
-                      newsletter — with a single sentence on why this video
-                      matters.
-                    </li>
-                    <li>
-                      <strong>Engage (+2–4h):</strong> reply to early comments
-                      with real answers, and pin your prepared question.
-                    </li>
-                    <li>
-                      <strong>Rest (evening):</strong> resist refreshing
-                      analytics. Early numbers are noisy; the week tells the
-                      story.
-                    </li>
-                  </ol>
-                  <p>
-                    One announcement beats five scattered ones. Save your energy
-                    for the follow-up posts later in the week, when the
-                    algorithm has had time to test your video with wider
-                    audiences.
-                  </p>
-                  <h2>Days two to four: keep the momentum</h2>
-                  <p>
-                    The middle of launch week is about giving the video new
-                    doors to walk through. Post your vertical clip with a link
-                    back to the full video. Share the strongest thirty-second
-                    moment as a Story or community post. Answer the thoughtful
-                    comments that arrived overnight — each reply is a small
-                    event that brings viewers back.
-                  </p>
-                  <p>
-                    If you collaborate with anyone — a guest, a tool you
-                    featured, a community you mentioned — now is the moment to
-                    tag them with a genuine thank-you. Earned shares from real
-                    mentions outperform any amount of self-promotion.
-                  </p>
-                  <h2>Days five to seven: review and extend</h2>
-                  <p>
-                    By the end of the week you have real data. Glance at where
-                    views came from and match each source with one follow-up
-                    action. For example, your findings might look like this:
-                  </p>
-                  <div className="article-table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>What you see</th>
-                          <th>What to do next</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>Browse and suggested views climbing</td>
-                          <td>
-                            Leave the packaging alone; make the follow-up video
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Strong start, then a sharp drop-off</td>
-                          <td>
-                            Tighten the opening of the next video; test a new
-                            hook
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Most views from your own shares</td>
-                          <td>
-                            Improve title and thumbnail; the topic may need
-                            reframing
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>Lots of comments, few new subscribers</td>
-                          <td>
-                            Add a clear subscribe reason tied to the next video
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p>
-                    These are example patterns to look for, not predictions
-                    about your video. The habit — observe, then act — is the
-                    part worth keeping.
-                  </p>
-                  <h2>After the week ends</h2>
-                  <p>
-                    A launch week ends, but the video keeps working. Add it to a
-                    relevant playlist so new viewers find it in sequence. Link
-                    it from your next video’s description and end screen. Note
-                    the lessons — best traffic source, best-performing clip,
-                    sharpest comment question — in one place you will actually
-                    re-read.
-                  </p>
-                  <p>
-                    Then start the next cycle with a lighter heart. Each launch
-                    week gets easier because the checklist stays the same; only
-                    the video changes. If short video is part of your mix, our
-                    guide to{" "}
-                    <Link href="/blog/repeatable-short-form-content-rhythm/">
-                      building a repeatable short-form content rhythm
-                    </Link>{" "}
-                    pairs well with this checklist.
-                  </p>
-                  <hr />
-                  <p>
-                    A great launch week is not loud — it is prepared, paced and
-                    observant. Ready the essentials early, show up steadily for
-                    seven days, and let the review shape your next release.
-                  </p>
-                  <p>
-                    When your launch plan needs support,{" "}
-                    <Link href="/services/">explore the PulseGrow services</Link> with
-                    upfront details and pricing — or{" "}
-                    <Link href="/register/">create a free account</Link> and keep
-                    every order organised from one dashboard.
-                  </p>
+              <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
+                <div className="order-2 min-w-0 lg:order-1">
+                <BlogArticle slug="planning-video-launch-week-checklist" />
                 </div>
-                <aside className="min-w-0" aria-label="Article sidebar">
+                <aside className="order-1 min-w-0 lg:order-2" aria-label="Article sidebar">
                   <div className="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
                     <nav
-                      className="toc-card hidden lg:block"
+                      className="toc-card"
                       data-toc
                       aria-label="Table of contents"
                     >
@@ -597,38 +390,7 @@ export default function Page() {
                   <span className="tag-chip">campaign-planning</span>
                 </div>
               </section>
-              <section
-                className="mt-8 max-w-3xl rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-6 sm:p-8"
-                aria-labelledby="author-title"
-              >
-                <div className="flex items-start gap-4">
-                  <Image
-                    src="/assets/blog/pulsegrow-author.jpg"
-                    width={56}
-                    height={56}
-                    alt="Portrait of the PulseGrow content writer"
-                    className="h-14 w-14 shrink-0 rounded-2xl object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    quality={90}
-                  />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
-                      Written by
-                    </p>
-                    <h2
-                      id="author-title"
-                      className="mt-1 text-lg font-semibold text-white"
-                    >
-                      PulseGrow Team
-                    </h2>
-                    <p className="mt-2 text-sm leading-7 text-muted">
-                      [PLACEHOLDER: Replace with the author&apos;s name and short
-                      bio.]
-                    </p>
-                  </div>
-                </div>
-              </section>
+              <BlogAuthorCard slug="planning-video-launch-week-checklist" />
               <nav
                 className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2"
                 aria-label="More articles"
@@ -961,204 +723,9 @@ export default function Page() {
             </div>
           </section>
         </main>
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="blog" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
@@ -1186,7 +753,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html:
-            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "Planning a video launch week: a simple checklist",\n      "description": "A calm, day-by-day plan for release week: what to prepare, when to post, and how to keep momentum after launch day.",\n      "datePublished": "2026-10-06",\n      "dateModified": "2026-10-06",\n      "author": { "@type": "Organization", "name": "PulseGrow Team" },\n      "publisher": { "@type": "Organization", "name": "PulseGrow" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-youtube-launch.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/planning-video-launch-week-checklist/"\n    }',
+            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "Planning a video launch week: a simple checklist",\n      "description": "A calm, day-by-day plan for release week: what to prepare, when to post, and how to keep momentum after launch day.",\n      "datePublished": "2026-10-06",\n      "dateModified": "2026-10-06",\n      "author": { "@type": "Organization", "name": "Growoxa Team" },\n      "publisher": { "@type": "Organization", "name": "Growoxa" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-youtube-launch.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/planning-video-launch-week-checklist/"\n    }',
         }}
       />
       <PageScripts

@@ -1,4 +1,4 @@
-# PulseGrow / Growoxa — Next.js
+# Growoxa / Growoxa — Next.js
 
 The existing site migrated to **Next.js 16 (App Router), React 19**, with its original responsive design, imagery, Tailwind theme, content and interactions preserved.
 
@@ -71,6 +71,17 @@ BASELINE_URL=http://127.0.0.1:4173 npm test
 
 The comparison checks dimensions and pixel differences with reduced motion and all images loaded, without storing large image baselines in the repository.
 
+## Customer dashboard
+
+`/dashboard/` is a real, authenticated customer panel wired to the Laravel backend (`skyasmm-backend`) through a same-origin BFF — see `API_CONTRACT.md` in that repo for the endpoint contract.
+
+- `app/api/**` — route handlers that call Laravel with a server-side bearer token. The token lives in an httpOnly `pg_auth` cookie set by the login/register handlers; it is never exposed to page JS, and the browser only ever talks to same-origin `/api/*`.
+- `app/dashboard/**` — overview, new order (catalog → live server-side quote → place), orders (filter, cancel, refill), and funds (balance, top-up requests, transaction history).
+- `middleware.js` — redirects signed-out visitors away from `/dashboard/**` and signed-in visitors away from `/login/` and `/register/`.
+- `lib/bff.js`, `lib/server-api.js`, `lib/client-api.js` — cookie/origin helpers, the server-side Laravel client (with pagination URLs rewritten so the backend origin never reaches the browser), and the browser-side fetch/error helpers.
+
+Point the BFF at a running backend with `API_URL` in `.env.local` (see `.env.example`). Keep `COOKIE_SECURE=true` outside local development. Marketing forms (newsletter, contact) and the forgot-password page remain demos — the backend exposes no newsletter, contact or password-reset API yet.
+
 ## Existing demo limitations
 
-This migration does not introduce authentication, payments, orders, newsletter delivery, or a contact backend. Existing forms remain explicitly marked demos; submitted credentials are not sent or stored. Existing placeholder claims, API configuration and Netlify canonical/social URLs are retained. Update those URLs and verified business details before deploying under a different domain.
+Marketing pages retain placeholder claims, API configuration and Netlify canonical/social URLs. Update those URLs and verified business details before deploying under a different domain.

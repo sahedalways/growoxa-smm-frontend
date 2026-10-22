@@ -2,14 +2,18 @@ import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../components/site/BrandLogo";
+import { SiteFooter } from "../../components/site/SiteFooter";
+import { SupportButton } from "../../components/site/SupportButton";
+import { getSiteSettings } from "../../lib/siteSettings";
 export const metadata = {
-  title: "Contact Us | PulseGrow",
+  title: "Contact Us | Growoxa",
   description:
-    "Get in touch with the PulseGrow support team. Questions about orders, payments or services? We're here 24/7.",
+    "Get in touch with the Growoxa support team. Questions about orders, payments or services? We're here 24/7.",
   openGraph: {
-    title: "Contact Us | PulseGrow",
+    title: "Contact Us | Growoxa",
     description:
-      "Get in touch with the PulseGrow support team. Questions about orders, payments or services? We're here 24/7.",
+      "Get in touch with the Growoxa support team. Questions about orders, payments or services? We're here 24/7.",
     type: "website",
     images: [
       {
@@ -21,7 +25,12 @@ export const metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const settings = await getSiteSettings();
+
+  const supportEmail = settings.support_email || "support@growoxa.com";
+  const responseTime = settings.response_time || "within a few hours";
+  const whatsappUrl = settings.whatsapp_url || "";
   return (
     <>
       <a
@@ -37,22 +46,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -306,7 +300,7 @@ export default function Page() {
                     Send us a message <span aria-hidden="true">↗</span>
                   </a>
                   <a
-                    href="mailto:support@pulsegrow.com"
+                    href={`mailto:${supportEmail}`}
                     className="btn-secondary min-h-[52px] px-6"
                   >
                     Email support
@@ -412,9 +406,9 @@ export default function Page() {
                 </h3>
                 <a
                   className="mt-2 inline-block break-all text-sm font-semibold text-lime underline decoration-lime/30 underline-offset-4"
-                  href="mailto:support@pulsegrow.com"
+                  href={`mailto:${supportEmail}`}
                 >
-                  support@pulsegrow.com
+                  {supportEmail}
                 </a>
                 <p className="mt-3 text-xs leading-6 text-muted">
                   Best for order and payment questions.
@@ -445,9 +439,7 @@ export default function Page() {
                 </p>
                 <p className="mt-3 text-xs leading-6 text-muted">
                   Typical response time:{" "}
-                  <span className="text-slate-200">
-                    [PLACEHOLDER: confirm typical response time]
-                  </span>
+                  <span className="text-slate-200">{responseTime}</span>
                 </p>
               </article>
               <article
@@ -455,30 +447,30 @@ export default function Page() {
                 className="contact-option-card feature-card premium-card rounded-2xl border border-white/[0.07] bg-[#0d1b13] p-6 sm:p-7"
               >
                 <span className="contact-option-icon mini-icon">
-                  <Image
-                    src="/assets/contact-icon-order.png"
-                    alt=""
-                    width={512}
-                    height={512}
-                    className="h-7 w-7"
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-7 w-7 text-mint"
+                    fill="currentColor"
                     aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
-                    quality={90}
-                  />
+                  >
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12s-.64.8-.79.97c-.14.16-.29.19-.54.06a6.7 6.7 0 0 1-1.98-1.22 7.4 7.4 0 0 1-1.37-1.71c-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.4-.42-.55-.43h-.47c-.16 0-.42.06-.64.31-.22.25-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.17 1.69 2.58 4.1 3.61.57.25 1.02.39 1.37.5.58.18 1.1.16 1.51.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.11-.22-.17-.47-.29Z" />
+                  </svg>
                 </span>
                 <h3 className="mt-5 text-lg font-semibold text-white">
-                  Order help
+                  WhatsApp
                 </h3>
                 <p className="mt-2 text-sm text-slate-200">
-                  Have an order ID ready for faster help.
+                  Chat with a human on WhatsApp.
                 </p>
-                <Link
-                  href="/#faq"
+                <a
                   className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-mint"
+                  href={whatsappUrl || `mailto:${supportEmail}`}
+                  {...(whatsappUrl
+                    ? { target: "_blank", rel: "noopener noreferrer" }
+                    : {})}
                 >
-                  Browse order answers <span aria-hidden="true">↗</span>
-                </Link>
+                  Start a chat <span aria-hidden="true">↗</span>
+                </a>
               </article>
             </div>
           </section>
@@ -558,23 +550,11 @@ export default function Page() {
                   >
                     Tell us how we can <span className="text-lime">help.</span>
                   </h2>
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
+                  <p className="mt-3 mb-3 max-w-xl text-sm leading-7 text-muted">
                     Share a few details and we’ll point you in the right
                     direction.
                   </p>
-                  <div className="pg-demo-notice mt-6" role="note">
-                    <span className="pg-demo-notice-mark" aria-hidden="true">
-                      i
-                    </span>
-                    <p>
-                      <strong>Demo form:</strong> messages are not sent yet. For
-                      a real response, email{" "}
-                      <a href="mailto:support@pulsegrow.com">
-                        support@pulsegrow.com
-                      </a>
-                      .
-                    </p>
-                  </div>
+
                   <form
                     id="contact-form"
                     className="pg-form mt-7 space-y-5"
@@ -785,7 +765,7 @@ export default function Page() {
                   </form>
                   <section
                     id="contact-success"
-                    className="pg-result pg-result-success"
+                    className="pg-result pg-result-success p-6"
                     tabIndex={-1}
                     aria-labelledby="contact-success-title"
                     hidden
@@ -793,32 +773,39 @@ export default function Page() {
                     <span className="pg-result-icon" aria-hidden="true">
                       ✓
                     </span>
+
                     <h3
                       id="contact-success-title"
                       className="mt-4 text-xl font-semibold text-white"
                     >
                       Your message is ready.
                     </h3>
+
                     <p
                       id="contact-success-copy"
-                      className="mt-2 text-sm leading-7 text-slate-300"
+                      className="mt-3 text-sm leading-7 text-slate-300"
                     >
-                      This demo did not send your message. For a real response,
-                      email our support team.
+                      Your message is with the support team. We reply to the
+                      address you left, usually {responseTime}. If it is urgent,
+                      WhatsApp is the fastest way to reach us.
                     </p>
+
                     <a
-                      className="mt-2 inline-block text-sm"
-                      href="mailto:support@pulsegrow.com"
+                      className="mt-3 inline-block text-sm text-white underline underline-offset-4 transition hover:text-mint"
+                      href={`mailto:${supportEmail}`}
                     >
-                      support@pulsegrow.com
+                      {supportEmail}
                     </a>
-                    <button
-                      className="btn-secondary mt-5 min-h-11 px-4 text-xs"
-                      type="button"
-                      data-contact-retry
-                    >
-                      Send another message
-                    </button>
+
+                    <div className="mt-6">
+                      <button
+                        className="btn-secondary min-h-11 px-4 text-xs"
+                        type="button"
+                        data-contact-retry
+                      >
+                        Send another message
+                      </button>
+                    </div>
                   </section>
                   <section
                     id="contact-failure"
@@ -849,7 +836,7 @@ export default function Page() {
                       </button>
                       <a
                         className="btn-primary min-h-11 px-4 text-xs"
-                        href="mailto:support@pulsegrow.com"
+                        href={`mailto:${supportEmail}`}
                       >
                         Email support
                       </a>
@@ -859,7 +846,7 @@ export default function Page() {
                 <aside
                   data-about-reveal
                   className="contact-help-panel flex lg:order-1 lg:self-center"
-                  aria-label="PulseGrow support illustration"
+                  aria-label="Growoxa support illustration"
                 >
                   <Image
                     src="/assets/Modern%20Contact%20Support%20Illustration.png?v=20261013-contact"
@@ -1176,200 +1163,9 @@ export default function Page() {
           </section>
         </main>
         {/* Shared site footer. */}
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/" className="transition">
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="contact" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
@@ -1402,7 +1198,7 @@ export default function Page() {
         sources={[
           "/scripts/form-ui.js?v=20261009-api",
           "/scripts/app.js?v=20261009-api",
-          "/scripts/page-forms.js?v=20261009-api",
+          "/scripts/page-forms.js?v=20261022-contact",
         ]}
       />
     </>

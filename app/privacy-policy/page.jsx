@@ -2,17 +2,21 @@ import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../components/site/BrandLogo";
+import { SiteFooter } from "../../components/site/SiteFooter";
+import { SupportButton } from "../../components/site/SupportButton";
+import { getLegalSettings } from "../../lib/siteSettings";
 export const metadata = {
-  title: "Privacy Policy | PulseGrow",
+  title: "Privacy Policy | Growoxa",
   description:
-    "A plain-language explanation of what information PulseGrow collects, how we use it, and the choices you have.",
+    "A plain-language explanation of what information Growoxa collects, how we use it, and the choices you have.",
   alternates: {
     canonical: "https://luminous-fudge-d9f701.netlify.app/privacy-policy/",
   },
   openGraph: {
-    title: "Privacy Policy | PulseGrow",
+    title: "Privacy Policy | Growoxa",
     description:
-      "A plain-language explanation of what information PulseGrow collects, how we use it, and the choices you have.",
+      "A plain-language explanation of what information Growoxa collects, how we use it, and the choices you have.",
     type: "website",
     url: "https://luminous-fudge-d9f701.netlify.app/privacy-policy/",
     images: [
@@ -25,7 +29,24 @@ export const metadata = {
   },
 };
 
-export default function Page() {
+export default async function Page() {
+  const {
+    supportEmail,
+    companyName,
+    companyAddress,
+    effectiveDate,
+    lastUpdated,
+    minimumAge,
+    paymentProviders,
+    analyticsTools,
+    cookieBanner,
+    dataSharingProviders,
+    dataProcessing,
+    retentionPeriods,
+    privacyLaws,
+    privacyCountries,
+  } = await getLegalSettings();
+
   return (
     <>
       <a
@@ -41,22 +62,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -299,15 +305,11 @@ export default function Page() {
                 >
                   <p>
                     Effective date:{" "}
-                    <span className="legal-placeholder font-semibold">
-                      [PLACEHOLDER: add effective date]
-                    </span>
+                    <span className="font-semibold">{effectiveDate}</span>
                   </p>
                   <p>
                     Last updated:{" "}
-                    <span className="legal-placeholder font-semibold">
-                      [PLACEHOLDER: add last updated date]
-                    </span>
+                    <span className="font-semibold">{lastUpdated}</span>
                   </p>
                 </div>
               </div>
@@ -345,18 +347,18 @@ export default function Page() {
                   <section id="who-we-are" aria-labelledby="who-we-are-title">
                     <h2 id="who-we-are-title">Who we are and scope</h2>
                     <p>
-                      PulseGrow (“we”, “us”) is a social media services panel
+                      Growoxa (“we”, “us”) is a social media services panel
                       for creators, brands and agencies.{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: add legal company name and registered
-                        address.]
+                      <span className="font-semibold text-slate-200">
+                        {companyName}
+                        {companyAddress ? `, ${companyAddress}` : ""}
                       </span>
                     </p>
                     <p>
                       This policy explains what information we collect when you
                       visit our website, create an account, place orders, or
                       contact support — and how we use, share and protect that
-                      information. It covers the PulseGrow website and panel
+                      information. It covers the Growoxa website and panel
                       only; third-party platforms you link to have their own
                       terms and privacy policies.
                     </p>
@@ -390,8 +392,8 @@ export default function Page() {
                     <h3>Payment information</h3>
                     <p>
                       Payments are handled by third-party payment providers{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: list payment providers]
+                      <span className="font-semibold text-slate-200">
+                        {paymentProviders}
                       </span>
                       . We receive confirmation of your payment and transaction
                       references, but we do not store full card details on our
@@ -465,9 +467,7 @@ export default function Page() {
                       <li>
                         <strong>Analytics cookies</strong> help us understand
                         visits in aggregate{" "}
-                        <span className="legal-placeholder">
-                          [PLACEHOLDER: list analytics tools, if any]
-                        </span>
+                        {analyticsTools}
                         .
                       </li>
                     </ul>
@@ -476,10 +476,7 @@ export default function Page() {
                       including blocking or deleting them. Note that blocking
                       essential cookies will prevent you from logging in or
                       placing orders.{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: add cookie banner details if the project
-                        uses one.]
-                      </span>
+                      {cookieBanner}
                     </p>
                   </section>
                 </div>
@@ -491,9 +488,7 @@ export default function Page() {
                     <h2 id="how-we-share-title">How we share information</h2>
                     <p>
                       We do not sell your personal information{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: confirm]
-                      </span>
+                      {dataProcessing}
                       . We share limited information only where needed:
                     </p>
                     <ul>
@@ -501,9 +496,7 @@ export default function Page() {
                         <strong>Service providers</strong> that help us run the
                         service, such as payment processing, hosting, email
                         delivery and analytics{" "}
-                        <span className="legal-placeholder">
-                          [PLACEHOLDER: list providers]
-                        </span>
+                        {dataSharingProviders}
                         .
                       </li>
                       <li>
@@ -511,7 +504,7 @@ export default function Page() {
                         comply with a law, court order or lawful request.
                       </li>
                       <li>
-                        <strong>Business transfers</strong>, if PulseGrow is
+                        <strong>Business transfers</strong>, if Growoxa is
                         involved in a merger, acquisition or sale of assets — in
                         which case we will take reasonable steps to notify you.
                       </li>
@@ -531,9 +524,7 @@ export default function Page() {
                       username you submit — for example, the link to a post,
                       video or profile. We never ask for your social media
                       account passwords{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: confirm this matches the real service]
-                      </span>
+                      {dataProcessing}
                       . Please never send passwords through our forms or support
                       channels.
                     </p>
@@ -553,11 +544,7 @@ export default function Page() {
                     <p>
                       We keep your information only for as long as needed to
                       provide the service and meet legal or accounting duties.{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: add retention periods — for example, how
-                        long accounts, order history, payment records and
-                        support messages are kept.]
-                      </span>
+                      {retentionPeriods}
                     </p>
                     <p>
                       When information is no longer needed, we delete it or
@@ -575,8 +562,8 @@ export default function Page() {
                       However, no system is 100% secure, and we cannot promise
                       absolute security. If you believe your account has been
                       compromised, contact us right away at{" "}
-                      <a href="mailto:support@pulsegrow.com">
-                        support@pulsegrow.com
+                      <a href={`mailto:${supportEmail}`}>
+                        {supportEmail}
                       </a>
                       .
                     </p>
@@ -591,15 +578,12 @@ export default function Page() {
                       delete your personal information, to object to certain
                       uses, to withdraw consent, and to unsubscribe from
                       marketing emails.{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: confirm which laws apply — e.g. GDPR/UK
-                        GDPR and CCPA/CPRA language.]
-                      </span>
+                      {privacyLaws}
                     </p>
                     <p>
                       To exercise any of these rights, email{" "}
-                      <a href="mailto:support@pulsegrow.com">
-                        support@pulsegrow.com
+                      <a href={`mailto:${supportEmail}`}>
+                        {supportEmail}
                       </a>{" "}
                       from the address linked to your account. We will respond
                       within a reasonable time and may ask you to verify your
@@ -620,10 +604,7 @@ export default function Page() {
                       Your information may be processed in countries other than
                       the one where you live, including where our hosting or
                       service providers operate{" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: list relevant countries or regions, if
-                        known]
-                      </span>
+                      {privacyCountries}
                       . Where required by law, we use appropriate safeguards for
                       such transfers.
                     </p>
@@ -638,8 +619,8 @@ export default function Page() {
                     <p>
                       The service is not intended for people under 13 (or 16
                       where a higher age applies){" "}
-                      <span className="legal-placeholder">
-                        [PLACEHOLDER: confirm age]
+                      <span className="font-semibold text-slate-200">
+                        {minimumAge} years old
                       </span>
                       . We do not knowingly collect information from children.
                       If you believe a child has provided us with information,
@@ -666,8 +647,8 @@ export default function Page() {
                     <p>
                       Questions about this policy or your information? Reach us
                       at{" "}
-                      <a href="mailto:support@pulsegrow.com">
-                        support@pulsegrow.com
+                      <a href={`mailto:${supportEmail}`}>
+                        {supportEmail}
                       </a>
                       , or send a message through our{" "}
                       <Link href="/contact/">contact page</Link>. We aim to reply to
@@ -728,11 +709,12 @@ export default function Page() {
                     >
                       Contact support
                     </Link>
+                    {" "}
                     <a
-                      href="mailto:support@pulsegrow.com"
+                      href={`mailto:${supportEmail}`}
                       className="mt-3 inline-block break-all text-xs font-semibold text-mint"
                     >
-                      support@pulsegrow.com
+                      {supportEmail}
                     </a>
                   </div>
                 </div>
@@ -815,204 +797,9 @@ export default function Page() {
           </section>
         </main>
         {/* Footer: shared home-page component. */}
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/blog/" className="transition">
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/privacy-policy/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="privacy" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"

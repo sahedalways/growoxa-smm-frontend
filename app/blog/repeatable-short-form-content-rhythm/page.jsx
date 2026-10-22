@@ -2,8 +2,13 @@ import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../../components/site/BrandLogo";
+import { SiteFooter } from "../../../components/site/SiteFooter";
+import { SupportButton } from "../../../components/site/SupportButton";
+import BlogArticle from "../../../components/site/BlogArticle";
+import BlogAuthorCard from "../../../components/site/BlogAuthorCard";
 export const metadata = {
-  title: "Building a repeatable short-form content rhythm | PulseGrow Blog",
+  title: "Building a repeatable short-form content rhythm | Growoxa Blog",
   description:
     "Batch ideas, film in focused sessions, and publish on a steady rhythm you can actually keep up with.",
   alternates: {
@@ -11,7 +16,7 @@ export const metadata = {
       "https://luminous-fudge-d9f701.netlify.app/blog/repeatable-short-form-content-rhythm/",
   },
   openGraph: {
-    title: "Building a repeatable short-form content rhythm | PulseGrow Blog",
+    title: "Building a repeatable short-form content rhythm | Growoxa Blog",
     description:
       "Batch ideas, film in focused sessions, and publish on a steady rhythm you can actually keep up with.",
     type: "article",
@@ -24,7 +29,7 @@ export const metadata = {
       },
     ],
     publishedTime: "2026-09-29",
-    authors: ["PulseGrow Team"],
+    authors: ["Growoxa Team"],
   },
 };
 
@@ -46,22 +51,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -244,14 +234,14 @@ export default function Page() {
                       src="/assets/blog/pulsegrow-author.jpg"
                       width={32}
                       height={32}
-                      alt="Portrait of the PulseGrow content writer"
+                      alt="Portrait of the Growoxa content writer"
                       className="h-8 w-8 rounded-full object-cover"
                       loading="lazy"
                       decoding="async"
                       quality={90}
                     />
                     <span className="font-semibold text-slate-200">
-                      PulseGrow Team
+                      Growoxa Team
                     </span>
                   </span>
                   <span
@@ -351,174 +341,14 @@ export default function Page() {
                   quality={90}
                 />
               </figure>
-              <details className="toc-details mt-8 lg:hidden" data-toc>
-                <summary>
-                  On this page{" "}
-                  <svg
-                    className="toc-caret h-4 w-4"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="m5 7.5 5 5 5-5"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </summary>
-                <ol className="toc-list" data-toc-list />
-              </details>
-              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
-                <div className="article-body min-w-0" data-toc-source>
-                  <p>
-                    Short-form video rewards one thing above all: showing up
-                    again. Not perfectly, not daily at dawn — just steadily
-                    enough that viewers learn you are worth following and you
-                    learn what earns their attention. Intensity burns out;
-                    rhythm compounds.
-                  </p>
-                  <p>
-                    This guide builds you a repeatable rhythm in five steps: a
-                    sustainable pace, a weekly idea batch, focused filming
-                    sessions, a simple publishing routine and a light monthly
-                    review. It works whether you post twice a week or five
-                    times.
-                  </p>
-                  <h2>Pick a rhythm you can keep</h2>
-                  <p>
-                    Start by choosing the pace you could hold for three months
-                    without dread. For many creators that is two or three videos
-                    a week; for teams with editing help it might be five. The
-                    right number is the one that survives your worst week,
-                    because the algorithm never sees your excuses — it only sees
-                    the gaps.
-                  </p>
-                  <p>
-                    Write your rhythm down as a plain sentence: “Three short
-                    videos a week, posted Monday, Wednesday and Friday.” Vague
-                    intentions fade; a posted schedule, even one only you see,
-                    creates gentle accountability.
-                  </p>
-                  <h2>Batch ideas once a week</h2>
-                  <p>
-                    Ideas are cheapest in batches and most expensive under
-                    pressure. Spend thirty minutes each week filling an idea
-                    bank — a notes page, a chat with yourself, a whiteboard — so
-                    filming days never start with a blank stare.
-                  </p>
-                  <ul className="checklist">
-                    <li>
-                      Questions your audience asks again and again, answered in
-                      under a minute.
-                    </li>
-                    <li>
-                      Opinions you hold that beginners would find surprising.
-                    </li>
-                    <li>
-                      Before-and-after moments from your own work or process.
-                    </li>
-                    <li>
-                      Trends and sounds you can adapt without copying outright.
-                    </li>
-                    <li>Winning older posts, remade with a sharper hook.</li>
-                  </ul>
-                  <p>
-                    Aim for twice as many ideas as you need. Surplus is the
-                    point: choosing from ten ideas feels creative, while
-                    squeezing blood from one feels like a chore.
-                  </p>
-                  <h2>Film in focused sessions</h2>
-                  <p>
-                    Filming one video at a time wastes your best energy on
-                    setup. Instead, film in batches: one session, several
-                    videos, the camera already rolling. For example, a tidy
-                    weekly session might look like this:
-                  </p>
-                  <ol>
-                    <li>
-                      <strong>Set up once (10 min):</strong> light, background,
-                      tripod and a glass of water — then do not touch anything.
-                    </li>
-                    <li>
-                      <strong>Warm up (5 min):</strong> record one throwaway
-                      take to loosen up and check sound.
-                    </li>
-                    <li>
-                      <strong>Film the batch (45–60 min):</strong> work through
-                      three to five ideas; two takes maximum each.
-                    </li>
-                    <li>
-                      <strong>Log selects (10 min):</strong> star the best takes
-                      so editing starts with decisions already made.
-                    </li>
-                  </ol>
-                  <p>
-                    Done this way, a week of content fits into a single evening.
-                    Keep your setup semi-permanent if you can — every minute of
-                    friction you remove is a future video saved.
-                  </p>
-                  <h2>Publish and engage on schedule</h2>
-                  <p>
-                    Post at consistent times so your habit, not your mood,
-                    decides. Ignore the myth of one magic posting hour; pick
-                    times when you can be online for thirty minutes afterwards,
-                    because the reply window matters more than the timestamp.
-                  </p>
-                  <blockquote>
-                    <p>
-                      The first thirty minutes after posting are part of the
-                      post. Show up, reply with substance, and turn viewers into
-                      regulars.
-                    </p>
-                  </blockquote>
-                  <p>
-                    Answer early comments with more than an emoji. Ask a
-                    follow-up question. Heart the thoughtful ones. This small
-                    ritual teaches viewers that your comment section is worth
-                    visiting — and teaches you what your audience actually cares
-                    about.
-                  </p>
-                  <h2>Review monthly, adjust lightly</h2>
-                  <p>
-                    Once a month, spend twenty minutes with your numbers before
-                    changing anything. Which hooks held viewers past three
-                    seconds? Which topics earned saves and follows rather than
-                    passing likes? Our guide to{" "}
-                    <Link href="/blog/meaningful-metrics-audience-growth/">
-                      meaningful metrics to watch as your audience grows
-                    </Link>{" "}
-                    gives you a simple scorecard for exactly this review.
-                  </p>
-                  <p>
-                    Adjust one thing at a time: a stronger hook style, a new
-                    series, a different posting day. Rhythms improve through
-                    small, deliberate tweaks — never through frustrated
-                    overhauls. And as always, create within each platform’s
-                    rules; accounts built on genuine content survive every
-                    algorithm shift.
-                  </p>
-                  <hr />
-                  <p>
-                    A repeatable rhythm is beautifully boring: ideas batched
-                    weekly, filming done in sessions, posting on schedule,
-                    reviewed monthly. Build the loop once, then let it carry you
-                    while you focus on the fun part — making things people love.
-                  </p>
-                  <p>
-                    When your content plan needs a boost,{" "}
-                    <Link href="/services/">explore the PulseGrow services</Link> with
-                    clear details upfront — or{" "}
-                    <Link href="/register/">create a free account</Link> and track
-                    every order from one dashboard.
-                  </p>
+              <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
+                <div className="order-2 min-w-0 lg:order-1">
+                <BlogArticle slug="repeatable-short-form-content-rhythm" />
                 </div>
-                <aside className="min-w-0" aria-label="Article sidebar">
+                <aside className="order-1 min-w-0 lg:order-2" aria-label="Article sidebar">
                   <div className="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
                     <nav
-                      className="toc-card hidden lg:block"
+                      className="toc-card"
                       data-toc
                       aria-label="Table of contents"
                     >
@@ -560,38 +390,7 @@ export default function Page() {
                   <span className="tag-chip">consistency</span>
                 </div>
               </section>
-              <section
-                className="mt-8 max-w-3xl rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-6 sm:p-8"
-                aria-labelledby="author-title"
-              >
-                <div className="flex items-start gap-4">
-                  <Image
-                    src="/assets/blog/pulsegrow-author.jpg"
-                    width={56}
-                    height={56}
-                    alt="Portrait of the PulseGrow content writer"
-                    className="h-14 w-14 shrink-0 rounded-2xl object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    quality={90}
-                  />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
-                      Written by
-                    </p>
-                    <h2
-                      id="author-title"
-                      className="mt-1 text-lg font-semibold text-white"
-                    >
-                      PulseGrow Team
-                    </h2>
-                    <p className="mt-2 text-sm leading-7 text-muted">
-                      [PLACEHOLDER: Replace with the author&apos;s name and short
-                      bio.]
-                    </p>
-                  </div>
-                </div>
-              </section>
+              <BlogAuthorCard slug="repeatable-short-form-content-rhythm" />
               <nav
                 className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2"
                 aria-label="More articles"
@@ -926,204 +725,9 @@ export default function Page() {
             </div>
           </section>
         </main>
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="blog" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
@@ -1151,7 +755,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html:
-            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "Building a repeatable short-form content rhythm",\n      "description": "Batch ideas, film in focused sessions, and publish on a steady rhythm you can actually keep up with.",\n      "datePublished": "2026-09-29",\n      "dateModified": "2026-09-29",\n      "author": { "@type": "Organization", "name": "PulseGrow Team" },\n      "publisher": { "@type": "Organization", "name": "PulseGrow" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-tiktok-rhythm.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/repeatable-short-form-content-rhythm/"\n    }',
+            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "Building a repeatable short-form content rhythm",\n      "description": "Batch ideas, film in focused sessions, and publish on a steady rhythm you can actually keep up with.",\n      "datePublished": "2026-09-29",\n      "dateModified": "2026-09-29",\n      "author": { "@type": "Organization", "name": "Growoxa Team" },\n      "publisher": { "@type": "Organization", "name": "Growoxa" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-tiktok-rhythm.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/repeatable-short-form-content-rhythm/"\n    }',
         }}
       />
       <PageScripts

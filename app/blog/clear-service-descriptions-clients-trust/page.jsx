@@ -2,9 +2,14 @@ import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 
+import { BrandLogoLink } from "../../../components/site/BrandLogo";
+import { SiteFooter } from "../../../components/site/SiteFooter";
+import { SupportButton } from "../../../components/site/SupportButton";
+import BlogArticle from "../../../components/site/BlogArticle";
+import BlogAuthorCard from "../../../components/site/BlogAuthorCard";
 export const metadata = {
   title:
-    "How to write clear service descriptions your clients trust | PulseGrow Blog",
+    "How to write clear service descriptions your clients trust | Growoxa Blog",
   description:
     "Say what clients get, how delivery works, and what happens next — in words they understand at a glance.",
   alternates: {
@@ -13,7 +18,7 @@ export const metadata = {
   },
   openGraph: {
     title:
-      "How to write clear service descriptions your clients trust | PulseGrow Blog",
+      "How to write clear service descriptions your clients trust | Growoxa Blog",
     description:
       "Say what clients get, how delivery works, and what happens next — in words they understand at a glance.",
     type: "article",
@@ -26,7 +31,7 @@ export const metadata = {
       },
     ],
     publishedTime: "2026-09-01",
-    authors: ["PulseGrow Team"],
+    authors: ["Growoxa Team"],
   },
 };
 
@@ -48,22 +53,7 @@ export default function Page() {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -246,14 +236,14 @@ export default function Page() {
                       src="/assets/blog/pulsegrow-author.jpg"
                       width={32}
                       height={32}
-                      alt="Portrait of the PulseGrow content writer"
+                      alt="Portrait of the Growoxa content writer"
                       className="h-8 w-8 rounded-full object-cover"
                       loading="lazy"
                       decoding="async"
                       quality={90}
                     />
                     <span className="font-semibold text-slate-200">
-                      PulseGrow Team
+                      Growoxa Team
                     </span>
                   </span>
                   <span
@@ -353,194 +343,14 @@ export default function Page() {
                   quality={90}
                 />
               </figure>
-              <details className="toc-details mt-8 lg:hidden" data-toc>
-                <summary>
-                  On this page{" "}
-                  <svg
-                    className="toc-caret h-4 w-4"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="m5 7.5 5 5 5-5"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </summary>
-                <ol className="toc-list" data-toc-list />
-              </details>
-              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
-                <div className="article-body min-w-0" data-toc-source>
-                  <p>
-                    Clients cannot buy what they cannot understand. Vague
-                    service descriptions — “high quality,” “fast delivery,”
-                    “best premium” — ask buyers to take a leap of faith, and
-                    most of them simply leave. Clear descriptions do the
-                    opposite: they answer every question before it is asked, so
-                    ordering feels safe.
-                  </p>
-                  <p>
-                    This playbook breaks a trustworthy service description into
-                    four parts, shows how to present delivery honestly, and ends
-                    with a ten-second test you can run on every listing you
-                    publish.
-                  </p>
-                  <h2>What clients actually want to know</h2>
-                  <p>
-                    Before writing a word, remember the five questions running
-                    through every buyer’s mind. Your description succeeds when
-                    all five are answered without scrolling far:
-                  </p>
-                  <ul>
-                    <li>What exactly do I get?</li>
-                    <li>How much does it cost, and are there limits?</li>
-                    <li>How fast will it start and finish?</li>
-                    <li>What do you need from me to begin?</li>
-                    <li>What happens if something goes wrong?</li>
-                  </ul>
-                  <p>
-                    Read your current listings against this list. Every
-                    unanswered question is a support message waiting to happen —
-                    or a sale quietly lost.
-                  </p>
-                  <h2>The anatomy of a clear description</h2>
-                  <p>
-                    Use the same four blocks for every service. Consistency lets
-                    repeat buyers scan new listings instantly, because they
-                    already know where each answer lives.
-                  </p>
-                  <h3>A title that says what it is</h3>
-                  <p>
-                    Name the platform, the service and the key detail:
-                    “Instagram post likes — gradual delivery, refill window
-                    included” beats “Premium IG Super Likes Plus” every time.
-                    Searchable, honest titles also reduce confusion when clients
-                    compare options.
-                  </p>
-                  <h3>What’s included</h3>
-                  <p>
-                    List the concrete facts: quantity options, minimum and
-                    maximum order, and anything the service does not do. Stating
-                    limits upfront (“one link per order”, “public accounts
-                    only”) filters out bad-fit buyers before they pay.
-                  </p>
-                  <h3>How delivery works</h3>
-                  <p>
-                    Give the start estimate, the delivery speed and the refill
-                    window in plain ranges. For example, honest wording might
-                    read: “Usually starts within 0–6 hours; completes at roughly
-                    1,000–2,000 per day; includes a 30-day refill window.”
-                    Ranges you can keep beat promises you cannot.
-                  </p>
-                  <h3>What you need from the client</h3>
-                  <p>
-                    Spell out the requirements: the exact link format, whether
-                    the account must be public, and anything that pauses
-                    delivery, such as changing the username mid-order. Clients
-                    who know the rules rarely break them.
-                  </p>
-                  <blockquote>
-                    <p>
-                      Compare: “Best quality fast service!!!” tells the buyer
-                      nothing. “YouTube views — starts in 0–1 hours, around
-                      5,000 per day, link to the video required” tells them
-                      everything. Clarity is the sales pitch.
-                    </p>
-                  </blockquote>
-                  <h2>Show delivery details honestly</h2>
-                  <p>
-                    Delivery claims are where trust is won or lost. State start
-                    times as ranges from your provider’s own estimates, never as
-                    guarantees. Mention refill windows only where they genuinely
-                    exist, and explain in one line how a client requests a
-                    refill.
-                  </p>
-                  <p>
-                    Just as important is restraint: no guaranteed outcomes, no
-                    invented statistics, no pressure tactics. A description that
-                    under-promises slightly and over-delivers builds the repeat
-                    business that vague hype never will.
-                  </p>
-                  <h2>Keep one consistent format</h2>
-                  <p>
-                    Once the four blocks work for one service, templatise them
-                    for all of them. A shared format makes your whole catalogue
-                    feel professional and makes updates — a changed minimum, a
-                    new refill policy — a five-minute job instead of a weekend
-                    project.
-                  </p>
-                  <ul className="checklist">
-                    <li>
-                      Every listing uses the same four blocks in the same order.
-                    </li>
-                    <li>
-                      Prices, minimums and maximums appear in identical
-                      positions.
-                    </li>
-                    <li>
-                      Delivery ranges and refill notes use the same wording
-                      everywhere.
-                    </li>
-                    <li>
-                      Requirements and exclusions are never buried at the
-                      bottom.
-                    </li>
-                  </ul>
-                  <p>
-                    Pair this habit with the order flow in our{" "}
-                    <Link href="/blog/simple-profitable-reseller-workflow/">
-                      simple, profitable reseller workflow
-                    </Link>{" "}
-                    guide, and your operation starts to feel like a real
-                    business — because it is one.
-                  </p>
-                  <h2>Run the ten-second clarity test</h2>
-                  <p>
-                    Before publishing any listing, test it the way a busy buyer
-                    will read it:
-                  </p>
-                  <ol>
-                    <li>
-                      <strong>Skim for ten seconds:</strong> can you find the
-                      price, the start time and the requirements?
-                    </li>
-                    <li>
-                      <strong>Read it aloud:</strong> anything awkward to say is
-                      confusing to read — rewrite it.
-                    </li>
-                    <li>
-                      <strong>Ask one outsider:</strong> if a friend cannot
-                      explain the offer back to you, simplify further.
-                    </li>
-                  </ol>
-                  <p>
-                    Listings that pass this test need fewer support messages,
-                    attract fewer disputes and convert better. Ten seconds of
-                    testing saves hours of explaining.
-                  </p>
-                  <hr />
-                  <p>
-                    Trustworthy descriptions are not clever — they are complete.
-                    Say what clients get, how delivery works and what happens
-                    next, in the same format every time, and your catalogue
-                    starts selling itself.
-                  </p>
-                  <p>
-                    Ready to present your offer professionally?{" "}
-                    <Link href="/services/">Explore the PulseGrow services</Link> as a
-                    reference for clear listings — or{" "}
-                    <Link href="/register/">create a free account</Link> and manage
-                    every client order from one dashboard.
-                  </p>
+              <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
+                <div className="order-2 min-w-0 lg:order-1">
+                <BlogArticle slug="clear-service-descriptions-clients-trust" />
                 </div>
-                <aside className="min-w-0" aria-label="Article sidebar">
+                <aside className="order-1 min-w-0 lg:order-2" aria-label="Article sidebar">
                   <div className="toc-sticky grid max-w-sm gap-4 lg:max-w-none">
                     <nav
-                      className="toc-card hidden lg:block"
+                      className="toc-card"
                       data-toc
                       aria-label="Table of contents"
                     >
@@ -582,38 +392,7 @@ export default function Page() {
                   <span className="tag-chip">clients</span>
                 </div>
               </section>
-              <section
-                className="mt-8 max-w-3xl rounded-2xl border border-white/[0.08] bg-[#0d1a13] p-6 sm:p-8"
-                aria-labelledby="author-title"
-              >
-                <div className="flex items-start gap-4">
-                  <Image
-                    src="/assets/blog/pulsegrow-author.jpg"
-                    width={56}
-                    height={56}
-                    alt="Portrait of the PulseGrow content writer"
-                    className="h-14 w-14 shrink-0 rounded-2xl object-cover"
-                    loading="lazy"
-                    decoding="async"
-                    quality={90}
-                  />
-                  <div>
-                    <p className="text-[11px] font-bold uppercase tracking-[.14em] text-muted">
-                      Written by
-                    </p>
-                    <h2
-                      id="author-title"
-                      className="mt-1 text-lg font-semibold text-white"
-                    >
-                      PulseGrow Team
-                    </h2>
-                    <p className="mt-2 text-sm leading-7 text-muted">
-                      [PLACEHOLDER: Replace with the author&apos;s name and short
-                      bio.]
-                    </p>
-                  </div>
-                </div>
-              </section>
+              <BlogAuthorCard slug="clear-service-descriptions-clients-trust" />
               <nav
                 className="mt-8 grid max-w-4xl gap-4 sm:grid-cols-2"
                 aria-label="More articles"
@@ -945,204 +724,9 @@ export default function Page() {
             </div>
           </section>
         </main>
-        <footer
-          id="footer"
-          className="section-divider footer-section relative isolate overflow-hidden border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="footer-wordmark" aria-hidden="true">
-            GROWOXA
-          </div>
-          <div className="site-container relative z-10 py-12 sm:py-14">
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_.7fr_1fr] lg:gap-12">
-              <div>
-                <Link href="/" className="inline-flex items-center gap-2.5">
-                  <Image
-                    src="/assets/growoxa-logo-transparent.png"
-                    alt="Growoxa"
-                    className="h-9"
-                    style={{ width: "auto", height: "2.25rem" }}
-                    width={1271}
-                    height={291}
-                    quality={90}
-                    loading="eager"
-                  />
-                </Link>
-                <p className="mt-4 max-w-xs text-xs leading-6 text-muted">
-                  Thoughtful tools for creators, brands and agencies ready to
-                  grow their social presence.
-                </p>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">Explore</h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/about/" className="transition">
-                      About
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/services/" className="transition">
-                      Services
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/api/" className="transition">
-                      API
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog/"
-                      className="transition text-lime"
-                      aria-current="page"
-                    >
-                      Blog
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Help &amp; support
-                </h3>
-                <ul className="mt-4 space-y-3 text-xs text-muted">
-                  <li>
-                    <Link href="/contact/" className="transition">
-                      Contact support
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="mailto:support@pulsegrow.com"
-                      className="transition"
-                    >
-                      Email support
-                    </a>
-                  </li>
-                  <li>
-                    <Link href="/terms-of-service/" className="transition">
-                      Terms of service
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/privacy-policy/" className="transition">
-                      Privacy policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/refund-policy/" className="transition">
-                      Refund policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-xs font-semibold text-white">
-                  Stay in the loop
-                </h3>
-                <p className="mt-4 text-xs leading-5 text-muted">
-                  Occasional ideas for your next big move. No spam.
-                </p>
-                <form
-                  id="newsletter-form"
-                  className="pg-form mt-3 flex gap-2"
-                  noValidate
-                >
-                  <label className="sr-only" htmlFor="newsletter-email">
-                    Email address
-                  </label>
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    required
-                    data-validate
-                    data-field-label="Email address"
-                    data-error-id="newsletter-email-error"
-                    aria-describedby="newsletter-email-error"
-                    aria-invalid="false"
-                    placeholder="Your email address"
-                    className="pg-control pg-newsletter-control min-w-0 flex-1"
-                  />
-                  <button
-                    id="newsletter-submit"
-                    type="submit"
-                    data-submit-button
-                    className="newsletter-submit flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime text-night transition"
-                    aria-label="Subscribe"
-                    aria-busy="false"
-                  >
-                    <span data-submit-label>
-                      <svg
-                        viewBox="0 0 20 20"
-                        className="h-4 w-4"
-                        fill="none"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4 10h12m-5-5 5 5-5 5"
-                          stroke="currentColor"
-                          strokeWidth="1.7"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <span data-submit-progress hidden>
-                      <span className="form-spinner" aria-hidden="true" />
-                    </span>
-                  </button>
-                </form>
-                <p id="newsletter-email-error" className="pg-error" hidden />
-                <p
-                  id="newsletter-message"
-                  className="pg-newsletter-status mt-2 min-h-4 text-[11px] text-mint"
-                  role="status"
-                  aria-live="polite"
-                  hidden
-                />
-              </div>
-            </div>
-            <div className="mt-10 flex flex-col gap-3 border-t border-white/[0.07] pt-5 text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
-              <p>
-                © <span id="year">2026</span> Growoxa. All rights reserved.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <span>Made for creators who keep moving</span>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="blog" />
       </div>
-      <Link
-        href="/contact/"
-        className="float-support fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-night transition focus:outline-none focus:ring-2 focus:ring-lime focus:ring-offset-2 focus:ring-offset-night"
-        aria-label="Email PulseGrow support"
-        title="Contact support"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M5 18.5 3.8 21l4-1.1c1.3.7 2.7 1.1 4.2 1.1 5 0 9-3.7 9-8.3s-4-8.2-9-8.2-9 3.7-9 8.2c0 2.2.9 4.2 2.4 5.8Z"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M8 12h.01M12 12h.01M16 12h.01"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-        </svg>
-      </Link>
+      <SupportButton />
       <button
         id="back-to-top"
         className="back-to-top fixed bottom-[76px] right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#102017] text-white shadow-card transition"
@@ -1170,7 +754,7 @@ export default function Page() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html:
-            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "How to write clear service descriptions your clients trust",\n      "description": "Say what clients get, how delivery works, and what happens next — in words they understand at a glance.",\n      "datePublished": "2026-09-01",\n      "dateModified": "2026-09-01",\n      "author": { "@type": "Organization", "name": "PulseGrow Team" },\n      "publisher": { "@type": "Organization", "name": "PulseGrow" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-service-descriptions.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/clear-service-descriptions-clients-trust/"\n    }',
+            '{\n      "@context": "https://schema.org",\n      "@type": "Article",\n      "headline": "How to write clear service descriptions your clients trust",\n      "description": "Say what clients get, how delivery works, and what happens next — in words they understand at a glance.",\n      "datePublished": "2026-09-01",\n      "dateModified": "2026-09-01",\n      "author": { "@type": "Organization", "name": "Growoxa Team" },\n      "publisher": { "@type": "Organization", "name": "Growoxa" },\n      "image": "https://luminous-fudge-d9f701.netlify.app/assets/blog/pulsegrow-blog-service-descriptions.png",\n      "mainEntityOfPage": "https://luminous-fudge-d9f701.netlify.app/blog/clear-service-descriptions-clients-trust/"\n    }',
         }}
       />
       <PageScripts

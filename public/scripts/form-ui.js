@@ -1,5 +1,5 @@
-/* Shared form primitives for PulseGrow's static pages. */
-function initPulseGrowFormUI() {
+/* Shared form primitives for Growoxa's static pages. */
+function initGrowoxaFormUI() {
   const getErrorElement = (field) => {
     const id = field.dataset.errorId || `${field.id}-error`;
     return document.getElementById(id);
@@ -130,7 +130,7 @@ function initPulseGrowFormUI() {
     });
   });
 
-  window.PulseGrowFormUI = Object.freeze({ attach, validateForm, clearFormErrors, setFieldError, setStatus, setBusy });
+  window.GrowoxaFormUI = Object.freeze({ attach, validateForm, clearFormErrors, setFieldError, setStatus, setBusy });
 }
 
 /* Route-aware bootstrap: next/link reuses the document, so this script
@@ -139,7 +139,7 @@ function initPulseGrowFormUI() {
    runs it directly. */
 (function registerWithRuntime() {
   const source = document.currentScript ? document.currentScript.src : null;
-  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initPulseGrowFormUI);
-  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initPulseGrowFormUI, { once: true });
-  else initPulseGrowFormUI();
+  if (source && window.__siteRuntime) window.__siteRuntime.register(source, initGrowoxaFormUI);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initGrowoxaFormUI, { once: true });
+  else initGrowoxaFormUI();
 }());

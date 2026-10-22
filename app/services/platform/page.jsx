@@ -1,19 +1,19 @@
 import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
+import PlatformServicesList from "../../../components/services/PlatformServicesList";
+import { platformName, findPlatform } from "../../../lib/platforms";
 
-import { findPlatform } from "../../../lib/platforms";
-import PlatformServiceCard from "../../../components/PlatformServiceCard";
-import Image from "next/image";
-
+import { BrandLogoLink } from "../../../components/site/BrandLogo";
+import { SiteFooter } from "../../../components/site/SiteFooter";
 export async function generateMetadata({ searchParams }) {
   const params = await searchParams;
-  const platform = findPlatform(params.platform);
-  const title = platform
-    ? `${platform.name} Services | PulseGrow`
-    : "Platform Not Found | PulseGrow";
-  const description = platform
-    ? `${platform.description} View illustrative ${platform.name} service options in the PulseGrow panel.`
-    : "Explore platform-specific example services in the PulseGrow panel.";
+  const platformSlug = params.platform || "";
+  const known = findPlatform(platformSlug);
+  const label = known ? known.name : platformSlug.replace(/-/g, " ");
+  const title = platformSlug
+    ? `${label} Services | Growoxa`
+    : "Platform Not Found | Growoxa";
+  const description = `Browse every ${label} service available on Growoxa.`;
   return {
     title,
     description,
@@ -22,9 +22,7 @@ export async function generateMetadata({ searchParams }) {
     },
     openGraph: {
       title,
-      description: platform
-        ? `${platform.description} View illustrative options in the PulseGrow panel.`
-        : description,
+      description,
       type: "website",
       url: "https://luminous-fudge-d9f701.netlify.app/services/platform/",
       images: [
@@ -38,7 +36,8 @@ export async function generateMetadata({ searchParams }) {
 
 export default async function Page({ searchParams }) {
   const params = await searchParams;
-  const platform = findPlatform(params.platform);
+  const platformSlug = params.platform || "";
+  const platform = findPlatform(platformSlug);
   return (
     <>
       <a
@@ -53,22 +52,7 @@ export default async function Page({ searchParams }) {
             className="nav-inner site-container flex items-center justify-between"
             aria-label="Main navigation"
           >
-            <Link
-              href="/"
-              className="flex items-center gap-2.5"
-              aria-label="Growoxa home"
-            >
-              <Image
-                src="/assets/growoxa-logo-transparent.png"
-                alt="Growoxa"
-                className="h-9"
-                style={{ width: "auto", height: "2.25rem" }}
-                width={1271}
-                height={291}
-                quality={90}
-                loading="eager"
-              />
-            </Link>
+            <BrandLogoLink />
             <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
               <Link className="nav-link transition" href="/">
                 Home
@@ -205,328 +189,7 @@ export default async function Page({ searchParams }) {
           </div>
         </header>
         <main id="main">
-          <section
-            className="platform-detail-hero section-divider relative isolate overflow-hidden"
-            aria-label="Platform details"
-          >
-            <div className="site-container relative z-10 py-12 sm:py-16 lg:py-20">
-              <nav
-                aria-label="Breadcrumb"
-                className="mb-8 text-[11px] text-muted"
-              >
-                <ol className="flex flex-wrap items-center gap-2">
-                  <li>
-                    <Link
-                      href="/services/"
-                      className="transition hover:text-white"
-                    >
-                      Services
-                    </Link>
-                  </li>
-                  <li aria-hidden="true">/</li>
-                  <li
-                    id="platform-detail-breadcrumb"
-                    className="text-lime"
-                    aria-current="page"
-                  >
-                    {platform?.name || "Platform"}
-                  </li>
-                </ol>
-              </nav>
-              <div id="platform-detail-content" hidden={!platform}>
-                <div className="platform-detail-intro">
-                  <div className="platform-detail-identity">
-                    <Image
-                      id="platform-detail-mark"
-                      src={
-                        platform
-                          ? `/assets/platform-icons/${platform.icon}`
-                          : "/assets/platform-icons/youtube-3d.png"
-                      }
-                      className="platform-detail-mark"
-                      width={256}
-                      height={256}
-                      alt=""
-                      aria-hidden="true"
-                      decoding="async"
-                      quality={90}
-                      loading="eager"
-                    />
-                    <div className="min-w-0">
-                      <p className="eyebrow-line mb-3">
-                        <span className="eyebrow-anim" aria-hidden="true">
-                          <svg viewBox="0 0 18 18" fill="none">
-                            <path
-                              d="M2 15.5h14"
-                              stroke="#47dfa0"
-                              strokeWidth={1}
-                              strokeLinecap="round"
-                              opacity=".5"
-                            />
-                            <rect
-                              className="hero-badge-bar hero-badge-bar-one"
-                              x={3}
-                              y={10}
-                              width="2.6"
-                              height="4.5"
-                              rx="0.9"
-                              fill="#bdff4a"
-                            />
-                            <rect
-                              className="hero-badge-bar hero-badge-bar-two"
-                              x="7.2"
-                              y="7.5"
-                              width="2.6"
-                              height={7}
-                              rx="0.9"
-                              fill="#47dfa0"
-                            />
-                            <rect
-                              className="hero-badge-bar hero-badge-bar-three"
-                              x="11.4"
-                              y={5}
-                              width="2.6"
-                              height="9.5"
-                              rx="0.9"
-                              fill="#bdff4a"
-                              opacity=".7"
-                            />
-                            <path
-                              className="hero-badge-trend"
-                              pathLength={30}
-                              d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5"
-                              stroke="#bdff4a"
-                              strokeWidth="1.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                            <circle
-                              className="hero-badge-signal"
-                              cx="13.3"
-                              cy="3.3"
-                              r="1.1"
-                              fill="#47dfa0"
-                            />
-                          </svg>
-                        </span>
-                        <span className="h-px w-8 bg-mint/40" />
-                        Platform details
-                      </p>
-                      <h1
-                        id="platform-detail-title"
-                        className="platform-detail-title"
-                      >
-                        {platform
-                          ? `${platform.name} services`
-                          : "Platform services"}
-                      </h1>
-                      <p
-                        id="platform-detail-description"
-                        className="platform-detail-description"
-                      >
-                        {platform?.description}
-                      </p>
-                    </div>
-                  </div>
-                  <Link
-                    href="/services/#catalog"
-                    className="btn-secondary min-h-11 shrink-0 px-4 text-xs"
-                  >
-                    <span aria-hidden="true">←</span> All platforms
-                  </Link>
-                </div>
-              </div>
-              <div
-                id="platform-detail-unavailable"
-                className="platform-detail-unavailable"
-                hidden={!!platform}
-              >
-                <p className="eyebrow-line mb-3">
-                  <span className="eyebrow-anim" aria-hidden="true">
-                    <svg viewBox="0 0 18 18" fill="none">
-                      <path
-                        d="M2 15.5h14"
-                        stroke="#47dfa0"
-                        strokeWidth={1}
-                        strokeLinecap="round"
-                        opacity=".5"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-one"
-                        x={3}
-                        y={10}
-                        width="2.6"
-                        height="4.5"
-                        rx="0.9"
-                        fill="#bdff4a"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-two"
-                        x="7.2"
-                        y="7.5"
-                        width="2.6"
-                        height={7}
-                        rx="0.9"
-                        fill="#47dfa0"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-three"
-                        x="11.4"
-                        y={5}
-                        width="2.6"
-                        height="9.5"
-                        rx="0.9"
-                        fill="#bdff4a"
-                        opacity=".7"
-                      />
-                      <path
-                        className="hero-badge-trend"
-                        pathLength={30}
-                        d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5"
-                        stroke="#bdff4a"
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <circle
-                        className="hero-badge-signal"
-                        cx="13.3"
-                        cy="3.3"
-                        r="1.1"
-                        fill="#47dfa0"
-                      />
-                    </svg>
-                  </span>
-                  <span className="h-px w-8 bg-mint/40" />
-                  Platform not found
-                </p>
-                <h1 className="section-title">Choose a platform to explore.</h1>
-                <p className="section-copy">
-                  Pick a platform from the directory to see its example service
-                  list.
-                </p>
-                <Link
-                  href="/services/#catalog"
-                  className="btn-primary mt-6 min-h-11 px-5 text-xs"
-                >
-                  Back to all platforms <span aria-hidden="true">↗</span>
-                </Link>
-              </div>
-            </div>
-          </section>
-          <section
-            id="platform-service-section"
-            className="section-divider site-container section-space"
-            aria-labelledby="platform-services-title"
-            hidden={!platform}
-          >
-            <div className="platform-services-heading">
-              <div>
-                <p className="eyebrow-line mb-4">
-                  <span className="eyebrow-anim" aria-hidden="true">
-                    <svg viewBox="0 0 18 18" fill="none">
-                      <path
-                        d="M2 15.5h14"
-                        stroke="#47dfa0"
-                        strokeWidth={1}
-                        strokeLinecap="round"
-                        opacity=".5"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-one"
-                        x={3}
-                        y={10}
-                        width="2.6"
-                        height="4.5"
-                        rx="0.9"
-                        fill="#bdff4a"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-two"
-                        x="7.2"
-                        y="7.5"
-                        width="2.6"
-                        height={7}
-                        rx="0.9"
-                        fill="#47dfa0"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-three"
-                        x="11.4"
-                        y={5}
-                        width="2.6"
-                        height="9.5"
-                        rx="0.9"
-                        fill="#bdff4a"
-                        opacity=".7"
-                      />
-                      <path
-                        className="hero-badge-trend"
-                        pathLength={30}
-                        d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5"
-                        stroke="#bdff4a"
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <circle
-                        className="hero-badge-signal"
-                        cx="13.3"
-                        cy="3.3"
-                        r="1.1"
-                        fill="#47dfa0"
-                      />
-                    </svg>
-                  </span>
-                  <span className="h-px w-8 bg-mint/40" />
-                  Platform service list
-                </p>
-                <h2 id="platform-services-title" className="section-title">
-                  Services for{" "}
-                  <span id="platform-services-title-name" className="text-lime">
-                    {platform?.name}
-                  </span>
-                </h2>
-                <p className="section-copy">
-                  Browse the example services associated with this platform.
-                  Each option is shown with its category, description, and
-                  illustrative rate.
-                </p>
-              </div>
-              <p
-                id="platform-service-count"
-                className="platform-service-count"
-                role="status"
-                aria-live="polite"
-              >
-                {platform ? `${platform.services.length} example services` : ""}
-              </p>
-            </div>
-            <div
-              id="platform-service-grid"
-              className="platform-services-grid mt-8"
-              role="list"
-              aria-label={
-                platform
-                  ? `Example services for ${platform.name}`
-                  : "Example services"
-              }
-            >
-              {platform?.services.map((service) => (
-                <PlatformServiceCard
-                  key={service.name}
-                  service={service}
-                  platformName={platform.name}
-                  platformKey={params.platform}
-                />
-              ))}
-            </div>
-            <p className="platform-services-disclaimer mt-6">
-              Examples only — service names, rates, availability, and delivery
-              details are placeholders, not live quotes. Follow the terms and
-              policies of the selected platform.
-            </p>
-          </section>
+          <PlatformServicesList platformSlug={platformSlug} />
           <section
             id="platform-detail-signup"
             className="section-divider site-container pb-16 sm:pb-20"
@@ -598,7 +261,7 @@ export default async function Page({ searchParams }) {
                     Explore your options in the panel.
                   </h2>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-                    Create an account to continue to the PulseGrow panel and
+                    Create an account to continue to the Growoxa panel and
                     review current service information.
                   </p>
                 </div>
@@ -618,47 +281,7 @@ export default async function Page({ searchParams }) {
             </div>
           </section>
         </main>
-        <footer
-          id="footer"
-          className="section-divider border-t border-white/[0.07] bg-[#060e0a]"
-        >
-          <div className="site-container py-8 sm:py-10">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <Link href="/" className="inline-flex items-center gap-2.5">
-                <Image
-                  src="/assets/growoxa-logo-transparent.png"
-                  alt="Growoxa"
-                  className="h-9"
-                  style={{ width: "auto", height: "2.25rem" }}
-                  width={1271}
-                  height={291}
-                  quality={90}
-                  loading="eager"
-                />
-              </Link>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
-                <Link href="/services/" className="transition hover:text-white">
-                  All platforms
-                </Link>
-                <Link
-                  href="/services/catalog/"
-                  className="transition hover:text-white"
-                >
-                  Service catalog
-                </Link>
-                <Link href="/contact/" className="transition hover:text-white">
-                  Contact support
-                </Link>
-                <Link
-                  href="/privacy-policy/"
-                  className="transition hover:text-white"
-                >
-                  Privacy policy
-                </Link>
-              </div>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter active="services" />
       </div>
       <PageScripts sources={["/scripts/app.js?v=20261009-api"]} />
     </>
