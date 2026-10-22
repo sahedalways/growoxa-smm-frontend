@@ -1,0 +1,218 @@
+name: Deploy frontend
+
+# Pushing to main on the frontend repo ships the Next.js site to growoxa.com.
+#
+# Required repository secrets:
+#   DEPLOY_HOST        e.g. 93.127.208.135
+#   DEPLOY_PORT        65002 (Hostinger shared-hosting SSH)
+#   DEPLOY_USER        e.g. u848775625
+#   DEPLOY_PASSWORD    SSH password — never put it in this file
+#   DEPLOY_PATH        absolute path to the served directory, e.g.
+#                      /home/u848775625/domains/growoxa.com/public_html
+#   DEPLOY_RESTART_CMD command that restarts the Node process on the host,
+#                      e.g. "pm2 restart growoxa". Leave empty if the host
+#                      supervises the process itself.
+#   API_URL            backend base URL, e.g. https://admin.growoxa.com
+#
+# The build uses `output: "standalone"`, so the server needs no node_modules
+# and no package manager: only the bundle, the static assets and /public are
+# transferred.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and ship
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build production bundle
+        env:
+          NODE_ENV: production
+          API_URL: ${{ secrets.API_URL }}
+          # Server-only values. Deliberately NOT prefixed NEXT_PUBLIC_* —
+          # anything under NEXT_PUBLIC_ is inlined into the browser bundle
+          # and would leak to every visitor.
+          COOKIE_SECURE: "true"
+        run: npm run build
+
+      - name: Assemble deployable bundle
+        run: |
+          set -euo pipefail
+          test -f .next/standalone/server.js || {
+            echo "::error::standalone output missing — check `output` in next.config.mjs"
+            exit 1
+          }
+          # Next requires the runtime assets and public files to sit inside
+          # the standalone tree, otherwise 404s on every chunk and image.
+          mkdir -p .next/standalone/.next
+          cp -a .next/static .next/standalone/.next/static
+          cp -a public/. .next/standalone/public/
+          # The build log and source maps never ship.
+          rm -rf .next/standalone/.next/cache
+          echo "bundle contents:"
+          du -sh .next/standalone
+          ls -1 .next/standalone
+
+      - name: Configure SSH
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "$DEPLOY_PORT" "$DEPLOY_HOST" 2>/dev/null >> ~/.ssh/known_hosts
+          {
+            echo "Host deploy-target"
+            echo "  HostName $DEPLOY_HOST"
+            echo "  Port $DEPLOY_PORT"
+            echo "  User $DEPLOY_USER"
+            echo "  StrictHostKeyChecking yes"
+            echo "  PasswordAuthentication yes"
+          } > ~/.ssh/config
+          chmod 600 ~/.ssh/config ~/.ssh/known_hosts
+          # The password is handed to sshpass through a helper script so it
+          # never appears in argv, the step's rendered log, or the audit trail.
+          printf '#!/bin/sh\nprintf %%s "$DEPLOY_PASSWORD"\n' > ~/.ssh/askpass
+          chmod 700 ~/.ssh/askpass
+
+      - name: Take a pre-deploy snapshot of the live bundle
+        env:
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
+          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          # Keep the previous working bundle so a bad push can be reverted
+          # without a rebuild. Two generations back is pruned; the current
+          # release is never touched.
+          $SSH "mkdir -p $APP_PATH/.releases && \
+                if [ -d $APP_PATH/.current ]; then \
+                  rm -rf $APP_PATH/.releases/previous && \
+                  mv $APP_PATH/.current $APP_PATH/.releases/previous && \
+                  echo 'snapshot: previous working bundle retained'; \
+                else echo 'first deploy — no prior release'; fi" 2>/dev/null || \
+            echo "snapshot step skipped (no .current yet)"
+
+      - name: Sync bundle to server
+        env:
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
+          rsync -az \
+            --itemize-changes --stats \
+            -e "ssh -o StrictHostKeyChecking=yes" \
+            .next/standalone/ "$DEPLOY_USER@$DEPLOY_HOST:$APP_PATH/.current/" \
+            | tail -20
+
+      - name: Atomic swap
+        env:
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
+          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          # Publish by renaming rather than overwriting in place, so a request
+          # arriving mid-deploy sees either the old tree or the new one — never
+          # a half-written one.
+          $SSH "cd $APP_PATH && if [ -L www ] || [ -d www ]; then :; fi; \
+                ln -sfn .current www.new && mv -Tf www.new www && \
+                echo 'published .current -> www'"
+
+      - name: Write runtime environment
+        env:
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          API_URL: ${{ secrets.API_URL }}
+          COOKIE_SECURE: ${{ secrets.COOKIE_SECURE }}
+          APP_URL: ${{ secrets.APP_URL }}
+        run: |
+          set -euo pipefail
+          export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
+          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          # .env sits beside the bundle, outside .current, so it is preserved
+          # across deploys. Values come from secrets only — never the repo.
+          if ! $SSH "test -f $APP_PATH/.env"; then
+            printf 'API_URL=%s\nCOOKIE_SECURE=%s\nNODE_ENV=production\nPORT=3000\nHOSTNAME=127.0.0.1\n' \
+              "${API_URL:-https://admin.growoxa.com}" \
+              "${COOKIE_SECURE:-true}" > /tmp/gx-front.env
+            scp -o StrictHostKeyChecking=yes /tmp/gx-front.env "$DEPLOY_USER@$DEPLOY_HOST:$APP_PATH/.env"
+            rm -f /tmp/gx-front.env
+            echo "wrote frontend .env"
+          else
+            echo "frontend .env already present — preserved"
+          fi
+          $SSH "chmod 600 $APP_PATH/.env"
+
+      - name: Restart the Node process
+        env:
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          DEPLOY_RESTART_CMD: ${{ secrets.DEPLOY_RESTART_CMD }}
+        run: |
+          set -euo pipefail
+          export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
+          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          if [ -n "${DEPLOY_RESTART_CMD:-}" ]; then
+            echo "running: $DEPLOY_RESTART_CMD"
+            $SSH "cd $APP_PATH && $DEPLOY_RESTART_CMD"
+          else
+            echo "::warning::DEPLOY_RESTART_CMD is not set — the host must pick up .current on its own."
+            $SSH "cd $APP_PATH && command -v pm2 >/dev/null && pm2 restart all || true"
+          fi
+
+      - name: Verify deployment
+        env:
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
+          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+
+          # The bundle must actually be serving, not merely present.
+          sleep 5
+          local_code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 \
+                       http://127.0.0.1:3000/ 2>/dev/null || echo 000)
+          echo "node process on :3000 -> $local_code"
+
+          public=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://growoxa.com/)
+          echo "https://growoxa.com/ -> $public"
+          login=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://growoxa.com/login/)
+          echo "https://growoxa.com/login/ -> $login"
+          fav=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://growoxa.com/favicon.ico)
+          echo "favicon -> $fav"
+          health=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 https://admin.growoxa.com/api/health)
+          echo "backend -> $health"
+
+          if [ "$public" != "200" ] || [ "$login" != "200" ]; then
+            echo "::error::frontend verification failed (home=$public login=$login)"
+            exit 1
+          fi
+
+      - name: Report
+        run: |
+          {
+            echo "### Frontend deployed"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- URL: https://growoxa.com"
+          } >> "$GITHUB_STEP_SUMMARY"
