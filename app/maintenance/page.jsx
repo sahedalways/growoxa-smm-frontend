@@ -248,7 +248,9 @@ export default async function MaintenancePage() {
                     <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor"
                       strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
                       aria-hidden="true">
-                      <path d="M1.8 4.1a1.3 1.3 0 0 1 1.3-1.3h2.2c.6 0 1.1.4 1.2 1l.4 2c.1.5-.1 1-.5 1.3l-1 1a10 10 0 0 0 4.5 4.5l1-1c.3-.4.8-.6 1.3-.5l2 .4c.6.1 1 .6 1 1.2v2.2a1.3 1.3 0 0 1-1.3 1.3h-.6A10.9 10.9 0 0 1 2.4 4.7a1.3 1.3 0 0 1 0-.6Z" />
+                      {/* An envelope, not a handset. */}
+                      <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9Z" />
+                      <path d="m3.6 7.4 8.4 5.9 8.4-5.9" />
                     </svg>
                     Email us
                   </a>

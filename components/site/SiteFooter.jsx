@@ -238,10 +238,9 @@ export function SiteFooter({ active = null }) {
                     fill="currentColor"
                     aria-hidden="true"
                   >
-                    <path
-                      d="M1.8 4.1a1.3 1.3 0 0 1 1.3-1.3h2.2c.6 0 1.1.4 1.2 1l.4 2c.1.5-.1 1-.5 1.3l-1 1a10 10 0 0 0 4.5 4.5l1-1c.3-.4.8-.6 1.3-.5l2 .4c.6.1 1 .6 1 1.2v2.2a1.3 1.3 0 0 1-1.3 1.3h-.6A10.9 10.9 0 0 1 2.4 4.7a1.3 1.3 0 0 1 0-.6Z"
-                      fill="currentColor"
-                    />
+                    {/* An envelope, not a handset: this row is the email
+                        address, and the row above it is the phone number. */}
+                    <path d="M2.67 3.33h10.66c.74 0 1.34.6 1.34 1.34v6.66c0 .74-.6 1.34-1.34 1.34H2.67c-.74 0-1.34-.6-1.34-1.34V4.67c0-.74.6-1.34 1.34-1.34Zm-.67 2.1L8 8.67l6-4.24V4.67L8 7.87 2 4.67v.76Z" />
                   </svg>
                   <a
                     className="transition hover:text-white"
