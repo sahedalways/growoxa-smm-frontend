@@ -27,6 +27,12 @@ concurrency:
   group: deploy-frontend
   cancel-in-progress: false
 
+env:
+  APP_PATH: ${{ secrets.DEPLOY_PATH }}
+  DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+  DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+  DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+
 jobs:
   deploy:
     name: Build and ship
@@ -77,23 +83,29 @@ jobs:
         env:
           DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
           DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
           DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
           DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
         run: |
           set -euo pipefail
           mkdir -p ~/.ssh
           ssh-keyscan -p "$DEPLOY_PORT" "$DEPLOY_HOST" 2>/dev/null >> ~/.ssh/known_hosts
+          if [ -n "${DEPLOY_KEY:-}" ]; then
+            printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+            chmod 600 ~/.ssh/id_ed25519
+          fi
           {
             echo "Host deploy-target"
             echo "  HostName $DEPLOY_HOST"
             echo "  Port $DEPLOY_PORT"
             echo "  User $DEPLOY_USER"
             echo "  StrictHostKeyChecking yes"
+            if [ -n "${DEPLOY_KEY:-}" ]; then
+              echo "  IdentityFile ~/.ssh/id_ed25519"
+            fi
             echo "  PasswordAuthentication yes"
           } > ~/.ssh/config
           chmod 600 ~/.ssh/config ~/.ssh/known_hosts
-          # The password is handed to sshpass through a helper script so it
-          # never appears in argv, the step's rendered log, or the audit trail.
           printf '#!/bin/sh\nprintf %%s "$DEPLOY_PASSWORD"\n' > ~/.ssh/askpass
           chmod 700 ~/.ssh/askpass
 
@@ -103,7 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
-          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          SSH="ssh -o StrictHostKeyChecking=yes -p \"$DEPLOY_PORT\" \"$DEPLOY_USER@$DEPLOY_HOST\""
           # Keep the previous working bundle so a bad push can be reverted
           # without a rebuild. Two generations back is pruned; the current
           # release is never touched.
@@ -123,7 +135,7 @@ jobs:
           export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
           rsync -az \
             --itemize-changes --stats \
-            -e "ssh -o StrictHostKeyChecking=yes" \
+            -e "ssh -o StrictHostKeyChecking=yes -p $DEPLOY_PORT" \
             .next/standalone/ "$DEPLOY_USER@$DEPLOY_HOST:$APP_PATH/.current/" \
             | tail -20
 
@@ -133,7 +145,7 @@ jobs:
         run: |
           set -euo pipefail
           export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
-          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          SSH="ssh -o StrictHostKeyChecking=yes -p \"$DEPLOY_PORT\" \"$DEPLOY_USER@$DEPLOY_HOST\""
           # Publish by renaming rather than overwriting in place, so a request
           # arriving mid-deploy sees either the old tree or the new one — never
           # a half-written one.
@@ -150,14 +162,14 @@ jobs:
         run: |
           set -euo pipefail
           export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
-          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          SSH="ssh -o StrictHostKeyChecking=yes -p \"$DEPLOY_PORT\" \"$DEPLOY_USER@$DEPLOY_HOST\""
           # .env sits beside the bundle, outside .current, so it is preserved
           # across deploys. Values come from secrets only — never the repo.
           if ! $SSH "test -f $APP_PATH/.env"; then
             printf 'API_URL=%s\nCOOKIE_SECURE=%s\nNODE_ENV=production\nPORT=3000\nHOSTNAME=127.0.0.1\n' \
               "${API_URL:-https://admin.growoxa.com}" \
               "${COOKIE_SECURE:-true}" > /tmp/gx-front.env
-            scp -o StrictHostKeyChecking=yes /tmp/gx-front.env "$DEPLOY_USER@$DEPLOY_HOST:$APP_PATH/.env"
+            scp -o StrictHostKeyChecking=yes -P "$DEPLOY_PORT" /tmp/gx-front.env "$DEPLOY_USER@$DEPLOY_HOST:$APP_PATH/.env"
             rm -f /tmp/gx-front.env
             echo "wrote frontend .env"
           else
@@ -172,7 +184,7 @@ jobs:
         run: |
           set -euo pipefail
           export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
-          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          SSH="ssh -o StrictHostKeyChecking=yes -p \"$DEPLOY_PORT\" \"$DEPLOY_USER@$DEPLOY_HOST\""
           if [ -n "${DEPLOY_RESTART_CMD:-}" ]; then
             echo "running: $DEPLOY_RESTART_CMD"
             $SSH "cd $APP_PATH && $DEPLOY_RESTART_CMD"
@@ -187,7 +199,7 @@ jobs:
         run: |
           set -euo pipefail
           export SSH_ASKPASS=~/.ssh/askpass SSH_ASKPASS_REQUIRE=force DISPLAY=:0
-          SSH="ssh -o StrictHostKeyChecking=yes $DEPLOY_USER@$DEPLOY_HOST"
+          SSH="ssh -o StrictHostKeyChecking=yes -p \"$DEPLOY_PORT\" \"$DEPLOY_USER@$DEPLOY_HOST\""
 
           # The bundle must actually be serving, not merely present.
           sleep 5
