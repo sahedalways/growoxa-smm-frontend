@@ -14,9 +14,9 @@
     "test:dependency-patches": "node --test tests/dependency-patches.test.mjs"
   },
   "devDependencies": {
-    "braces": "file:vendor/braces",
     "@playwright/test": "^1.64.0",
     "@sparticuz/chromium": "^153.0.0",
+    "braces": "file:vendor/braces",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.0",
     "pixelmatch": "^8.0.0",
@@ -25,7 +25,7 @@
     "tailwindcss": "3.4.17"
   },
   "dependencies": {
-    "next": "^16.4.0",
+    "next": "16.4.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

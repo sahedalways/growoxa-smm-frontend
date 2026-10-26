@@ -1,6 +1,9 @@
 name: Deploy frontend
 
-# Pushing to main on the frontend repo ships the Next.js site to growoxa.com.
+# Manual fallback only. growoxa.com is now served by Vercel (project
+# `growoxa-frontend`, connected to sahedalways/growoxa-smm-frontend), so a push
+# no longer triggers this workflow. Run it by hand from the Actions tab if the
+# Hostinger deployment ever needs to be refreshed.
 #
 # Required repository secrets:
 #   DEPLOY_HOST        e.g. 93.127.208.135
@@ -20,8 +23,6 @@ name: Deploy frontend
 # transferred.
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 concurrency:
