@@ -80,7 +80,7 @@ The comparison checks dimensions and pixel differences with reduced motion and a
 - `middleware.js` — redirects signed-out visitors away from `/dashboard/**` and signed-in visitors away from `/login/` and `/register/`.
 - `lib/bff.js`, `lib/server-api.js`, `lib/client-api.js` — cookie/origin helpers, the server-side Laravel client (with pagination URLs rewritten so the backend origin never reaches the browser), and the browser-side fetch/error helpers.
 
-Point the BFF at a running backend with `API_URL` in `.env.local` (see `.env.example`). Keep `COOKIE_SECURE=true` outside local development. Marketing forms (newsletter, contact) and the forgot-password page remain demos — the backend exposes no newsletter, contact or password-reset API yet.
+Point the BFF at a running backend with `API_URL` in `.env.local` and set `PUBLIC_API_URL` to the customer-facing site origin (for example `https://growoxa.com`). That keeps the browser docs on the public URL while the server still reaches the private admin backend. Keep `COOKIE_SECURE=true` outside local development. Marketing forms (newsletter, contact) and the forgot-password page remain demos — the backend exposes no newsletter, contact or password-reset API yet.
 
 ## Existing demo limitations
 

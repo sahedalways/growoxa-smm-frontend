@@ -5,7 +5,7 @@ import Image from "next/image";
 import { BrandLogoLink } from "../../components/site/BrandLogo";
 import { SiteFooter } from "../../components/site/SiteFooter";
 import { SupportButton } from "../../components/site/SupportButton";
-import { API_URL } from "../../lib/server-api";
+import { PUBLIC_API_URL } from "../../lib/server-api";
 export const metadata = {
   title: "API | Growoxa: Connect your panel, site or tools",
   description:
@@ -415,7 +415,7 @@ export default async function Page() {
                             API URL
                           </td>
                           <td className="px-4 py-3 font-mono text-mint text-xs md:text-sm select-all">
-                            {process.env.API_URL || "http://127.0.0.1:8000"}/api/v2
+                            {PUBLIC_API_URL}/api/v2
                           </td>
                         </tr>
                         <tr className="hover:bg-white/[0.02] transition-colors">
@@ -1224,7 +1224,7 @@ export default async function Page() {
       <script
         dangerouslySetInnerHTML={{
           __html: `window.GROWOXA_SITE=${JSON.stringify({
-            apiBaseUrl: `${API_URL}/api`,
+            apiBaseUrl: `${PUBLIC_API_URL}/api`,
           })};`,
         }}
       />

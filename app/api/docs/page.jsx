@@ -4,7 +4,7 @@ import PageScripts from "../../../components/PageScripts";
 import { BrandLogoLink } from "../../../components/site/BrandLogo";
 import { SiteFooter } from "../../../components/site/SiteFooter";
 import { SupportButton } from "../../../components/site/SupportButton";
-import { API_URL } from "../../../lib/server-api";
+import { PUBLIC_API_URL } from "../../../lib/server-api";
 import {
   API_ACTIONS,
   API_ERRORS,
@@ -35,7 +35,7 @@ export const metadata = {
 /* The endpoint every call goes to. The backend also answers on `/api` and
  * `/api/v1`; `/api/v2` is the address to write down, so a future breaking
  * change has a version to live under. */
-const BASE_URL = `${API_URL}/api/v2`;
+const BASE_URL = `${PUBLIC_API_URL}/api/v2`;
 
 const TOC = [
   { id: "quickstart", label: "Getting started" },
