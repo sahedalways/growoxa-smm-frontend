@@ -16,6 +16,8 @@ import {
   codeExamples,
 } from "../../../lib/apiDocs";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "API documentation | Growoxa",
   description:
