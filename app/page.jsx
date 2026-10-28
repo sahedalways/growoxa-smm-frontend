@@ -233,7 +233,7 @@ export default function Page() {
               <div className="relative z-10 max-w-[620px]">
                 <div
                   data-intro-order={1}
-                  className="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-slate-200 shadow-[0_4px_24px_rgba(0,0,0,.16)]"
+                  className="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-mint"
                 >
                   <span className="hero-badge-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" focusable="false">
@@ -297,7 +297,7 @@ export default function Page() {
                 >
                   The best &amp; most affordable{" "}
                   <span className="bg-gradient-to-r from-lime to-mint bg-clip-text text-transparent">
-                    SMM panel.
+                    SMM panel
                   </span>
                 </h1>
                 <p
@@ -442,7 +442,7 @@ export default function Page() {
                         y={10}
                         width="2.6"
                         height="4.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                       />
                       <rect
@@ -451,7 +451,7 @@ export default function Page() {
                         y="7.5"
                         width="2.6"
                         height={7}
-                        rx="0.9"
+                        rx=".9"
                         fill="#47dfa0"
                       />
                       <rect
@@ -460,7 +460,7 @@ export default function Page() {
                         y={5}
                         width="2.6"
                         height="9.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                         opacity=".7"
                       />
@@ -635,7 +635,7 @@ export default function Page() {
                         y={10}
                         width="2.6"
                         height="4.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                       />
                       <rect
@@ -644,7 +644,7 @@ export default function Page() {
                         y="7.5"
                         width="2.6"
                         height={7}
-                        rx="0.9"
+                        rx=".9"
                         fill="#47dfa0"
                       />
                       <rect
@@ -653,7 +653,7 @@ export default function Page() {
                         y={5}
                         width="2.6"
                         height="9.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                         opacity=".7"
                       />
@@ -757,7 +757,7 @@ export default function Page() {
                       y={10}
                       width="2.6"
                       height="4.5"
-                      rx="0.9"
+                      rx=".9"
                       fill="#bdff4a"
                     />
                     <rect
@@ -766,7 +766,7 @@ export default function Page() {
                       y="7.5"
                       width="2.6"
                       height={7}
-                      rx="0.9"
+                      rx=".9"
                       fill="#47dfa0"
                     />
                     <rect
@@ -775,7 +775,7 @@ export default function Page() {
                       y={5}
                       width="2.6"
                       height="9.5"
-                      rx="0.9"
+                      rx=".9"
                       fill="#bdff4a"
                       opacity=".7"
                     />
@@ -1073,7 +1073,7 @@ export default function Page() {
                       y={10}
                       width="2.6"
                       height="4.5"
-                      rx="0.9"
+                      rx=".9"
                       fill="#bdff4a"
                     />
                     <rect
@@ -1082,7 +1082,7 @@ export default function Page() {
                       y="7.5"
                       width="2.6"
                       height={7}
-                      rx="0.9"
+                      rx=".9"
                       fill="#47dfa0"
                     />
                     <rect
@@ -1091,7 +1091,7 @@ export default function Page() {
                       y={5}
                       width="2.6"
                       height="9.5"
-                      rx="0.9"
+                      rx=".9"
                       fill="#bdff4a"
                       opacity=".7"
                     />
@@ -1331,7 +1331,7 @@ export default function Page() {
                         y={10}
                         width="2.6"
                         height="4.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                       />
                       <rect
@@ -1340,7 +1340,7 @@ export default function Page() {
                         y="7.5"
                         width="2.6"
                         height={7}
-                        rx="0.9"
+                        rx=".9"
                         fill="#47dfa0"
                       />
                       <rect
@@ -1349,7 +1349,7 @@ export default function Page() {
                         y={5}
                         width="2.6"
                         height="9.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                         opacity=".7"
                       />
@@ -1580,7 +1580,7 @@ export default function Page() {
                         y={10}
                         width="2.6"
                         height="4.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                       />
                       <rect
@@ -1589,7 +1589,7 @@ export default function Page() {
                         y="7.5"
                         width="2.6"
                         height={7}
-                        rx="0.9"
+                        rx=".9"
                         fill="#47dfa0"
                       />
                       <rect
@@ -1598,7 +1598,7 @@ export default function Page() {
                         y={5}
                         width="2.6"
                         height="9.5"
-                        rx="0.9"
+                        rx=".9"
                         fill="#bdff4a"
                         opacity=".7"
                       />
