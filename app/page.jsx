@@ -295,7 +295,7 @@ export default function Page() {
                   data-intro-order={2}
                   className="hero-intro-item max-w-[650px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.25rem]"
                 >
-                  The best &amp; most ..............{" "}
+                  The best &amp; most affordable{" "}
                   <span className="bg-gradient-to-r from-lime to-mint bg-clip-text text-transparent">
                     SMM panel
                   </span>
