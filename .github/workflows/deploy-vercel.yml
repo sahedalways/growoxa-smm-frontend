@@ -1,0 +1,89 @@
+name: Verify Vercel deploy
+
+# Deploys are handled by Vercel's Git integration: every push to main builds
+# and promotes a production deployment for growoxa-frontend, so there is no
+# `vercel deploy` here and no VERCEL_TOKEN secret to keep in sync.
+#
+# What this workflow does is confirm the rollout actually landed: it polls the
+# live /api/version endpoint until the site reports the pushed commit, then
+# smoke-tests the public pages. If Vercel's build fails or the deployment is
+# blocked, this run goes red and the commit is visibly not live.
+#
+# Manual runs (workflow_dispatch) verify whatever commit is at the head of the
+# selected branch.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-vercel-production
+  cancel-in-progress: true
+
+env:
+  SITE_URL: https://growoxa.com
+  # A cold Next.js build on Vercel can take a few minutes; give it room.
+  TIMEOUT_SECONDS: 900
+  POLL_INTERVAL_SECONDS: 15
+
+jobs:
+  verify:
+    name: Wait for production to serve this commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Wait for the live commit to match this push
+        run: |
+          set -uo pipefail
+          deadline=$(( SECONDS + TIMEOUT_SECONDS ))
+          live=""
+
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            body=$(curl -fsSL --max-time 20 \
+              -H 'cache-control: no-cache' \
+              "$SITE_URL/api/version/?t=$(date +%s)" 2>/dev/null || true)
+            live=$(printf '%s' "$body" | jq -r '.commit // empty' 2>/dev/null || true)
+
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "::notice::Vercel is serving commit $GITHUB_SHA"
+              printf '%s' "$body" | jq .
+              exit 0
+            fi
+
+            echo "waiting for $GITHUB_SHA (live: ${live:-unknown})"
+            sleep "$POLL_INTERVAL_SECONDS"
+          done
+
+          echo "::error::Timed out after ${TIMEOUT_SECONDS}s — Vercel is still serving '${live:-unknown}', not $GITHUB_SHA. Check the deployment status in the Vercel dashboard."
+          exit 1
+
+      - name: Smoke test the public site
+        run: |
+          set -uo pipefail
+          failed=0
+
+          for path in / /login/ /api/version/; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 30 "$SITE_URL$path" || echo 000)
+            echo "$SITE_URL$path -> $code"
+            [ "$code" = "200" ] || failed=1
+          done
+
+          [ "$failed" = "0" ] || { echo "::error::One or more production routes did not return 200."; exit 1; }
+
+      - name: Report
+        run: |
+          {
+            echo "### Production is serving \`${GITHUB_SHA:0:7}\`"
+            echo ""
+            echo "| Check | Result |"
+            echo "| --- | --- |"
+            echo "| Live commit | \`$GITHUB_SHA\` |"
+            echo "| Site | $SITE_URL |"
+            echo "| Verified | $(date -u +'%Y-%m-%d %H:%M:%S UTC') |"
+          } >> "$GITHUB_STEP_SUMMARY"
