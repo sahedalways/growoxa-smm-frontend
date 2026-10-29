@@ -107,7 +107,7 @@ export default async function Page({ searchParams }) {
                       </svg>
                     </span>
                     <span className="h-px w-8 bg-mint/40" />
-                    WELCOME TO GROWOXA..
+                    WELCOME TO GROWOXA
                   </p>
                   <h1
                     id="register-title"
