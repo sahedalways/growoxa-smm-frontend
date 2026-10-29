@@ -486,9 +486,9 @@ export default function Page() {
                   Why choose us
                 </p>
                 <h2 className="section-title">
-                  <span className="block">Built for growth.</span>
+                  <span className="block">Built for growth</span>
                   <span className="feature-heading-accent block text-mint">
-                    Designed for ease.
+                    Designed for ease
                   </span>
                 </h2>
                 <p className="section-copy">
