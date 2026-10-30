@@ -232,7 +232,7 @@ export default function Page() {
                   id="reset-title"
                   className="max-w-xl text-3xl font-semibold leading-[1.12] tracking-[-.05em] text-white sm:text-4xl lg:text-[3.3rem]"
                 >
-                  Reset your <span className="text-lime">password.</span>
+                  Reset your <span className="text-lime">password</span>
                 </h1>
 
                 <div className="pg-demo-notice mt-6" role="note">

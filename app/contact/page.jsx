@@ -376,7 +376,7 @@ export default async function Page() {
               </p>
               <h2 id="contact-options-title" className="section-title">
                 A few ways to reach{" "}
-                <span className="text-lime">the right person.</span>
+                <span className="text-lime">the right person</span>
               </h2>
               <p className="section-copy">
                 Choose the path that fits your question. We’ll help you find the
@@ -548,7 +548,7 @@ export default async function Page() {
                     id="contact-form-title"
                     className="section-title text-3xl sm:text-4xl"
                   >
-                    Tell us how we can <span className="text-lime">help.</span>
+                    Tell us how we can <span className="text-lime">help</span>
                   </h2>
                   <p className="mt-3 mb-3 max-w-xl text-sm leading-7 text-muted">
                     Share a few details and we’ll point you in the right

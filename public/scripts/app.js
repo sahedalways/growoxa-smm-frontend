@@ -66,10 +66,20 @@ function initNav(reduceMotion) {
   };
 
   if (menuToggle && mobileMenu) {
+    // Ensure the menu starts closed on every route load (Next.js reuses the
+    // document between client navigations, so leftover open state would
+    // otherwise persist across pages).
+    setMenuOpen(false);
+
+    const menuClose = document.querySelector('#menu-close');
+    const mobileOverlay = document.querySelector('#mobile-overlay');
+
     menuToggle.addEventListener('click', () => {
       setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
     });
     mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+    if (menuClose) menuClose.addEventListener('click', () => setMenuOpen(false));
+    if (mobileOverlay) mobileOverlay.addEventListener('click', () => setMenuOpen(false));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !mobileMenu.hidden) {
         setMenuOpen(false);

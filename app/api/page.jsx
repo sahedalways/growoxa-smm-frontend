@@ -346,31 +346,6 @@ export default async function Page() {
                     </svg>
                   </Link>
                 </div>
-                <div
-                  data-intro-order={5}
-                  className="hero-intro-item mt-7 max-w-full overflow-x-auto rounded-xl border border-white/[0.08] bg-[#0b1711]/90 px-4 py-3 shadow-[0_18px_48px_rgba(0,0,0,.34)]"
-                >
-                  <code className="flex items-center gap-2 whitespace-nowrap font-mono text-xs text-slate-200">
-                    <span className="syntax-method">POST</span>
-                    <span className="doc-inline-code">/api/v2</span>
-                    <span className="text-muted" aria-hidden="true">
-                      ·
-                    </span>
-                    <span className="doc-inline-code">action=add</span>
-                    <span className="text-muted" aria-hidden="true">
-                      ·
-                    </span>
-                    <span className="doc-inline-code">key=YOUR_API_KEY</span>
-                  </code>
-                </div>
-                <p
-                  data-intro-order={6}
-                  className="hero-intro-item mt-5 text-[11px] leading-5 text-muted"
-                >
-                  Every example on this page uses{" "}
-                  <code className="doc-inline-code">YOUR_API_KEY</code> or an
-                  environment variable. Sample responses are illustrative only.
-                </p>
               </div>
             </div>
           </section>
@@ -1005,7 +980,7 @@ export default async function Page() {
                 </p>
                 <h2 className="section-title">
                   Built for the people{" "}
-                  <span className="text-lime">who build.</span>
+                  <span className="text-lime">who build</span>
                 </h2>
                 <p className="section-copy">
                   Whether you resell services, run client campaigns or write the
@@ -1087,7 +1062,7 @@ export default async function Page() {
                 <h2 className="section-title">
                   API questions?
                   <br />
-                  <span className="text-lime">We&apos;ve got answers.</span>
+                  <span className="text-lime">We&apos;ve got answers</span>
                 </h2>
                 <p className="section-copy">
                   Short answers about keys, limits, duplicates and testing.

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="acctGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bdff4a" />
+      <stop offset="100%" stop-color="#7aa92e" />
+    </linearGradient>
+    <linearGradient id="acctGradDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cc93d" />
+      <stop offset="100%" stop-color="#5c7a23" />
+    </linearGradient>
+    <filter id="acctShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" />
+      <feOffset dx="0" dy="2" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.35" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#acctShadow)">
+    <!-- Outer badge ring (3D bevel) -->
+    <circle cx="12" cy="12" r="10" fill="#0e1c15" stroke="rgba(189,255,74,.25)" stroke-width="1.5" />
+    <path d="M12 2A10 10 0 1 0 12 22A10 10 0 0 0 12 2Z" fill="url(#acctGrad)" />
+    <path d="M12 2A10 10 0 0 1 22 12A10 10 0 0 1 12 22A10 10 0 0 1 2 12A10 10 0 0 1 12 2Z" fill="url(#acctGradDark)" fill-opacity="0" />
+  </g>
+
+  <!-- User silhouette: head -->
+  <circle cx="12" cy="8" r="4" fill="url(#acctGrad)" filter="url(#acctShadow)" />
+  <circle cx="12" cy="8" r="4" fill="url(#acctGradDark)" fill-opacity="0" />
+  <!-- User silhouette: body/shoulders -->
+  <path d="M8 12A4 4 0 0 1 12 8V8A4 4 0 0 1 16 12H8Z" fill="url(#acctGrad)" filter="url(#acctShadow)" />
+  <path d="M8 12A4 4 0 0 1 12 8V8A4 4 0 0 1 16 12H8Z" fill="url(#acctGradDark)" fill-opacity="0" />
+
+  <!-- Inner ring highlight (3D depth) -->
+  <circle cx="12" cy="12" r="8.5" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="1" />
+</svg>

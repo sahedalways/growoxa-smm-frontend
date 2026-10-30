@@ -488,7 +488,7 @@ export default function Page() {
                 KEEP READING
               </p>
               <h2 id="related-title" className="section-title">
-                Related <span className="text-lime">articles.</span>
+                Related <span className="text-lime">articles</span>
               </h2>
             </div>
             <div

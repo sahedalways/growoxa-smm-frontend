@@ -97,7 +97,7 @@ export default function Page() {
                 id="not-found-title"
                 className="mx-auto max-w-2xl text-4xl font-semibold leading-tight tracking-[-.05em] sm:text-5xl"
               >
-                This page went <span className="text-lime">off the grid.</span>
+                This page went <span className="text-lime">off the grid</span>
               </h1>
               <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-muted">
                 The link may be old, or the article may have moved. Let's get

@@ -341,7 +341,7 @@ export default async function Page({ searchParams }) {
                   Explore by platform and service type
                 </p>
                 <h2 id="catalog-list-title" className="section-title">
-                  Browse the <span className="text-lime">catalog.</span>
+                  Browse the <span className="text-lime">catalog</span>
                 </h2>
                 <p className="section-copy">
                   Narrow the list with filters, search by name or ID, and sort
@@ -352,18 +352,6 @@ export default async function Page({ searchParams }) {
               <span className="catalog-page-count">
                 {serviceCatalog.length} example listings
               </span>
-            </div>
-
-            <div className="catalog-sample-banner mt-8" role="note">
-              <span className="catalog-sample-icon" aria-hidden="true">
-                i
-              </span>
-              <p>
-                <strong>Sample catalog — not live pricing.</strong> Names and
-                USD rates come from this site’s illustrative demo data. Minimum
-                and maximum order sizes, delivery estimates, availability, and
-                provider ordering are not connected.
-              </p>
             </div>
 
             <div className="mt-8">
@@ -425,11 +413,7 @@ export default async function Page({ searchParams }) {
                 </Link>
               </div>
             </div>
-            <p className="mt-5 border-t border-white/[0.07] pt-4 text-[11px] leading-5 text-slate-500">
-              Growoxa is a concept site. This catalog contains illustrative
-              examples only; replace sample prices and service details with
-              verified provider data before launch.
-            </p>
+
           </div>
         </footer>
       </div>

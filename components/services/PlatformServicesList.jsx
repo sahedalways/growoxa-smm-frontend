@@ -152,7 +152,7 @@ export default function PlatformServicesList({ platformSlug }) {
     return (
       <section className="site-container section-space">
         <div className="platform-detail-unavailable">
-          <h1 className="section-title">Choose a platform to explore.</h1>
+          <h1 className="section-title">Choose a platform to explore</h1>
           <p className="section-copy">
             Pick a platform from the directory to see its services.
           </p>

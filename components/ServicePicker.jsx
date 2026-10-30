@@ -245,10 +245,13 @@ export default function ServicePicker() {
   const [active, setActive] = useState(null);
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [platformsError, setPlatformsError] = useState(null);
   const [panelLoading, setPanelLoading] = useState(false);
+  const [servicesError, setServicesError] = useState(null);
 
-  /* The platform list comes straight from the catalogue. */
-  useEffect(() => {
+  const loadPlatforms = useCallback(() => {
+    setLoading(true);
+    setPlatformsError(null);
     let cancelled = false;
 
     fetch(`/api/service-platforms?limit=${PLATFORM_LIMIT}`, {
@@ -259,13 +262,14 @@ export default function ServicePicker() {
         return res.json();
       })
       .then((json) => {
-        const rows = Array.isArray(json?.data) ? json.data : [];
         if (cancelled) return;
+        const rows = Array.isArray(json?.data) ? json.data : [];
         setPlatforms(rows);
         setActive(rows[0]?.key ?? null);
       })
       .catch((error) => {
         console.error("Failed to fetch platforms:", error);
+        if (!cancelled) setPlatformsError(error.message);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -274,11 +278,24 @@ export default function ServicePicker() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [PLATFORM_LIMIT]);
+
+  /* The platform list comes straight from the catalogue. */
+  useEffect(() => {
+    return loadPlatforms();
+  }, [loadPlatforms]);
 
   /* The panel lists a few real services of the platform on show. */
   useEffect(() => {
-    if (!active) return undefined;
+    if (!active) {
+      setServices([]);
+      setServicesError(null);
+      setPanelLoading(false);
+      return undefined;
+    }
+
+    setPanelLoading(true);
+    setServicesError(null);
 
     let cancelled = false;
 
@@ -290,8 +307,6 @@ export default function ServicePicker() {
       // alphabetical head of the catalogue is mostly filler.
       sort: "newest",
     });
-
-    Promise.resolve().then(() => setPanelLoading(true));
 
     fetch(`/api/services?${query.toString()}`, { cache: "no-store" })
       .then((res) => {
@@ -321,6 +336,7 @@ export default function ServicePicker() {
       })
       .catch((error) => {
         console.error("Failed to fetch services:", error);
+        if (!cancelled) setServicesError(error.message);
         if (!cancelled) setServices([]);
       })
       .finally(() => {
@@ -387,17 +403,37 @@ export default function ServicePicker() {
         </div>
       </div>
 
+      {platformsError && (
+        <div
+          className="mt-3 mb-4 rounded-xl border border-red/50 bg-red/[0.08] p-3 text-sm text-red"
+          role="alert"
+        >
+          Couldn&apos;t load platforms: {platformsError}.{" "}
+          <button
+            type="button"
+            onClick={loadPlatforms}
+            className="ml-2 underline underline-offset-4 font-semibold text-lime hover:text-mint"
+          >
+            Try again
+          </button>
+        </div>
+      )}
+
       <div
         className="service-picker-tabs"
         role="tablist"
         aria-label="Choose a platform"
         aria-orientation="horizontal"
       >
-        {loading
+        {platformsError || loading
           ? Array.from({ length: 6 }).map((_, i) => (
               <span key={i} className="service-picker-tab is-loading" />
             ))
-          : platforms.map((platform) => {
+          : platforms.length === 0
+            ? <span className="service-picker-tab text-xs text-muted">
+                No platforms available
+              </span>
+            : platforms.map((platform) => {
               const key = platform.key;
               const mark = MARKS[key];
               const selected = key === active;
@@ -476,7 +512,13 @@ export default function ServicePicker() {
                   id="service-picker-title"
                   className="text-2xl font-semibold tracking-tight text-white"
                 >
-                  {spotlight ? `${spotlight.name} services` : "Loading services"}
+                  {platformsError
+                    ? "Platforms unavailable"
+                    : spotlight
+                      ? `${spotlight.name} services`
+                      : loading
+                        ? "Loading services"
+                        : "No platforms available"}
                 </h3>
                 <p
                   id="service-picker-copy"
@@ -488,21 +530,31 @@ export default function ServicePicker() {
             </div>
 
             <ul className="service-panel-prices" id="service-picker-prices">
-              {panelLoading
+              {servicesError ? (
+                <li className="service-panel-price">
+                  <p className="text-sm text-muted">
+                    Couldn&apos;t load services: {servicesError}
+                  </p>
+                </li>
+              ) : panelLoading
                 ? Array.from({ length: SPOTLIGHT_SERVICES }).map((_, i) => (
                     <li key={i} className="service-panel-price is-loading" />
                   ))
-                : services.map((service) => (
-                    <li key={service.id} className="service-panel-price">
-                      <span className="service-panel-price-label">
-                        {serviceLabel(service.name)}
-                      </span>
-                      <span className="service-panel-price-value">
-                        {formatRate(service.rate)}
-                        <span className="service-panel-price-unit">/1k</span>
-                      </span>
+                : services.length === 0
+                  ? <li className="service-panel-price">
+                      <p className="text-sm text-muted">No services available</p>
                     </li>
-                  ))}
+                  : services.map((service) => (
+                      <li key={service.id} className="service-panel-price">
+                        <span className="service-panel-price-label">
+                          {serviceLabel(service.name)}
+                        </span>
+                        <span className="service-panel-price-value">
+                          {formatRate(service.rate)}
+                          <span className="service-panel-price-unit">/1k</span>
+                        </span>
+                      </li>
+                    ))}
             </ul>
 
             <Link

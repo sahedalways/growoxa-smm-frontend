@@ -411,7 +411,7 @@ export default function Page() {
                 Browse Services
               </p>
               <h2 id="catalog-title" className="section-title">
-                Choose a <span className="text-lime">platform.</span>
+                Choose a <span className="text-lime">platform</span>
               </h2>
               <p className="section-copy">
                 Every service we offer, grouped by the platform it belongs to.

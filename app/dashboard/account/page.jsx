@@ -272,7 +272,7 @@ export default function AccountPage() {
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">Account</p>
-          <h1 className="dash-title">Your account.</h1>
+          <h1 className="dash-title">Your account</h1>
           <p className="dash-subtitle">
             Your name, your password and the API keys that let your own tools
             order from Growoxa.

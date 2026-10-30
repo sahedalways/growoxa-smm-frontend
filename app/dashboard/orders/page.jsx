@@ -101,7 +101,7 @@ export default function OrdersPage() {
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">Orders</p>
-          <h1 className="dash-title">Order history.</h1>
+          <h1 className="dash-title">Order history</h1>
         </div>
         <button type="button" className="btn-secondary" onClick={load} disabled={state.loading}>
           <RefreshIcon className={`h-4 w-4${state.loading ? " animate-spin" : ""}`} /> Refresh

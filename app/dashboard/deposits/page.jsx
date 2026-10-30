@@ -123,7 +123,7 @@ export default function DepositsPage() {
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">Wallet</p>
-          <h1 className="dash-title">Deposit requests.</h1>
+          <h1 className="dash-title">Deposit requests</h1>
         </div>
         <button type="button" className="btn-secondary" onClick={load} disabled={state.loading}>
           <RefreshIcon className={`h-4 w-4${state.loading ? " animate-spin" : ""}`} /> Refresh

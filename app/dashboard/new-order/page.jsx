@@ -278,7 +278,7 @@ export default function NewOrderPage() {
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">New order</p>
-          <h1 className="dash-title">Start a campaign.</h1>
+          <h1 className="dash-title">Start a campaign</h1>
         </div>
       </header>
 

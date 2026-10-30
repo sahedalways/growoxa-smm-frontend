@@ -1,5 +1,6 @@
 import PageScripts from "../../../components/PageScripts";
 import Link from "next/link";
+import Image from "next/image";
 import PlatformServicesList from "../../../components/services/PlatformServicesList";
 import { platformName, findPlatform } from "../../../lib/platforms";
 
@@ -193,90 +194,80 @@ export default async function Page({ searchParams }) {
           <section
             id="platform-detail-signup"
             className="section-divider site-container pb-16 sm:pb-20"
+            aria-labelledby="platform-cta-title"
             hidden={!platform}
           >
-            <div className="platform-detail-cta rounded-[24px] border border-mint/15 px-6 py-7 sm:px-9 sm:py-9">
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="eyebrow-line mb-3">
-                    <span className="eyebrow-anim" aria-hidden="true">
-                      <svg viewBox="0 0 18 18" fill="none">
-                        <path
-                          d="M2 15.5h14"
-                          stroke="#47dfa0"
-                          strokeWidth={1}
-                          strokeLinecap="round"
-                          opacity=".5"
-                        />
-                        <rect
-                          className="hero-badge-bar hero-badge-bar-one"
-                          x={3}
-                          y={10}
-                          width="2.6"
-                          height="4.5"
-                          rx="0.9"
-                          fill="#bdff4a"
-                        />
-                        <rect
-                          className="hero-badge-bar hero-badge-bar-two"
-                          x="7.2"
-                          y="7.5"
-                          width="2.6"
-                          height={7}
-                          rx="0.9"
-                          fill="#47dfa0"
-                        />
-                        <rect
-                          className="hero-badge-bar hero-badge-bar-three"
-                          x="11.4"
-                          y={5}
-                          width="2.6"
-                          height="9.5"
-                          rx="0.9"
-                          fill="#bdff4a"
-                          opacity=".7"
-                        />
-                        <path
-                          className="hero-badge-trend"
-                          pathLength={30}
-                          d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5"
-                          stroke="#bdff4a"
-                          strokeWidth="1.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <circle
-                          className="hero-badge-signal"
-                          cx="13.3"
-                          cy="3.3"
-                          r="1.1"
-                          fill="#47dfa0"
-                        />
-                      </svg>
+            <div className="cta-surface relative overflow-hidden rounded-[28px] border border-mint/15 px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-12">
+              <div className="cta-layout relative z-10 grid gap-8 lg:grid-cols-[1.12fr_.88fr] lg:items-center lg:gap-10">
+                <div className="cta-copy">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.07] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-lime">
+                    <span className="h-1.5 w-1.5 rounded-full bg-lime" /> Make your next move
+                  </span>
+                  <h2
+                    id="platform-cta-title"
+                    className="cta-heading mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-4xl xl:text-5xl"
+                  >
+                    Ready to grow?
+                    <span className="cta-heading-accent block text-lime">
+                      {platform ? `Start with ${platform.name}.` : "Let's get started."}
                     </span>
-                    <span className="h-px w-8 bg-mint/40" />
-                    Ready to continue?
-                  </p>
-                  <h2 className="text-2xl font-semibold tracking-[-.04em] text-white sm:text-3xl">
-                    Explore your options in the panel.
                   </h2>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-                    Create an account to continue to the Growoxa panel and
-                    review current service information.
+                  <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
+                    {platform
+                      ? `Create your account to access real-time ${platform.name} services, transparent pricing, and instant dashboard tracking.`
+                      : "Create your account to continue to the Growoxa panel and review current service information."}
                   </p>
+                  <div className="cta-benefits mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-medium text-slate-200">
+                    <span className="inline-flex items-center gap-2">
+                      <span className="cta-benefit-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      Simple to get started
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="cta-benefit-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      Clear service details
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <span className="cta-benefit-check" aria-hidden="true">
+                        ✓
+                      </span>
+                      Track in one place
+                    </span>
+                  </div>
+                  <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                    <Link
+                      id="platform-detail-register"
+                      aria-label={
+                        platform
+                          ? `Create an account to explore ${platform.name} services`
+                          : undefined
+                      }
+                      href="/register/"
+                      className="btn-primary min-h-[52px] px-6"
+                    >
+                      Create your free account <span aria-hidden="true">↗</span>
+                    </Link>
+                    <Link
+                      href="/services/"
+                      className="btn-secondary min-h-[52px] px-6"
+                    >
+                      All platforms
+                    </Link>
+                  </div>
                 </div>
-                <Link
-                  id="platform-detail-register"
-                  aria-label={
-                    platform
-                      ? `Create an account to explore ${platform.name} services`
-                      : undefined
-                  }
-                  href="/register/"
-                  className="btn-primary min-h-12 shrink-0 px-5"
-                >
-                  Create an account <span aria-hidden="true">↗</span>
-                </Link>
+                <Image
+                  src="/assets/pulsegrow-cta-growth.png"
+                  width={1536}
+                  height={1024}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full"
+                  quality={90}
+                />
               </div>
             </div>
           </section>

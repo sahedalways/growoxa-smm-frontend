@@ -379,9 +379,9 @@ export default function Page() {
                 <span>01 / Our story</span>
               </p>
               <h2 id="story-title" className={styles.heading}>
-                A simple idea.
+                A simple idea
                 <br />
-                <span>A more considered experience.</span>
+                <span>A more considered experience</span>
               </h2>
               <div className={styles.storyCopy}>
                 {aboutContent.story.map((paragraph) => (
@@ -424,7 +424,7 @@ export default function Page() {
                   <span>02 / What guides us</span>
                 </p>
                 <h2 id="direction-title" className={styles.heading}>
-                  Two ideas. <span>One direction.</span>
+                  Two ideas <span>One direction</span>
                 </h2>
                 <p className={styles.directionCopy}>
                   Our mission shapes what we do today. Our vision gives us a
@@ -521,7 +521,7 @@ export default function Page() {
                   <span>03 / Our principles</span>
                 </p>
                 <h2 id="values-title" className={styles.heading}>
-                  What we choose <span>to stand for.</span>
+                  What we choose <span>to stand for</span>
                 </h2>
                 <p>
                   Not just words on a page. These are the principles we want

@@ -277,7 +277,7 @@ export default function Page() {
                   className="hero-intro-item max-w-[650px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.25rem]"
                 >
                   Ideas for your{" "}
-                  <span className="text-lime">next campaign.</span>
+                  <span className="text-lime">next campaign</span>
                 </h1>
                 <p
                   data-intro-order={3}
@@ -406,7 +406,7 @@ export default function Page() {
                   FEATURED ARTICLE
                 </p>
                 <h2 id="featured-title" className="section-title">
-                  Start with <span className="text-lime">this one.</span>
+                  Start with <span className="text-lime">this one</span>
                 </h2>
               </div>
               <article
@@ -545,7 +545,7 @@ export default function Page() {
                 BROWSE
               </p>
               <h2 id="articles-title" className="section-title">
-                All <span className="text-lime">articles.</span>
+                All <span className="text-lime">articles</span>
               </h2>
               <p className="section-copy">
                 Filter by topic or search by keyword — every guide stays short,

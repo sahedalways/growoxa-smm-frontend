@@ -252,7 +252,7 @@ export default function ApiDocsPage() {
                 <section id="quickstart" className="doc-section">
                   <header className="doc-section-head">
                     <p className="doc-section-eyebrow">Getting started</p>
-                    <h2 className="doc-section-title">Three steps to your first order.</h2>
+                    <h2 className="doc-section-title">Three steps to your first order</h2>
                   </header>
 
                   <div className="doc-prose">
@@ -302,7 +302,7 @@ export default function ApiDocsPage() {
                 <section id="authentication" className="doc-section">
                   <header className="doc-section-head">
                     <p className="doc-section-eyebrow">Authentication</p>
-                    <h2 className="doc-section-title">Three ways to send your key.</h2>
+                    <h2 className="doc-section-title">Three ways to send your key</h2>
                   </header>
 
                   <div className="doc-prose">

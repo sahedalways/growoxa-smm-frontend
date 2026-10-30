@@ -106,7 +106,7 @@ export default function TicketsPage() {
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">Support</p>
-          <h1 className="dash-title">Support tickets.</h1>
+          <h1 className="dash-title">Support tickets</h1>
           <p className="dash-subtitle">
             Ask us anything about an order, a payment or the panel. We reply
             here and by email.

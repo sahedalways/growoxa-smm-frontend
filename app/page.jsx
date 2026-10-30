@@ -696,7 +696,7 @@ export default function Page() {
                       />
                     </svg>
                   </span>{" "}
-                  your audience is.
+                  your audience is
                 </h2>
                 <p className="section-copy mt-5">
                   Choose a platform, compare options, and see the starting price
@@ -801,7 +801,7 @@ export default function Page() {
                 How it works
               </p>
               <h2 className="section-title">
-                Start with one <span className="text-lime">simple order.</span>
+                Start with one <span className="text-lime">simple order</span>
               </h2>
               <p className="section-copy mx-auto">
                 Choose a service, add your link and follow the order from your
@@ -823,39 +823,28 @@ export default function Page() {
                   </span>
                   <div className="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
                     <div className="step-title-row">
-                      <span className="mini-icon">
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="h-5 w-5"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <circle
-                            cx={10}
-                            cy={8}
-                            r="3.5"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                          />
-                          <path
-                            d="M4 20c1-3.5 3.5-5 6-5s5 1.5 6 5M18.5 8v6M15.5 11h6"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                          />
-                        </svg>
+                      <span className="shrink-0 flex items-center justify-center">
+                        <Image
+                          src="/assets/step-icons/step-1-account-3d.webp"
+                          alt="Create account icon"
+                          className="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_8px_20px_rgba(71,223,160,0.2)]"
+                          width={64}
+                          height={64}
+                          quality={95}
+                          loading="eager"
+                        />
                       </span>
-                      <h3 className="text-lg font-semibold tracking-[-.02em]">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                         Create your account
                       </h3>
                     </div>
-                    <p className="mt-2.5 text-xs leading-6 text-muted">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-300">
                       Sign up in seconds. No setup fee, no commitments.
                     </p>
-                    <span className="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">
+                    <span className="step-action mt-5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-mint">
                       Start free{" "}
                       <svg
-                        className="h-3.5 w-3.5"
+                        className="h-4 w-4"
                         viewBox="0 0 20 20"
                         fill="none"
                         aria-hidden="true"
@@ -877,41 +866,28 @@ export default function Page() {
                   </span>
                   <div className="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
                     <div className="step-title-row">
-                      <span className="mini-icon">
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="h-5 w-5"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <rect
-                            x={3}
-                            y="5.5"
-                            width={18}
-                            height={14}
-                            rx={3}
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                          />
-                          <path
-                            d="M3 10h18M7 15h4"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                          />
-                        </svg>
+                      <span className="shrink-0 flex items-center justify-center">
+                        <Image
+                          src="/assets/step-icons/step-2-funds-3d.webp"
+                          alt="Add funds securely icon"
+                          className="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_8px_20px_rgba(71,223,160,0.2)]"
+                          width={64}
+                          height={64}
+                          quality={95}
+                          loading="eager"
+                        />
                       </span>
-                      <h3 className="text-lg font-semibold tracking-[-.02em]">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                         Add funds securely
                       </h3>
                     </div>
-                    <p className="mt-2.5 text-xs leading-6 text-muted">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-300">
                       Top up your balance using a payment method you prefer.
                     </p>
-                    <span className="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">
+                    <span className="step-action mt-5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-mint">
                       Flexible options{" "}
                       <svg
-                        className="h-3.5 w-3.5"
+                        className="h-4 w-4"
                         viewBox="0 0 20 20"
                         fill="none"
                         aria-hidden="true"
@@ -933,63 +909,29 @@ export default function Page() {
                   </span>
                   <div className="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
                     <div className="step-title-row">
-                      <span className="mini-icon">
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="h-5 w-5"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <rect
-                            x={4}
-                            y={4}
-                            width={7}
-                            height={7}
-                            rx={2}
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                          />
-                          <rect
-                            x={13}
-                            y={4}
-                            width={7}
-                            height={7}
-                            rx={2}
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                          />
-                          <rect
-                            x={4}
-                            y={13}
-                            width={7}
-                            height={7}
-                            rx={2}
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                          />
-                          <rect
-                            x={13}
-                            y={13}
-                            width={7}
-                            height={7}
-                            rx="3.5"
-                            fill="currentColor"
-                            opacity=".85"
-                          />
-                        </svg>
+                      <span className="shrink-0 flex items-center justify-center">
+                        <Image
+                          src="/assets/step-icons/step-3-service-3d.webp"
+                          alt="Choose a service icon"
+                          className="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_8px_20px_rgba(71,223,160,0.2)]"
+                          width={64}
+                          height={64}
+                          quality={95}
+                          loading="eager"
+                        />
                       </span>
-                      <h3 className="text-lg font-semibold tracking-[-.02em]">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                         Choose a service
                       </h3>
                     </div>
-                    <p className="mt-2.5 text-xs leading-6 text-muted">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-300">
                       Find your platform and review service details before you
                       order.
                     </p>
-                    <span className="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">
+                    <span className="step-action mt-5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-mint">
                       1,200+ choices{" "}
                       <svg
-                        className="h-3.5 w-3.5"
+                        className="h-4 w-4"
                         viewBox="0 0 20 20"
                         fill="none"
                         aria-hidden="true"
@@ -1011,31 +953,26 @@ export default function Page() {
                   </span>
                   <div className="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
                     <div className="step-title-row">
-                      <span className="mini-icon">
-                        <svg
-                          viewBox="0 0 24 24"
-                          className="h-5 w-5"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M21 3 10.5 13.5M21 3l-7 18-3.5-7.5L3 10z"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
+                      <span className="shrink-0 flex items-center justify-center">
+                        <Image
+                          src="/assets/step-icons/step-4-order-3d.webp"
+                          alt="Place your order icon"
+                          className="h-14 w-14 sm:h-16 sm:w-16 object-contain drop-shadow-[0_8px_20px_rgba(71,223,160,0.2)]"
+                          width={64}
+                          height={64}
+                          quality={95}
+                          loading="eager"
+                        />
                       </span>
-                      <h3 className="text-lg font-semibold tracking-[-.02em]">
+                      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
                         Place your order
                       </h3>
                     </div>
-                    <p className="mt-2.5 text-xs leading-6 text-muted">
+                    <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-slate-300">
                       Add your link, confirm the quantity, and track it from
                       your dashboard.
                     </p>
-                    <span className="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">
+                    <span className="step-action mt-5 inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-mint">
                       That&apos;s it <span aria-hidden="true">✓</span>
                     </span>
                   </div>
@@ -1117,7 +1054,7 @@ export default function Page() {
                 Blog
               </p>
               <h2 className="section-title">
-                Ideas for your next <span className="text-lime">campaign.</span>
+                Ideas for your next <span className="text-lime">campaign</span>
               </h2>
               <p className="section-copy">
                 Practical playbooks, campaign planning tips, and clear metrics
@@ -1375,7 +1312,7 @@ export default function Page() {
                   Testimonials
                 </p>
                 <h2 className="section-title">
-                  What customers <span className="text-lime">value.</span>
+                  What customers <span className="text-lime">value</span>
                 </h2>
                 <p className="section-copy">
                   Real stories from creators, agencies and brands growing with
@@ -1626,7 +1563,7 @@ export default function Page() {
                 <h2 className="section-title">
                   Got questions?
                   <br />
-                  <span className="text-lime">We&apos;ve got answers.</span>
+                  <span className="text-lime">We&apos;ve got answers</span>
                 </h2>
                 <p className="section-copy">
                   Find quick answers to common questions about our services,
@@ -1660,7 +1597,7 @@ export default function Page() {
                 >
                   <h3>
                     <button
-                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold"
+                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-base sm:text-lg font-semibold"
                       aria-expanded="true"
                       aria-controls="faq-a1"
                     >
@@ -1684,7 +1621,7 @@ export default function Page() {
                   </h3>
                   <div id="faq-a1" className="faq-answer" aria-hidden="false">
                     <div>
-                      <p className="pb-5 pr-10 text-xs leading-6 text-muted">
+                      <p className="pb-5 pr-10 text-sm sm:text-base leading-6 text-muted">
                         An SMM panel helps you grow your social media with fast
                         and reliable services. Choose what you need, place an
                         order, and track the results easily.
@@ -1698,7 +1635,7 @@ export default function Page() {
                 >
                   <h3>
                     <button
-                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold"
+                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-base sm:text-lg font-semibold"
                       aria-expanded="false"
                       aria-controls="faq-a2"
                     >
@@ -1724,7 +1661,7 @@ export default function Page() {
                   </h3>
                   <div id="faq-a2" className="faq-answer" aria-hidden="true">
                     <div>
-                      <p className="pb-5 pr-10 text-xs leading-6 text-muted">
+                      <p className="pb-5 pr-10 text-sm sm:text-base leading-6 text-muted">
                         Start times vary by service. Many orders begin within a
                         few minutes, while some can take longer during busy
                         periods. Each service listing shows an estimated start
@@ -1739,7 +1676,7 @@ export default function Page() {
                 >
                   <h3>
                     <button
-                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold"
+                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-base sm:text-lg font-semibold"
                       aria-expanded="false"
                       aria-controls="faq-a3"
                     >
@@ -1763,7 +1700,7 @@ export default function Page() {
                   </h3>
                   <div id="faq-a3" className="faq-answer" aria-hidden="true">
                     <div>
-                      <p className="pb-5 pr-10 text-xs leading-6 text-muted">
+                      <p className="pb-5 pr-10 text-sm sm:text-base leading-6 text-muted">
                         YouTube, Facebook, Instagram, TikTok, Telegram, X,
                         LinkedIn, Discord, Spotify, Twitch, SoundCloud and
                         website traffic — 1,200+ services in one panel.
@@ -1777,7 +1714,7 @@ export default function Page() {
                 >
                   <h3>
                     <button
-                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold"
+                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-base sm:text-lg font-semibold"
                       aria-expanded="false"
                       aria-controls="faq-a4"
                     >
@@ -1801,7 +1738,7 @@ export default function Page() {
                   </h3>
                   <div id="faq-a4" className="faq-answer" aria-hidden="true">
                     <div>
-                      <p className="pb-5 pr-10 text-xs leading-6 text-muted">
+                      <p className="pb-5 pr-10 text-sm sm:text-base leading-6 text-muted">
                         Yes. Every order gets an ID you can follow from your
                         dashboard, with live status changes kept together in one
                         order history.
@@ -1815,7 +1752,7 @@ export default function Page() {
                 >
                   <h3>
                     <button
-                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-sm font-semibold"
+                      className="faq-trigger flex w-full items-center justify-between gap-5 py-5 text-left text-base sm:text-lg font-semibold"
                       aria-expanded="false"
                       aria-controls="faq-a5"
                     >
@@ -1839,7 +1776,7 @@ export default function Page() {
                   </h3>
                   <div id="faq-a5" className="faq-answer" aria-hidden="true">
                     <div>
-                      <p className="pb-5 pr-10 text-xs leading-6 text-muted">
+                      <p className="pb-5 pr-10 text-sm sm:text-base leading-6 text-muted">
                         Contact support with your order ID. Eligible services
                         carry a refill window, and our team is around 24/7 to
                         help.
@@ -1865,7 +1802,7 @@ export default function Page() {
                   <h2 className="cta-heading mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-4xl xl:text-5xl">
                     Ready to grow?
                     <span className="cta-heading-accent block text-lime">
-                      Let&apos;s get started.
+                      Let&apos;s get started
                     </span>
                   </h2>
                   <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
