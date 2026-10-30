@@ -679,7 +679,7 @@ export default function Page() {
                   Services for every platform
                 </p>
                 <h2 className="section-title">
-                  One panel.{" "}
+                  One panel{" "}
                   <span className="hand-underline">
                     Everywhere
                     <svg
