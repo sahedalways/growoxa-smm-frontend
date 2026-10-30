@@ -1,47 +1,110 @@
-name: Verify Vercel deploy
+name: Deploy to Vercel
 
-# Deploys are handled by Vercel's Git integration: every push to main builds
-# and promotes a production deployment for growoxa-frontend, so there is no
-# `vercel deploy` here and no VERCEL_TOKEN secret to keep in sync.
+# Production deploys normally come from Vercel's Git integration: a push to
+# main builds and promotes a deployment for `growoxa-frontend`.
 #
-# What this workflow does is confirm the rollout actually landed: it polls the
-# live /api/version endpoint until the site reports the pushed commit, then
-# smoke-tests the public pages. If Vercel's build fails or the deployment is
-# blocked, this run goes red and the commit is visibly not live.
+# Vercel blocks a deployment when the commit author has no access to the Vercel
+# project (private repo, Hobby team — e.g. an outside GitHub collaborator). In
+# that case nothing goes live and the Git build never starts. So this workflow
+# waits for the Git build, and if the pushed commit is still not live after a
+# few minutes it deploys the same commit itself with the Vercel CLI, using the
+# VERCEL_TOKEN secret (a deploy created by the token owner is not blocked).
 #
-# Manual runs (workflow_dispatch) verify whatever commit is at the head of the
-# selected branch.
+# Required repository secret: VERCEL_TOKEN (https://vercel.com/account/tokens).
+# Without it the workflow still verifies normal Git deploys; only the fallback
+# step needs it.
+#
+# Manual runs: "Run workflow" waits for the Git build like a push. Tick
+# `force_fallback` to skip the wait and deploy the branch head with the CLI.
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      force_fallback:
+        description: Skip the Git build wait and deploy with the Vercel CLI now
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: verify-vercel-production
+  group: vercel-production
   cancel-in-progress: true
 
 env:
   SITE_URL: https://growoxa.com
-  # A cold Next.js build on Vercel can take a few minutes; give it room.
-  TIMEOUT_SECONDS: 900
+  VERCEL_ORG_ID: team_wtJFt9dE6VvAyuol7VmI4IS2
+  VERCEL_PROJECT_ID: prj_cAyT5SYOVgNs5o0NmCtyKKqxxcxA
+  # How long Vercel's own Git build gets before the CLI fallback takes over.
+  GIT_BUILD_WAIT_SECONDS: 240
+  # How long the promoted deployment gets to serve the pushed commit.
+  DEPLOY_TIMEOUT_SECONDS: 900
   POLL_INTERVAL_SECONDS: 15
 
 jobs:
-  verify:
-    name: Wait for production to serve this commit
+  deploy:
+    name: Promote and verify production
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
-      - name: Wait for the live commit to match this push
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Wait for the Vercel Git build
+        id: gitbuild
+        if: ${{ !inputs.force_fallback }}
         run: |
           set -uo pipefail
-          deadline=$(( SECONDS + TIMEOUT_SECONDS ))
+          deadline=$(( SECONDS + GIT_BUILD_WAIT_SECONDS ))
+          live=""
+
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            live=$(curl -fsSL --max-time 20 \
+              -H 'cache-control: no-cache' \
+              "$SITE_URL/api/version/?t=$(date +%s)" 2>/dev/null \
+              | jq -r '.commit // empty' || true)
+
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "path=git" >> "$GITHUB_OUTPUT"
+              echo "Vercel's Git build is live: $live"
+              exit 0
+            fi
+
+            echo "waiting for Vercel's Git build (live: ${live:-unknown})"
+            sleep "$POLL_INTERVAL_SECONDS"
+          done
+
+          echo "path=fallback" >> "$GITHUB_OUTPUT"
+          echo "::notice::Vercel has not promoted $GITHUB_SHA after ${GIT_BUILD_WAIT_SECONDS}s — deploying it with the Vercel CLI. Usual cause: the commit author has no access to the Vercel project, so Vercel blocked the deployment."
+
+      - name: Deploy with the Vercel CLI
+        if: ${{ steps.gitbuild.outputs.path == 'fallback' || inputs.force_fallback }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ]; then
+            echo "::error::Vercel did not publish $GITHUB_SHA and VERCEL_TOKEN is not set, so the fallback deploy cannot run. Add a token from https://vercel.com/account/tokens as the VERCEL_TOKEN repository secret, or give the commit author access to the Vercel project."
+            exit 1
+          fi
+
+          npm install --global vercel@latest
+
+          # NEXT_PUBLIC_BUILD_SHA is inlined at build time so /api/version can
+          # report the commit even though CLI deploys carry no git metadata.
+          vercel deploy --prod --force --yes \
+            --token="$VERCEL_TOKEN" \
+            --build-env NEXT_PUBLIC_BUILD_SHA="$GITHUB_SHA"
+
+      - name: Confirm the pushed commit is live
+        run: |
+          set -uo pipefail
+          deadline=$(( SECONDS + DEPLOY_TIMEOUT_SECONDS ))
           live=""
 
           while [ "$SECONDS" -lt "$deadline" ]; do
@@ -60,7 +123,7 @@ jobs:
             sleep "$POLL_INTERVAL_SECONDS"
           done
 
-          echo "::error::Timed out after ${TIMEOUT_SECONDS}s — Vercel is still serving '${live:-unknown}', not $GITHUB_SHA. Check the deployment status in the Vercel dashboard."
+          echo "::error::Timed out after ${DEPLOY_TIMEOUT_SECONDS}s — Vercel is still serving '${live:-unknown}', not $GITHUB_SHA. Check the deployment status in the Vercel dashboard."
           exit 1
 
       - name: Smoke test the public site
@@ -77,6 +140,9 @@ jobs:
           [ "$failed" = "0" ] || { echo "::error::One or more production routes did not return 200."; exit 1; }
 
       - name: Report
+        env:
+          # Empty when the Git-build step was skipped (force_fallback).
+          DEPLOY_PATH: ${{ steps.gitbuild.outputs.path || 'fallback' }}
         run: |
           {
             echo "### Production is serving \`${GITHUB_SHA:0:7}\`"
@@ -84,6 +150,7 @@ jobs:
             echo "| Check | Result |"
             echo "| --- | --- |"
             echo "| Live commit | \`$GITHUB_SHA\` |"
+            echo "| Deploy path | $DEPLOY_PATH |"
             echo "| Site | $SITE_URL |"
             echo "| Verified | $(date -u +'%Y-%m-%d %H:%M:%S UTC') |"
           } >> "$GITHUB_STEP_SUMMARY"
