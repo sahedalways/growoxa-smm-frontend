@@ -32,6 +32,7 @@ export function SiteFooter({ active = null }) {
 
   const explore = [
     { href: "/about/", label: "About", key: "about" },
+    { href: "/how-it-works/", label: "How it works", key: "how-it-works" },
     { href: "/services/", label: "Services", key: "services" },
     { href: "/services/catalog/", label: "Service catalog", key: "catalog" },
     { href: "/api/", label: "API", key: "api" },

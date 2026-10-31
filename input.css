@@ -39,6 +39,8 @@ a { color: inherit; text-decoration: none; }
 .site-header.is-compact { background: rgba(7, 17, 13, .88); border-bottom: 1px solid rgba(189,255,74,.14); box-shadow: 0 12px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04), inset 0 -1px 0 rgba(71,223,160,.12); }
 .brand-mark { background: linear-gradient(145deg, #d0ff79 5%, #79eac0 100%); box-shadow: 0 4px 18px rgba(189,255,74,.19); }
 .hero-grid { background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 68px 68px; mask-image: linear-gradient(to bottom, rgba(0,0,0,.52), transparent 84%); }
+/* Readability scrim over hero artwork; the gradient itself is set inline. */
+.hero-scrim { position: absolute; inset: 0; pointer-events: none; }
 .hero-orb { filter: blur(95px); background: rgba(47, 205, 129, .17); }
 
 .dashboard-graph { background: linear-gradient(180deg, rgba(71,223,160,.16), rgba(71,223,160,0)); }
@@ -240,6 +242,283 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 .step-line { position: absolute; z-index: 0; top: 5.25rem; bottom: 5.25rem; left: 23px; width: 2px; overflow: hidden; border-radius: 99px; background: linear-gradient(180deg,rgba(71,223,160,.34),rgba(71,223,160,.1)); }
 #step-line-fill { display: block; width: 100%; height: 100%; background: linear-gradient(180deg,var(--mint),var(--lime)); box-shadow: 0 0 12px rgba(189,255,74,.35); transform: scaleY(0); transform-origin: top center; transition: transform 120ms linear; }
 .step-card { position: relative; z-index: 1; display: grid; min-width: 0; min-height: 168px; grid-template-columns: 48px minmax(0,1fr); align-items: center; gap: 1rem; }
+/* Order journey on the How it works page: stage nodes sit on a glowing rail. */
+.status-rail { position: absolute; top: 27px; left: 16.667%; right: 16.667%; height: 2px; overflow: hidden; background: linear-gradient(90deg, rgba(255,205,121,.35), rgba(71,223,160,.42) 52%, rgba(189,255,74,.45)); }
+
+/* ---------- Order journey choreography — one 4.2s master loop ----------
+   0-6%   comet ignites at Pending     → node-1 flare + ripple + badge flash
+   6-22%  travels to In progress       → chevron 1 lights (~13%)
+   22-30% dwells at In progress        → node-2 flare + ripple + badge flash
+   30-46% travels to Completed         → chevron 2 lights (~38%)
+   46-62% dwells at Completed          → node-3 flare + ripple + badge flash
+   52-70% completion sparks burst
+   62-88% comet fades out, hidden teleport back to Pending
+   The node/chevron/spark loops share this timeline through negative
+   animation-delays (phase shifts), e.g. node 2 flares at 22% of the loop
+   ⇔ delay -0.924s. Every loop's resting state equals the static look, so
+   the site-wide reduced-motion switch collapses the show harmlessly. */
+
+/* Rail: static gradient line with energy dashes flowing along it. */
+.status-rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(90deg, transparent 0 8px, rgba(234,255,207,.3) 8px 13px);
+  animation: dash-flow 1.15s linear infinite;
+}
+@keyframes dash-flow {
+  from { background-position-x: 0; }
+  to { background-position-x: -26px; }
+}
+
+/* Comet: bright head + trailing streak + a blurred light bed, all sharing
+   one travel keyframe set so they stay perfectly locked together. */
+.status-rail-comet, .status-rail-tail, .status-rail-glow {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.status-rail-comet {
+  top: 28px;
+  left: 16.667%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #eaffcf 55%, rgba(189,255,74,.85));
+  box-shadow: 0 0 12px rgba(189,255,74,.95), 0 0 28px rgba(71,223,160,.65), 0 0 54px rgba(71,223,160,.3);
+  animation: journey-travel 4.2s linear infinite;
+}
+.status-rail-tail {
+  top: 28px;
+  left: 16.667%;
+  width: 56px;
+  height: 3px;
+  margin: -1.5px 0 0 -56px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, rgba(234,255,207,.12) 45%, rgba(234,255,207,.8));
+  filter: blur(.6px);
+  animation: journey-travel 4.2s linear infinite;
+}
+.status-rail-glow {
+  top: 28px;
+  left: 16.667%;
+  width: 150px;
+  height: 18px;
+  margin: -9px 0 0 -75px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(189,255,74,.3), rgba(71,223,160,.12) 55%, transparent 75%);
+  filter: blur(7px);
+  animation: journey-travel 4.2s linear infinite;
+}
+@keyframes journey-travel {
+  0% { left: 16.667%; opacity: 0; animation-timing-function: ease-out; }
+  3% { opacity: 1; }
+  6% { left: 16.667%; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  22% { left: 50%; }
+  30% { left: 50%; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
+  46% { left: 83.333%; }
+  62% { left: 83.333%; opacity: 1; animation-timing-function: ease-in; }
+  80% { left: 83.333%; opacity: 0; }
+  88% { left: 16.667%; opacity: 0; }
+  100% { left: 16.667%; opacity: 0; }
+}
+
+/* Stage nodes: quiet breathing between beats, a tone-colored flare and an
+   expanding ripple ring the moment the comet arrives. */
+.status-node { animation: node-breathe 3.2s ease-in-out infinite; }
+.status-node--2 { animation-delay: .45s; }
+.status-node--3 { animation-delay: .9s; }
+@keyframes node-breathe {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.03); filter: brightness(1.08); }
+}
+.status-node::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, currentColor 0%, transparent 68%);
+  opacity: 0;
+  animation: node-flare 4.2s ease-out infinite;
+}
+.status-node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid currentColor;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: node-ripple 4.2s ease-out infinite;
+}
+.status-node--1::before, .status-node--1::after { animation-delay: 0s; }
+.status-node--2::before, .status-node--2::after { animation-delay: -.924s; }
+.status-node--3::before, .status-node--3::after { animation-delay: -1.932s; }
+@keyframes node-flare {
+  0%, 100% { opacity: 0; transform: scale(.72); }
+  6% { opacity: .6; transform: scale(1.12); }
+  24% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes node-ripple {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  4% { opacity: .55; transform: scale(1); }
+  32% { opacity: 0; transform: scale(2.15); }
+}
+
+/* Badge flash: the status pill lights up with its node. */
+.status-node-badge--1, .status-node-badge--2, .status-node-badge--3 {
+  animation: badge-flare 4.2s ease-out infinite;
+}
+.status-node-badge--1 { animation-delay: 0s; }
+.status-node-badge--2 { animation-delay: -.924s; }
+.status-node-badge--3 { animation-delay: -1.932s; }
+@keyframes badge-flare {
+  0%, 100% { filter: brightness(1); }
+  5% { filter: brightness(1.55); }
+  18% { filter: brightness(1); }
+}
+
+/* Chevrons: light up in sequence as the comet passes through. */
+.status-chevron svg { animation: chevron-pass 4.2s ease-out infinite; }
+.status-chevron--1 svg { animation-delay: -.546s; }
+.status-chevron--2 svg { animation-delay: -1.596s; }
+@keyframes chevron-pass {
+  0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
+  5% { transform: translateX(3px) scale(1.2); filter: brightness(1.9); }
+  16% { transform: translateX(0) scale(1); filter: brightness(1); }
+}
+
+/* Completion sparks: three embers burst off the Completed node. */
+.status-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #eaffcf;
+  box-shadow: 0 0 6px rgba(189,255,74,.9);
+  opacity: 0;
+  animation: spark-burst 4.2s ease-out infinite;
+}
+.status-spark--1 { top: 3px; right: 5px; --spark-x: 8px; --spark-y: -10px; animation-delay: -2.184s; }
+.status-spark--2 { top: 25px; right: -2px; --spark-x: 12px; --spark-y: 1px; animation-delay: -2.084s; }
+.status-spark--3 { bottom: 3px; right: 8px; --spark-x: 7px; --spark-y: 10px; animation-delay: -1.984s; }
+@keyframes spark-burst {
+  0%, 100% { opacity: 0; transform: translate(0, 0) scale(.5); }
+  8% { opacity: 1; transform: translate(0, 0) scale(1); }
+  45% { opacity: 0; transform: translate(var(--spark-x, 6px), var(--spark-y, -8px)) scale(.35); }
+}
+
+/* Ambient specks drifting near the rail. */
+.status-speck {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: rgba(234,255,207,.6);
+  opacity: .25;
+  animation: speck-drift 6.5s ease-in-out infinite;
+}
+.status-speck--2 { animation-duration: 8s; animation-delay: -2.5s; }
+@keyframes speck-drift {
+  0%, 100% { transform: translateY(0); opacity: .16; }
+  50% { transform: translateY(-8px); opacity: .5; }
+}
+
+/* Outcome cards ("When plans change"): tone-tinted glass panels. Each card
+   washes itself in its status tone, wears an oversized ghost icon clipped at
+   the corner and floats a glowing tone chip. Hover/focus lifts the panel and
+   lights its gradient border in the tone (lift only under hover support and
+   normal motion). */
+.outcome-card {
+  --tone: 145, 164, 154;
+  --float-delay: 0s;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(var(--tone), .16);
+  background:
+    radial-gradient(340px 210px at 88% -28px, rgba(var(--tone), .13), transparent 70%),
+    linear-gradient(168deg, rgba(var(--tone), .06), transparent 38%),
+    #0b1711;
+  transition:
+    transform var(--dur-250) var(--ease-out),
+    border-color var(--dur-250) var(--ease-out),
+    box-shadow var(--dur-250) var(--ease-out);
+}
+.outcome-card--violet { --tone: 182, 140, 255; --float-delay: 0s; }
+.outcome-card--error { --tone: 255, 155, 155; --float-delay: .7s; }
+.outcome-card--muted { --tone: 145, 164, 154; --float-delay: 1.4s; }
+.outcome-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--tone), .5), transparent);
+  pointer-events: none;
+}
+.outcome-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(var(--tone), .6), rgba(var(--tone), .16) 55%, rgba(var(--tone), .42));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  transition: opacity var(--dur-250) var(--ease-out);
+}
+.outcome-card > *:not(.outcome-ghost) { position: relative; z-index: 1; }
+.outcome-card:hover, .outcome-card:focus-within {
+  border-color: rgba(var(--tone), .32);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, .38), 0 0 38px rgba(var(--tone), .12);
+}
+.outcome-card:hover::after, .outcome-card:focus-within::after { opacity: 1; }
+.outcome-card:hover .outcome-icon, .outcome-card:focus-within .outcome-icon {
+  filter: brightness(1.12);
+  box-shadow: 0 0 34px rgba(var(--tone), .3), inset 0 0 16px rgba(var(--tone), .16);
+}
+.outcome-card:hover .outcome-ghost, .outcome-card:focus-within .outcome-ghost { opacity: .13; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .outcome-card:hover { transform: translateY(-4px); }
+}
+.outcome-ghost {
+  position: absolute;
+  right: -16px;
+  bottom: -22px;
+  color: rgb(var(--tone));
+  opacity: .07;
+  transform: rotate(-8deg);
+  pointer-events: none;
+  transition: opacity var(--dur-250) var(--ease-out);
+}
+.outcome-ghost svg { width: 132px; height: 132px; }
+.outcome-icon {
+  display: flex;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(var(--tone), .34);
+  border-radius: 9999px;
+  color: rgb(var(--tone));
+  background: radial-gradient(circle at 32% 28%, rgba(var(--tone), .22), rgba(var(--tone), .08) 70%);
+  box-shadow: 0 0 26px rgba(var(--tone), .16), inset 0 0 14px rgba(var(--tone), .1);
+  animation: outcome-float 5.4s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transition: filter var(--dur-250) var(--ease-out), box-shadow var(--dur-250) var(--ease-out);
+}
+@keyframes outcome-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
 .step-number { position: relative; z-index: 2; display: flex; width: 48px; height: 48px; flex: 0 0 48px; align-items: center; justify-content: center; justify-self: center; border: 1px solid rgba(71,223,160,.26); border-radius: 50%; background: #10251a; color: var(--lime); font-size: 12px; font-weight: 800; box-shadow: 0 0 0 6px var(--night),0 8px 24px rgba(0,0,0,.2); transition: color var(--dur-250) var(--ease-out),border-color var(--dur-250) var(--ease-out),background-color var(--dur-250) var(--ease-out),box-shadow var(--dur-250) var(--ease-out),transform var(--dur-250) var(--ease-out); }
 .step-content { min-width: 0; }
 .step-kicker { display: flex; align-items: center; gap: .5rem; margin-bottom: .65rem; color: #91a49a; font-size: 9px; font-weight: 800; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; }
@@ -322,6 +601,11 @@ body.intro-run .site-header .brand-mark { animation: brand-mark-in 650ms var(--e
 /* Subtle headline ghosts sit behind section content and move only a few pixels. */
 .ghost-section { position: relative; }
 .ghost-section > *:not(.ghost-heading) { position: relative; z-index: 1; }
+/* Hero artwork and overlays are decorative layers, not content: keep the
+   stacking rule above from pulling them into the flow. */
+.ghost-section > .about-hero-mesh { position: absolute; z-index: -1; }
+.ghost-section > .hero-grid,
+.ghost-section > .hero-scrim { position: absolute; z-index: 0; }
 .ghost-heading { --ghost-offset: 0px; position: absolute; z-index: 0; top: 78px; left: 0; max-width: 100%; overflow: hidden; color: transparent; -webkit-text-stroke: 1px rgba(172,235,198,.075); font-size: clamp(3.25rem, 13vw, 9.5rem); font-weight: 900; letter-spacing: -.095em; line-height: .82; white-space: nowrap; user-select: none; pointer-events: none; opacity: .46; transform: translate3d(0,var(--ghost-offset),0); }
 #pricing .ghost-heading, #reviews .ghost-heading { left: 1.25rem; }
 
@@ -1090,8 +1374,11 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 
 /* Sidebar */
 .doc-sidebar { min-width: 0; }
-.doc-sidebar-inner { position: static; }
-@media (min-width: 1024px) { .doc-sidebar-inner { position: sticky; top: 96px; } }
+.doc-sidebar-inner { position: static; max-height: min(60vh, 28rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-color: rgba(71,223,160,.32) transparent; scrollbar-width: thin; }
+.doc-sidebar-inner::-webkit-scrollbar { width: 5px; }
+.doc-sidebar-inner::-webkit-scrollbar-track { background: transparent; }
+.doc-sidebar-inner::-webkit-scrollbar-thumb { border-radius: 999px; background: rgba(71,223,160,.28); }
+@media (min-width: 1024px) { .doc-sidebar-inner { position: sticky; top: 96px; max-height: calc(100vh - 112px); } }
 .doc-toc-toggle { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: space-between; gap: .75rem; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; background: rgba(255,255,255,.025); padding: .7rem .9rem; color: #f4f7f5; font-size: 13px; font-weight: 600; }
 .doc-toc-toggle svg { transition: transform var(--dur-250) var(--ease-out); }
 .doc-toc-toggle[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--lime); }

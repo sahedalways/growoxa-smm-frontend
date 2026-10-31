@@ -21,6 +21,7 @@ const RESERVED = new Set([
   "contact",
   "dashboard",
   "forgot-password",
+  "how-it-works",
   "login",
   "register",
   "services",
@@ -102,6 +103,9 @@ export default async function Page({ params }) {
               </Link>
               <Link className="nav-link transition" href="/about/">
                 About
+              </Link>
+              <Link className="nav-link transition hidden lg:inline" href="/how-it-works/">
+                How it works
               </Link>
               <Link className="nav-link transition" href="/services/">
                 Services

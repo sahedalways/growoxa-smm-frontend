@@ -1,9 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 
 import PageScripts from "../../../components/PageScripts";
 import { BrandLogoLink } from "../../../components/site/BrandLogo";
 import { SiteFooter } from "../../../components/site/SiteFooter";
 import { SupportButton } from "../../../components/site/SupportButton";
+import { ApiDocsSidebar } from "../../../components/ApiDocsSidebar";
 import { PUBLIC_API_URL } from "../../../lib/server-api";
 import {
   API_ACTIONS,
@@ -187,41 +189,99 @@ export default function ApiDocsPage() {
 
         <main id="main">
           {/* Hero */}
-          <section className="site-container pt-14 pb-10 sm:pt-20">
-            <div className="max-w-3xl">
-              <p className="doc-section-eyebrow">API documentation</p>
-              <h1 className="text-4xl font-semibold leading-[1.1] tracking-[-.05em] text-white sm:text-5xl">
-                Everything you need to make a call.
-              </h1>
-              <p className="mt-5 max-w-2xl text-[15px] leading-7 text-slate-300">
-                One URL, one request body, one <code className="doc-inline-code">action</code>{" "}
-                field. Generate a key from your account, send it with every
-                request, and you can list services, place orders, follow their
-                progress and manage your balance from your own tools.
-              </p>
-
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Link href="/dashboard/account/" className="btn-primary min-h-[48px] px-6">
-                  Get an API key <span aria-hidden="true">↗</span>
-                </Link>
-                <Link href="/api/" className="btn-secondary min-h-[48px] px-6">
-                  API overview
-                </Link>
-              </div>
-
-              <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#0b1711] p-5">
-                <p className="doc-subhead doc-subhead--tight">Base URL</p>
-                <code className="block select-all break-all rounded-xl border border-white/[0.08] bg-[#040906] px-4 py-3 font-mono text-[13px] text-mint">
-                  {BASE_URL}
-                </code>
-                <p className="pg-help mt-3">
-                  Every request is a <strong>POST</strong> with{" "}
-                  <code className="doc-inline-code">
-                    application/x-www-form-urlencoded
-                  </code>{" "}
-                  and a body carrying <code className="doc-inline-code">key</code>{" "}
-                  and <code className="doc-inline-code">action</code>.
+          <section
+            id="docs-hero"
+            className="section-divider relative isolate overflow-hidden bg-hero-radial"
+            aria-labelledby="docs-hero-title"
+          >
+            <picture>
+              <source
+                media="(max-width: 1023.5px)"
+                srcSet="/assets/pulsegrow-api-hero-bg-mobile.png"
+              />
+              <Image
+                className="about-hero-mesh"
+                src="/assets/pulsegrow-api-hero-bg.png"
+                width={1600}
+                height={900}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
+                quality={90}
+                loading="eager"
+              />
+            </picture>
+            <div
+              className="pointer-events-none absolute inset-0 lg:hidden"
+              style={{
+                background:
+                  "linear-gradient(180deg,#07110d 3%,rgba(7,17,13,.9) 34%,rgba(7,17,13,.58) 66%,rgba(7,17,13,.86) 100%)",
+              }}
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 hidden lg:block"
+              style={{
+                background:
+                  "linear-gradient(90deg,#07110d 17%,rgba(7,17,13,.84) 43%,rgba(7,17,13,.2) 72%,rgba(7,17,13,.38) 100%)",
+              }}
+              aria-hidden="true"
+            />
+            <div className="hero-grid pointer-events-none absolute inset-0" />
+            <div className="site-container relative py-16 sm:py-20 lg:py-24">
+              <div className="relative z-10 max-w-[640px]">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/85 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-slate-200 shadow-[0_4px_24px_rgba(0,0,0,.16)]">
+                  <span className="hero-badge-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
+                      <path d="M4 19.5h16" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                      <rect x="5" y="13" width="2.8" height="5.5" rx="1" fill="currentColor" />
+                      <rect x="10.6" y="9.5" width="2.8" height="9" rx="1" fill="currentColor" />
+                      <rect x="16.2" y="6" width="2.8" height="12.5" rx="1" fill="currentColor" />
+                      <path d="m4.5 11 4-3.2 3.7 2.3 6.6-6" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span>Developer docs · API v2</span>
+                </div>
+                <h1
+                  id="docs-hero-title"
+                  className="max-w-[620px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.25rem]"
+                >
+                  Everything you need to{" "}
+                  <span className="bg-gradient-to-r from-lime to-mint bg-clip-text text-transparent">
+                    make a call.
+                  </span>
+                </h1>
+                <p className="mt-6 max-w-[540px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8">
+                  One URL, one request body, one <code className="doc-inline-code">action</code>{" "}
+                  field. Connect your own tools to list services, place orders,
+                  track progress and manage your balance.
                 </p>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <Link href="/dashboard/account/" className="btn-primary min-h-[52px] px-6">
+                    Get an API key <span aria-hidden="true">↗</span>
+                  </Link>
+                  <Link href="/api/" className="btn-secondary min-h-[52px] px-6">
+                    API overview <span className="text-mint" aria-hidden="true">↗</span>
+                  </Link>
+                </div>
+
+                <div className="mt-7 max-w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#0b1711]/90 p-4 shadow-[0_18px_48px_rgba(0,0,0,.34)] backdrop-blur-sm sm:p-5">
+                  <div className="mb-3 flex items-center justify-between gap-4">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-slate-400">Base URL</p>
+                    <span className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-lime/20 bg-lime/[0.07] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.12em] text-lime">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-lime" aria-hidden="true" />
+                      <span>API v2</span>
+                    </span>
+                  </div>
+                  <code className="block select-all overflow-x-auto rounded-xl border border-white/[0.08] bg-[#040906] px-4 py-3 font-mono text-[12px] text-mint sm:text-[13px]">
+                    {BASE_URL}
+                  </code>
+                  <p className="mt-3 text-[11px] leading-5 text-slate-400">
+                    POST with <code className="doc-inline-code">application/x-www-form-urlencoded</code> · include <code className="doc-inline-code">key</code> and <code className="doc-inline-code">action</code>.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
@@ -229,23 +289,7 @@ export default function ApiDocsPage() {
           {/* The reference */}
           <section className="site-container pb-20">
             <div className="grid gap-10 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-14">
-              <aside className="doc-sidebar">
-                <div className="doc-sidebar-inner">
-                  <p className="doc-nav-title">On this page</p>
-                  <ul className="doc-nav-list">
-                    {TOC.map((item, index) => (
-                      <li key={item.id}>
-                        <a className="doc-nav-link" href={`#${item.id}`}>
-                          <span className="doc-nav-index" aria-hidden="true">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                          <span>{item.label}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </aside>
+              <ApiDocsSidebar items={TOC} />
 
               <div className="doc-main">
                 {/* Getting started */}

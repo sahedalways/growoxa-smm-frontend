@@ -61,6 +61,9 @@ export default function Page() {
               <Link className="nav-link transition" href="/about/">
                 About
               </Link>
+              <Link className="nav-link transition hidden lg:inline" href="/how-it-works/">
+                How it works
+              </Link>
               <Link className="nav-link transition" href="/services/">
                 Services
               </Link>
@@ -146,6 +149,12 @@ export default function Page() {
                 href="/about/"
               >
                 About
+              </Link>
+              <Link
+                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
+                href="/how-it-works/"
+              >
+                How it works
               </Link>
               <Link
                 className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
