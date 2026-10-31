@@ -2,127 +2,11 @@ import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
 import Image from "next/image";
 import AnimatedGrowthMark from "../../components/AnimatedGrowthMark";
+import OrderSteps from "../../components/OrderSteps";
 
 import { BrandLogoLink } from "../../components/site/BrandLogo";
 import { SiteFooter } from "../../components/site/SiteFooter";
 import { SupportButton } from "../../components/site/SupportButton";
-
-/** The four order steps, mirroring the home-page timeline copy. */
-const STEPS = [
-  {
-    number: "01",
-    side: "step-card--left",
-    title: "Create your account",
-    copy: "Sign up in seconds — no setup fee, no commitments. Your dashboard opens straight away, with everything on one screen.",
-    action: "Start free",
-    icon: (
-      <>
-        <circle
-          cx={10}
-          cy={8}
-          r="3.5"
-          stroke="currentColor"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M4 20c1-3.5 3.5-5 6-5s5 1.5 6 5M18.5 8v6M15.5 11h6"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-      </>
-    ),
-  },
-  {
-    number: "02",
-    side: "step-card--right",
-    title: "Add funds securely",
-    copy: "Top up your balance with bKash, Nagad or crypto. You only add what you plan to spend, and orders start the moment the payment lands.",
-    action: "Flexible options",
-    icon: (
-      <>
-        <rect
-          x={3}
-          y="5.5"
-          width={18}
-          height={14}
-          rx={3}
-          stroke="currentColor"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M3 10h18M7 15h4"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-        />
-      </>
-    ),
-  },
-  {
-    number: "03",
-    side: "step-card--left",
-    title: "Choose a service",
-    copy: "Browse the catalog for your platform and check the service details — start time, average delivery time, order limits, refill terms and the rate per 1,000 are all listed before you order.",
-    action: "1,200+ choices",
-    icon: (
-      <>
-        <rect
-          x={4}
-          y={4}
-          width={7}
-          height={7}
-          rx={2}
-          stroke="currentColor"
-          strokeWidth="1.6"
-        />
-        <rect
-          x={13}
-          y={4}
-          width={7}
-          height={7}
-          rx={2}
-          stroke="currentColor"
-          strokeWidth="1.6"
-        />
-        <rect
-          x={4}
-          y={13}
-          width={7}
-          height={7}
-          rx={2}
-          stroke="currentColor"
-          strokeWidth="1.6"
-        />
-        <rect
-          x={13}
-          y={13}
-          width={7}
-          height={7}
-          rx="3.5"
-          fill="currentColor"
-          opacity=".85"
-        />
-      </>
-    ),
-  },
-  {
-    number: "04",
-    side: "step-card--right",
-    title: "Place your order",
-    copy: "Add your link, confirm the quantity, and follow the order from your dashboard as the status moves along.",
-    action: "That's it ✓",
-    icon: (
-      <path
-        d="M21 3 10.5 13.5M21 3l-7 18-3.5-7.5L3 10z"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    ),
-  },
-];
 
 /** The happy path an order takes: three stages on the journey rail. */
 const ORDER_STAGES = [
@@ -329,18 +213,6 @@ const FAQS = [
     ),
   },
 ];
-
-const checkChip = (text) => (
-  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-xs text-slate-300">
-    <span
-      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint"
-      aria-hidden="true"
-    >
-      ✓
-    </span>
-    {text}
-  </span>
-);
 
 export const metadata = {
   title: "How it Works | Growoxa",
@@ -681,14 +553,6 @@ export default function Page() {
                     </svg>
                   </Link>
                 </div>
-                <div
-                  data-intro-order={5}
-                  className="hero-intro-item mt-6 flex flex-wrap items-center gap-x-4 gap-y-3"
-                >
-                  {checkChip("Free to join — no setup fee")}
-                  {checkChip("Just your link — never a password")}
-                  {checkChip("bKash, Nagad or crypto top-ups")}
-                </div>
               </div>
             </div>
           </section>
@@ -718,61 +582,7 @@ export default function Page() {
                 these four steps from sign-up to tracking your first order.
               </p>
             </div>
-            <div className="step-timeline-wrap relative mt-12">
-              <div className="step-line" aria-hidden="true">
-                <span id="step-line-fill" />
-              </div>
-              <ol
-                id="step-timeline"
-                className="step-timeline grid"
-                aria-label="Four steps to place an order"
-              >
-                {STEPS.map((step) => (
-                  <li key={step.number} className={`step-card ${step.side}`}>
-                    <span className="step-number" aria-hidden="true">
-                      {step.number}
-                    </span>
-                    <div className="step-content premium-card rounded-2xl border border-white/[0.07] bg-[#0b1711] p-5 sm:p-6">
-                      <div className="step-title-row">
-                        <span className="mini-icon">
-                          <svg
-                            viewBox="0 0 24 24"
-                            className="h-5 w-5"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            {step.icon}
-                          </svg>
-                        </span>
-                        <h3 className="text-lg font-semibold tracking-[-.02em]">
-                          {step.title}
-                        </h3>
-                      </div>
-                      <p className="mt-2.5 text-xs leading-6 text-muted">
-                        {step.copy}
-                      </p>
-                      <span className="step-action mt-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-mint">
-                        {step.action}
-                        <svg
-                          className="h-3.5 w-3.5"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          aria-hidden="true"
-                        >
-                          <path
-                            d="M4 10h12m-5-5 5 5-5 5"
-                            stroke="currentColor"
-                            strokeWidth="1.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
+            <OrderSteps />
           </section>
           {/* After you order — the statuses */}
           <section
