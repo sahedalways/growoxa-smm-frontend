@@ -2,9 +2,12 @@ import PageScripts from "../../components/PageScripts";
 import RegisterForm from "../../components/auth/RegisterForm";
 import Link from "next/link";
 import Image from "next/image";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { SiteHeader } from "../../components/site/SiteHeader";
 import { SiteFooter } from "../../components/site/SiteFooter";
 import { SupportButton } from "../../components/site/SupportButton";
+import { AUTH_COOKIE } from "../../lib/bff";
 
 export const metadata = {
   title: "Create your account | Growoxa",
@@ -26,6 +29,12 @@ export default async function Page({ searchParams }) {
     !params.next.startsWith("//")
       ? params.next
       : null;
+
+  const store = await cookies();
+  if (store.get(AUTH_COOKIE)) {
+    redirect("/dashboard/");
+  }
+
   return (
     <>
       <a

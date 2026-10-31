@@ -2,9 +2,12 @@ import PageScripts from "../components/PageScripts";
 import ServicePicker from "../components/ServicePicker";
 import Link from "next/link";
 import Image from "next/image";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 import { BrandLogoLink } from "../components/site/BrandLogo";
 import { getSiteSettings } from "../lib/siteSettings";
+import { AUTH_COOKIE } from "../lib/bff";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { SupportButton } from "../components/site/SupportButton";
 import TestimonialMarquee from "../components/site/TestimonialMarquee";
@@ -41,7 +44,12 @@ export async function generateMetadata() {
   };
 }
 
-export default function Page() {
+export default async function Page() {
+  const store = await cookies();
+  if (store.get(AUTH_COOKIE)) {
+    redirect("/dashboard/");
+  }
+
   return (
     <>
       <a
