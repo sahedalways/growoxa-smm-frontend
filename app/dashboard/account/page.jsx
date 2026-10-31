@@ -268,7 +268,7 @@ export default function AccountPage() {
   };
 
   return (
-    <div className="dash-page">
+    <div className="dash-page dash-account-page">
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">Account</p>

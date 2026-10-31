@@ -37,9 +37,6 @@ const NAV_ITEMS = [
   { href: "/dashboard/account/", label: "Account", icon: SettingsIcon },
 ];
 
-/* The authenticated shell: fixed sidebar on desktop, slide-over on mobile.
- * `onBalance` lets any page push a fresh balance into the sidebar chip after
- * an order or a deposit, without every page fetching `me` again. */
 export default function DashboardShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -64,15 +61,11 @@ export default function DashboardShell({ children }) {
     loadUser();
   }, [loadUser]);
 
-  // Settings saves a new name → the shell re-pulls /me so the sidebar,
-  // balance chip and header update without a full page reload.
   useEffect(() => {
     window.addEventListener("dash:user-updated", loadUser);
     return () => window.removeEventListener("dash:user-updated", loadUser);
   }, [loadUser]);
 
-  // One shared modal for every submit result in the dashboard: pages call
-  // notify(tone, message) from lib/client-api and it lands here.
   const [notice, setNotice] = useState(null);
   useEffect(() => {
     const onNotice = (event) => {
@@ -100,14 +93,10 @@ export default function DashboardShell({ children }) {
     router.refresh();
   }, [loggingOut, router]);
 
-  // Branding comes from the shared settings context (which refreshes itself on
-  // every mount) rather than a second copy of the cache, so an admin logo or
-  // footer edit reaches the dashboard too.
   const {
     brandName,
     brandLogo,
     footerText,
-    footerLogo,
     footerCredit,
     footerCreditUrl,
   } = useSite();
@@ -122,8 +111,7 @@ export default function DashboardShell({ children }) {
         <Image
           src={brandLogo}
           alt={brandName}
-          className="h-8"
-          style={{ width: "auto", height: "2rem" }}
+          className="dash-brand-logo"
           width={1271}
           height={291}
           quality={90}
@@ -133,9 +121,10 @@ export default function DashboardShell({ children }) {
 
       <nav className="dash-nav-list" aria-label="Dashboard">
         {NAV_ITEMS.map(({ href, label, icon: ItemIcon, exact }) => {
-          const active = exact
-            ? pathname === href
-            : pathname === href || pathname.startsWith(href.replace(/\/$/, ""));
+          const active =
+            exact
+              ? pathname === href
+              : pathname === href || pathname.startsWith(href.replace(/\/$/, ""));
           return (
             <Link
               key={href}
@@ -159,9 +148,7 @@ export default function DashboardShell({ children }) {
             <div className="dash-user-meta">
               <span className="dash-user-name">{user.username}</span>
               <span className="dash-user-balance">
-                {user.tier ? (
-                  <span className="dash-user-tier"> {user.tier}</span>
-                ) : null}
+                {user.tier ? <span className="dash-user-tier">{user.tier}</span> : null}
               </span>
             </div>
           </div>
@@ -233,9 +220,7 @@ export default function DashboardShell({ children }) {
               }
             >
               <span className="dash-balance-chip-text">
-                <span className="dash-balance-chip-label">
-                  Available balance
-                </span>
+                <span className="dash-balance-chip-label">Available balance</span>
                 <span className="dash-balance-chip-amount">
                   {user ? formatMoney(user.balance, user.currency) : "…"}
                 </span>
@@ -246,10 +231,12 @@ export default function DashboardShell({ children }) {
             </Link>
           </div>
         </header>
-        <main className="dash-content">{children}</main>
+        <main className={`dash-content${pathname.startsWith("/dashboard/orders") ? " dash-content-orders" : ""}`}>
+          {children}
+        </main>
         <footer className="dash-footer">
           <div className="dash-footer-inner">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
               <p className="dash-footer-copy m-0">{footerText}</p>
               <p className="dash-footer-dev m-0">
                 <a
@@ -261,16 +248,6 @@ export default function DashboardShell({ children }) {
                 </a>
               </p>
             </div>
-            <Image
-              src={footerLogo}
-              alt=""
-              aria-hidden="true"
-              className="dash-footer-watermark"
-              style={{ height: "32px", width: "auto" }}
-              width={1271}
-              height={291}
-              quality={90}
-            />
           </div>
         </footer>
       </div>

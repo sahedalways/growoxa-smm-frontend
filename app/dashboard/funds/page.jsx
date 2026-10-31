@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   dashboardFetch,
   formatMoney,
@@ -10,6 +11,7 @@ import {
 } from "../../../lib/client-api";
 import StatusBadge from "../../../components/dashboard/StatusBadge";
 import PaymentInstructions from "../../../components/dashboard/PaymentInstructions";
+import { ArrowIcon, DepositIcon } from "../../../components/dashboard/icons";
 
 /* Shown only while the method APIs are unreachable. These entries carry no
  * id, so the wizard stops before the form — filing needs a real method. */
@@ -545,14 +547,23 @@ export default function FundsPage() {
           <h1 className="dash-title">Add Funds</h1>
         </div>
         <div className="dash-page-actions">
-          <Link href="/dashboard/deposits/" className="btn-secondary">
-            Deposits
+          <Link href="/dashboard/deposits/" className="btn-secondary dash-funds-deposits">
+            <DepositIcon aria-hidden="true" />
+            <span>Deposits</span>
+            <ArrowIcon aria-hidden="true" className="dash-funds-deposits-arrow" />
           </Link>
         </div>
       </header>
 
       <section className="dash-stats">
-        <article className="dash-stat premium-card">
+        <article className="dash-stat premium-card stat-balance dash-funds-balance">
+          <Image
+            src="/assets/Balance.png"
+            alt=""
+            width={96}
+            height={96}
+            className="dash-stat-image"
+          />
           <p className="dash-stat-label">Balance</p>
           <p className="dash-stat-value">
             {loading && !wallet ? "…" : formatMoney(wallet?.balance ?? 0, wallet?.currency ?? "USD")}

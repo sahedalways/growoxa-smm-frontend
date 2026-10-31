@@ -99,34 +99,44 @@ export default function TransactionsPage() {
           <label className="dash-filters-label" htmlFor="txn-type">
             Type
           </label>
-          <select
-            id="txn-type"
-            className="pg-control"
-            value={filters.type}
-            onChange={(event) => applyFilter({ type: event.target.value })}
-          >
-            <option value="">All types</option>
-            {(state.payload?.types || []).map((type) => (
-              <option key={type} value={type}>
-                {type.replace(/_/g, " ")}
-              </option>
-            ))}
-          </select>
+          <div className="pg-select-wrap">
+            <select
+              id="txn-type"
+              className="pg-control pg-select"
+              value={filters.type}
+              onChange={(event) => applyFilter({ type: event.target.value })}
+            >
+              <option value="">All types</option>
+              {(state.payload?.types || []).map((type) => (
+                <option key={type} value={type}>
+                  {type.replace(/_/g, " ")}
+                </option>
+              ))}
+            </select>
+            <svg className="pg-select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
         <div className="dash-filters-field">
           <label className="dash-filters-label" htmlFor="txn-dir">
             Direction
           </label>
-          <select
-            id="txn-dir"
-            className="pg-control"
-            value={filters.direction}
-            onChange={(event) => applyFilter({ direction: event.target.value })}
-          >
-            <option value="">All</option>
-            <option value="in">Credit (In)</option>
-            <option value="out">Debit (Out)</option>
-          </select>
+          <div className="pg-select-wrap">
+            <select
+              id="txn-dir"
+              className="pg-control pg-select"
+              value={filters.direction}
+              onChange={(event) => applyFilter({ direction: event.target.value })}
+            >
+              <option value="">All</option>
+              <option value="in">Credit (In)</option>
+              <option value="out">Debit (Out)</option>
+            </select>
+            <svg className="pg-select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
         <div className="dash-filters-field">
           <label className="dash-filters-label" htmlFor="txn-from">
@@ -158,15 +168,20 @@ export default function TransactionsPage() {
           <label className="dash-filters-label" htmlFor="txn-sort">
             Sort
           </label>
-          <select
-            id="txn-sort"
-            className="pg-control"
-            value={filters.sort}
-            onChange={(event) => applyFilter({ sort: event.target.value })}
-          >
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-          </select>
+          <div className="pg-select-wrap">
+            <select
+              id="txn-sort"
+              className="pg-control pg-select"
+              value={filters.sort}
+              onChange={(event) => applyFilter({ sort: event.target.value })}
+            >
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+            <svg className="pg-select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
       </div>
 

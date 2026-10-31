@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import {
   dashboardFetch,
   formatDateTime,
@@ -97,7 +98,7 @@ export default function OrdersPage() {
   const orders = Array.isArray(state.payload?.data) ? state.payload.data : [];
 
   return (
-    <div className="dash-page">
+    <div className="dash-page dash-orders-page">
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">Orders</p>
@@ -108,7 +109,7 @@ export default function OrdersPage() {
         </button>
       </header>
 
-      <div className="dash-tabs" role="tablist" aria-label="Filter orders by status">
+      <div className="dash-tabs dash-orders-tabs" role="tablist" aria-label="Filter orders by status">
         {STATUS_TABS.map((tab) => (
           <button
             key={tab.value || "all"}
@@ -123,7 +124,7 @@ export default function OrdersPage() {
         ))}
       </div>
 
-      <section className="dash-card premium-card" aria-label="Orders list">
+      <section className="dash-card premium-card dash-orders-card" aria-label="Orders list">
         {state.error ? (
           <p className="pg-status is-visible" data-tone="error" role="alert">
             {state.error}
@@ -133,7 +134,17 @@ export default function OrdersPage() {
         {state.loading && !state.payload ? (
           <p className="dash-empty">Loading orders…</p>
         ) : orders.length === 0 && !state.error ? (
-          <div className="dash-empty">
+          <div className="dash-empty dash-orders-empty">
+            {!status ? (
+              <Image
+                src="/assets/orders-empty-state.png"
+                alt=""
+                width={1742}
+                height={903}
+                className="dash-orders-empty-art"
+                aria-hidden="true"
+              />
+            ) : null}
             <p>
               {status
                 ? `No ${status} orders.`

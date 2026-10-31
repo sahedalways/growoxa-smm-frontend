@@ -135,38 +135,48 @@ export default function DepositsPage() {
           <label className="dash-filters-label" htmlFor="dep-method">
             Payment method
           </label>
-          <select
-            id="dep-method"
-            className="pg-control"
-            value={filters.method}
-            onChange={(event) => applyFilter({ method: event.target.value })}
-          >
-            <option value="">All methods</option>
-            {methodOptions.map((method) => (
-              <option key={method} value={method}>
-                {method}
-              </option>
-            ))}
-          </select>
+          <div className="pg-select-wrap">
+            <select
+              id="dep-method"
+              className="pg-control pg-select"
+              value={filters.method}
+              onChange={(event) => applyFilter({ method: event.target.value })}
+            >
+              <option value="">All methods</option>
+              {methodOptions.map((method) => (
+                <option key={method} value={method}>
+                  {method}
+                </option>
+              ))}
+            </select>
+            <svg className="pg-select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
 
         <div className="dash-filters-field">
           <label className="dash-filters-label" htmlFor="dep-status">
             Status
           </label>
-          <select
-            id="dep-status"
-            className="pg-control"
-            value={filters.status}
-            onChange={(event) => applyFilter({ status: event.target.value })}
-          >
-            <option value="">All statuses</option>
-            {STATUSES.map((status) => (
-              <option key={status.value} value={status.value}>
-                {status.label}
-              </option>
-            ))}
-          </select>
+          <div className="pg-select-wrap">
+            <select
+              id="dep-status"
+              className="pg-control pg-select"
+              value={filters.status}
+              onChange={(event) => applyFilter({ status: event.target.value })}
+            >
+              <option value="">All statuses</option>
+              {STATUSES.map((status) => (
+                <option key={status.value} value={status.value}>
+                  {status.label}
+                </option>
+              ))}
+            </select>
+            <svg className="pg-select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
 
         <div className="dash-filters-field dash-filters-field-wide">
@@ -231,18 +241,34 @@ export default function DepositsPage() {
           <label className="dash-filters-label" htmlFor="dep-sort">
             Sort
           </label>
-          <select
-            id="dep-sort"
-            className="pg-control"
-            value={filters.sort}
-            onChange={(event) => applyFilter({ sort: event.target.value })}
-          >
-            {SORTS.map((sort) => (
-              <option key={sort.value} value={sort.value}>
-                {sort.label}
-              </option>
-            ))}
-          </select>
+          <div className="pg-select-wrap">
+            <select
+              id="dep-sort"
+              className="pg-control pg-select"
+              value={filters.sort}
+              onChange={(event) => applyFilter({ sort: event.target.value })}
+            >
+              {SORTS.map((sort) => (
+                <option key={sort.value} value={sort.value}>
+                  {sort.label}
+                </option>
+              ))}
+            </select>
+            <svg
+              className="pg-select-chevron"
+              viewBox="0 0 20 20"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="m5 7.5 5 5 5-5"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
         </div>
       </div>
 

@@ -328,27 +328,43 @@ export default function NewOrderPage() {
                   <label className="pg-label" htmlFor="order-category">
                     Category
                   </label>
-                  <select
-                    className="pg-control"
-                    id="order-category"
-                    value={activeCategory?.slug ?? ""}
-                    disabled={Boolean(search.trim()) || categories.length === 0}
-                    onChange={(event) => {
-                      const next = categories.find(
-                        (category) => category.slug === event.target.value,
-                      );
-                      if (next) setActiveCategory(next);
-                    }}
-                  >
-                    {categories.length === 0 ? (
-                      <option value="">Loading…</option>
-                    ) : null}
-                    {categories.map((category) => (
-                      <option key={category.slug} value={category.slug}>
-                        {category.name}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="pg-select-wrap">
+                    <select
+                      className="pg-control pg-select"
+                      id="order-category"
+                      value={activeCategory?.slug ?? ""}
+                      disabled={Boolean(search.trim()) || categories.length === 0}
+                      onChange={(event) => {
+                        const next = categories.find(
+                          (category) => category.slug === event.target.value,
+                        );
+                        if (next) setActiveCategory(next);
+                      }}
+                    >
+                      {categories.length === 0 ? (
+                        <option value="">Loading…</option>
+                      ) : null}
+                      {categories.map((category) => (
+                        <option key={category.slug} value={category.slug}>
+                          {category.name}
+                        </option>
+                      ))}
+                    </select>
+                    <svg
+                      className="pg-select-chevron"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m5 7.5 5 5 5-5"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </div>
                 </div>
 
                 <div className="pg-field dash-catalog-field">

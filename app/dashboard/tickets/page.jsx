@@ -7,7 +7,7 @@ import {
   formatDateTime,
   notify,
 } from "../../../lib/client-api";
-import { RefreshIcon } from "../../../components/dashboard/icons";
+import { RefreshIcon, TicketIcon } from "../../../components/dashboard/icons";
 
 const STATUS_TABS = [
   { value: "", label: "All" },
@@ -102,7 +102,7 @@ export default function TicketsPage() {
   };
 
   return (
-    <div className="dash-page">
+    <div className="dash-page dash-tickets-page">
       <header className="dash-page-head">
         <div>
           <p className="dash-eyebrow">Support</p>
@@ -115,7 +115,7 @@ export default function TicketsPage() {
         <div className="dash-page-actions">
           <button
             type="button"
-            className="btn-secondary"
+            className="btn-secondary dash-tickets-refresh"
             onClick={load}
             disabled={state.loading}
           >
@@ -157,18 +157,34 @@ export default function TicketsPage() {
               <label className="pg-label" htmlFor="ticket-priority">
                 Priority
               </label>
-              <select
-                className="pg-control"
-                id="ticket-priority"
-                value={form.priority}
-                onChange={(e) => setForm({ ...form, priority: e.target.value })}
-              >
-                {PRIORITIES.map((level) => (
-                  <option key={level.value} value={level.value}>
-                    {level.label}
-                  </option>
-                ))}
-              </select>
+              <div className="pg-select-wrap">
+                <select
+                  className="pg-control pg-select"
+                  id="ticket-priority"
+                  value={form.priority}
+                  onChange={(e) => setForm({ ...form, priority: e.target.value })}
+                >
+                  {PRIORITIES.map((level) => (
+                    <option key={level.value} value={level.value}>
+                      {level.label}
+                    </option>
+                  ))}
+                </select>
+                <svg
+                  className="pg-select-chevron"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m5 7.5 5 5 5-5"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
             </div>
           </div>
 
@@ -222,9 +238,12 @@ export default function TicketsPage() {
             {state.error}
           </p>
         ) : state.tickets.length === 0 ? (
-          <p className="dash-empty">
-            No tickets here yet. Open one above and we will get back to you.
-          </p>
+          <div className="dash-empty dash-tickets-empty">
+            <span className="dash-tickets-empty-icon" aria-hidden="true">
+              <TicketIcon />
+            </span>
+            <p>No tickets here yet. Open one above and we will get back to you.</p>
+          </div>
         ) : (
           <ul className="dash-ticket-list">
             {state.tickets.map((ticket) => (
