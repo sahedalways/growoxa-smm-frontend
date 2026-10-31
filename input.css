@@ -244,6 +244,34 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 .step-card { position: relative; z-index: 1; display: grid; min-width: 0; min-height: 168px; grid-template-columns: 48px minmax(0,1fr); align-items: center; gap: 1rem; }
 /* Order journey on the How it works page: stage nodes sit on a glowing rail. */
 .status-rail { position: absolute; top: 27px; left: 16.667%; right: 16.667%; height: 2px; overflow: hidden; background: linear-gradient(90deg, rgba(255,205,121,.35), rgba(71,223,160,.42) 52%, rgba(189,255,74,.45)); }
+@media (max-width: 639px) {
+  .status-journey ol > li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: start;
+    column-gap: 1rem;
+    row-gap: .5rem;
+    text-align: left;
+  }
+  .status-journey ol > li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 56px;
+    bottom: calc(-2.5rem - 28px);
+    left: 27px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(255,205,121,.7), rgba(71,223,160,.55) 52%, rgba(189,255,74,.65));
+    box-shadow: 0 0 8px rgba(71,223,160,.2);
+  }
+  .status-journey .status-node { z-index: 1; grid-column: 1; grid-row: 1 / span 2; }
+  .status-journey .status-node-badge--1,
+  .status-journey .status-node-badge--2,
+  .status-journey .status-node-badge--3 { grid-column: 2; justify-self: start; margin-top: 0; }
+  .status-journey ol > li > p { grid-column: 2; max-width: none; margin-top: 0; }
+}
 
 /* ---------- Order journey choreography — one 4.2s master loop ----------
    0-6%   comet ignites at Pending     → node-1 flare + ripple + badge flash
@@ -252,11 +280,12 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
    30-46% travels to Completed         → chevron 2 lights (~38%)
    46-62% dwells at Completed          → node-3 flare + ripple + badge flash
    52-70% completion sparks burst
-   62-88% comet fades out, hidden teleport back to Pending
-   The node/chevron/spark loops share this timeline through negative
-   animation-delays (phase shifts), e.g. node 2 flares at 22% of the loop
-   ⇔ delay -0.924s. Every loop's resting state equals the static look, so
-   the site-wide reduced-motion switch collapses the show harmlessly. */
+   62-80% comet fades out at Completed; the loop restarts at Pending
+   The node/chevron/spark loops share this timeline through delays offset
+   from each animation's trigger keyframe, so node 2 flares at 22% (its 6%
+   flare keyframe uses a 0.672s delay).
+   Every loop's resting state equals the static look, so the site-wide
+   reduced-motion switch collapses the show harmlessly. */
 
 /* Rail: static gradient line with energy dashes flowing along it. */
 .status-rail::before {
@@ -268,7 +297,7 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 }
 @keyframes dash-flow {
   from { background-position-x: 0; }
-  to { background-position-x: -26px; }
+  to { background-position-x: 26px; }
 }
 
 /* Comet: bright head + trailing streak + a blurred light bed, all sharing
@@ -312,16 +341,14 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
   animation: journey-travel 4.2s linear infinite;
 }
 @keyframes journey-travel {
-  0% { left: 16.667%; opacity: 0; animation-timing-function: ease-out; }
+  0% { left: 16.667%; opacity: 0; visibility: visible; animation-timing-function: ease-out; }
   3% { opacity: 1; }
   6% { left: 16.667%; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
   22% { left: 50%; }
   30% { left: 50%; animation-timing-function: cubic-bezier(.4, 0, .3, 1); }
   46% { left: 83.333%; }
   62% { left: 83.333%; opacity: 1; animation-timing-function: ease-in; }
-  80% { left: 83.333%; opacity: 0; }
-  88% { left: 16.667%; opacity: 0; }
-  100% { left: 16.667%; opacity: 0; }
+  80%, 100% { left: 83.333%; opacity: 0; visibility: hidden; }
 }
 
 /* Stage nodes: quiet breathing between beats, a tone-colored flare and an
@@ -351,9 +378,12 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
   opacity: 0;
   animation: node-ripple 4.2s ease-out infinite;
 }
-.status-node--1::before, .status-node--1::after { animation-delay: 0s; }
-.status-node--2::before, .status-node--2::after { animation-delay: -.924s; }
-.status-node--3::before, .status-node--3::after { animation-delay: -1.932s; }
+.status-node--1::before { animation-delay: -.252s; }
+.status-node--1::after { animation-delay: -.168s; }
+.status-node--2::before { animation-delay: .672s; }
+.status-node--2::after { animation-delay: .756s; }
+.status-node--3::before { animation-delay: 1.68s; }
+.status-node--3::after { animation-delay: 1.764s; }
 @keyframes node-flare {
   0%, 100% { opacity: 0; transform: scale(.72); }
   6% { opacity: .6; transform: scale(1.12); }
@@ -369,9 +399,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 .status-node-badge--1, .status-node-badge--2, .status-node-badge--3 {
   animation: badge-flare 4.2s ease-out infinite;
 }
-.status-node-badge--1 { animation-delay: 0s; }
-.status-node-badge--2 { animation-delay: -.924s; }
-.status-node-badge--3 { animation-delay: -1.932s; }
+.status-node-badge--1 { animation-delay: -.21s; }
+.status-node-badge--2 { animation-delay: .714s; }
+.status-node-badge--3 { animation-delay: 1.722s; }
 @keyframes badge-flare {
   0%, 100% { filter: brightness(1); }
   5% { filter: brightness(1.55); }
@@ -380,8 +410,8 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
 
 /* Chevrons: light up in sequence as the comet passes through. */
 .status-chevron svg { animation: chevron-pass 4.2s ease-out infinite; }
-.status-chevron--1 svg { animation-delay: -.546s; }
-.status-chevron--2 svg { animation-delay: -1.596s; }
+.status-chevron--1 svg { animation-delay: .336s; }
+.status-chevron--2 svg { animation-delay: 1.386s; }
 @keyframes chevron-pass {
   0%, 100% { transform: translateX(0) scale(1); filter: brightness(1); }
   5% { transform: translateX(3px) scale(1.2); filter: brightness(1.9); }
@@ -399,9 +429,9 @@ button:disabled, input:disabled { cursor: not-allowed; opacity: .68; }
   opacity: 0;
   animation: spark-burst 4.2s ease-out infinite;
 }
-.status-spark--1 { top: 3px; right: 5px; --spark-x: 8px; --spark-y: -10px; animation-delay: -2.184s; }
-.status-spark--2 { top: 25px; right: -2px; --spark-x: 12px; --spark-y: 1px; animation-delay: -2.084s; }
-.status-spark--3 { bottom: 3px; right: 8px; --spark-x: 7px; --spark-y: 10px; animation-delay: -1.984s; }
+.status-spark--1 { top: 3px; right: 5px; --spark-x: 8px; --spark-y: -10px; animation-delay: 1.848s; }
+.status-spark--2 { top: 25px; right: -2px; --spark-x: 12px; --spark-y: 1px; animation-delay: 2.268s; }
+.status-spark--3 { bottom: 3px; right: 8px; --spark-x: 7px; --spark-y: 10px; animation-delay: 2.604s; }
 @keyframes spark-burst {
   0%, 100% { opacity: 0; transform: translate(0, 0) scale(.5); }
   8% { opacity: 1; transform: translate(0, 0) scale(1); }
