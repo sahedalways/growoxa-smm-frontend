@@ -4,7 +4,7 @@ import Image from "next/image";
 import AnimatedGrowthMark from "../../components/AnimatedGrowthMark";
 import OrderSteps from "../../components/OrderSteps";
 
-import { BrandLogoLink } from "../../components/site/BrandLogo";
+import { SiteHeader } from "../../components/site/SiteHeader";
 import { SiteFooter } from "../../components/site/SiteFooter";
 import { SupportButton } from "../../components/site/SupportButton";
 
@@ -236,155 +236,7 @@ export default function Page() {
         Skip to content
       </a>
       <div className="min-h-screen overflow-x-clip">
-        {/* Navigation: shared home-page component, with How it works active. */}
-        <header className="site-header sticky top-0 z-50">
-          <nav
-            className="nav-inner site-container flex items-center justify-between"
-            aria-label="Main navigation"
-          >
-            <BrandLogoLink />
-            <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
-              <Link className="nav-link transition" href="/">
-                Home
-              </Link>
-              <Link className="nav-link transition" href="/about/">
-                About
-              </Link>
-              <Link
-                className="nav-link transition hidden lg:inline"
-                href="/how-it-works/"
-                aria-current="location"
-              >
-                How it works
-              </Link>
-              <Link className="nav-link transition" href="/services/">
-                Services
-              </Link>
-              <Link className="nav-link transition" href="/api/">
-                API
-              </Link>
-              <Link className="nav-link transition" href="/blog/">
-                Blog
-              </Link>
-              <Link className="nav-link transition" href="/contact/">
-                Contact
-              </Link>
-            </div>
-            <div className="hidden items-center gap-3 nav:flex">
-              <Link
-                href="/login/"
-                className="px-3 py-2 text-[13px] font-semibold text-slate-200 transition"
-              >
-                Log in
-              </Link>
-              <Link
-                href="/register/"
-                className="btn-primary min-h-10 rounded-lg px-4 text-[13px]"
-              >
-                Sign up <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
-            <button
-              id="menu-toggle"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-white nav:hidden"
-              aria-label="Open menu"
-              aria-expanded="false"
-              aria-controls="mobile-menu"
-            >
-              <svg
-                id="menu-open-icon"
-                viewBox="0 0 24 24"
-                className="h-5 w-5"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M4 7h16M4 12h16M4 17h16"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <svg
-                id="menu-close-icon"
-                viewBox="0 0 24 24"
-                className="hidden h-5 w-5"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="m6 6 12 12M18 6 6 18"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-          </nav>
-          <div
-            id="mobile-menu"
-            className="mobile-menu site-container pb-4 nav:hidden"
-            hidden
-          >
-            <div className="grid gap-1 rounded-2xl border border-white/10 bg-[#0c1912] p-3 shadow-card">
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/"
-              >
-                Home
-              </Link>
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/about/"
-              >
-                About
-              </Link>
-              <Link
-                className="nav-link rounded-lg bg-mint/[0.08] px-3 py-2.5 text-sm text-lime"
-                href="/how-it-works/"
-                aria-current="location"
-              >
-                How it works
-              </Link>
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/services/"
-              >
-                Services
-              </Link>
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/api/"
-              >
-                API
-              </Link>
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/blog/"
-              >
-                Blog
-              </Link>
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/contact/"
-              >
-                Contact
-              </Link>
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
-                href="/login/"
-              >
-                Log in
-              </Link>
-              <Link
-                className="nav-link rounded-lg px-3 py-2.5 text-sm text-lime"
-                href="/register/"
-              >
-                Sign up
-              </Link>
-            </div>
-          </div>
-        </header>
+        <SiteHeader />
         <main id="main">
           {/* Hero */}
           <section
@@ -431,7 +283,7 @@ export default function Page() {
               <div className="relative z-10 max-w-[620px]">
                 <div
                   data-intro-order={1}
-                  className="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-slate-200 shadow-[0_4px_24px_rgba(0,0,0,.16)]"
+                  className="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-mint"
                 >
                   <span className="hero-badge-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" focusable="false">
@@ -639,7 +491,7 @@ export default function Page() {
                   aria-hidden="true"
                 />
                 <span
-                  className="status-chevron status-chevron--1 absolute top-4 left-1/3 hidden h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1711] text-mint sm:flex"
+                  className="status-chevron status-chevron--1 absolute top-4 left-1/3 hidden h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1711] text-mint shadow-card"
                   aria-hidden="true"
                 >
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none">
@@ -653,7 +505,7 @@ export default function Page() {
                   </svg>
                 </span>
                 <span
-                  className="status-chevron status-chevron--2 absolute top-4 left-2/3 hidden h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1711] text-lime sm:flex"
+                  className="status-chevron status-chevron--2 absolute top-4 left-2/3 hidden h-6 w-6 -translate-x-1/2 items-center justify-center rounded-full border border-white/10 bg-[#0b1711] text-mint shadow-card"
                   aria-hidden="true"
                 >
                   <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none">
