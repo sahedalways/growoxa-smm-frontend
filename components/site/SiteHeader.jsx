@@ -1,11 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BrandLogoLink } from "./BrandLogo";
 import { useSite } from "./SiteContext";
 
 export function SiteHeader() {
   const { brandName } = useSite();
+  const pathname = usePathname();
+
+  const isCurrent = (href) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(href);
+  };
 
   return (
     <header className="site-header sticky top-0 z-50">
@@ -15,25 +22,53 @@ export function SiteHeader() {
       >
         <BrandLogoLink />
         <div className="hidden items-center gap-8 text-[13px] font-medium text-slate-300 nav:flex">
-          <Link className="nav-link transition" href="/">
+          <Link
+            className="nav-link transition"
+            href="/"
+            aria-current={isCurrent("/") ? "page" : undefined}
+          >
             Home
           </Link>
-          <Link className="nav-link transition" href="/about/">
+          <Link
+            className="nav-link transition"
+            href="/about/"
+            aria-current={isCurrent("/about/") ? "page" : undefined}
+          >
             About
           </Link>
-          <Link className="nav-link transition hidden lg:inline" href="/how-it-works/">
+          <Link
+            className="nav-link transition hidden lg:inline"
+            href="/how-it-works/"
+            aria-current={isCurrent("/how-it-works/") ? "page" : undefined}
+          >
             How it works
           </Link>
-          <Link className="nav-link transition" href="/services/">
+          <Link
+            className="nav-link transition"
+            href="/services/"
+            aria-current={isCurrent("/services/") ? "page" : undefined}
+          >
             Services
           </Link>
-          <Link className="nav-link transition" href="/api/">
+          <Link
+            className="nav-link transition"
+            href="/api/"
+            aria-current={isCurrent("/api/") ? "page" : undefined}
+          >
             API
           </Link>
-          <Link className="nav-link transition" href="/blog/">
+          <Link
+            className="nav-link transition"
+            href="/blog/"
+            aria-current={isCurrent("/blog/") ? "page" : undefined}
+          >
             Blog
           </Link>
-          <Link className="nav-link transition" href="/contact/">
+          <Link
+            className="nav-link transition"
+            href="/contact/"
+            aria-current={isCurrent("/contact/") ? "page" : undefined}
+          >
             Contact
           </Link>
         </div>
@@ -97,42 +132,49 @@ export function SiteHeader() {
           <Link
             className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
             href="/"
+            aria-current={isCurrent("/") ? "page" : undefined}
           >
             Home
           </Link>
           <Link
             className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
             href="/about/"
+            aria-current={isCurrent("/about/") ? "page" : undefined}
           >
             About
           </Link>
           <Link
             className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
             href="/how-it-works/"
+            aria-current={isCurrent("/how-it-works/") ? "page" : undefined}
           >
             How it works
           </Link>
           <Link
             className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
             href="/services/"
+            aria-current={isCurrent("/services/") ? "page" : undefined}
           >
             Services
           </Link>
           <Link
             className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
             href="/api/"
+            aria-current={isCurrent("/api/") ? "page" : undefined}
           >
             API
           </Link>
           <Link
             className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
             href="/blog/"
+            aria-current={isCurrent("/blog/") ? "page" : undefined}
           >
             Blog
           </Link>
           <Link
             className="nav-link rounded-lg px-3 py-2.5 text-sm text-slate-200"
             href="/contact/"
+            aria-current={isCurrent("/contact/") ? "page" : undefined}
           >
             Contact
           </Link>
