@@ -191,7 +191,7 @@ export default function DashboardOverviewPage() {
               </span>
             </p>
             <h1 className="dash-hero-title">
-              Welcome back, <span className="dash-hero-name">{username}</span>.
+              Welcome back, <span className="dash-hero-name">{username}</span>
             </h1>
             <p className="dash-hero-sub">
               Grow your portfolio with confidence.
