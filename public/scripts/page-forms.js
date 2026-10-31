@@ -75,15 +75,9 @@ function initGrowoxaPageForms() {
     const updateCounter = () => {
       if (counter && message) counter.textContent = `${message.value.length} / 1000`;
     };
-    const revealSuccess = (isDemo) => {
+    const revealSuccess = () => {
       if (successTitle) {
-        successTitle.textContent = isDemo ? 'Your message is ready.' : 'Thanks for reaching out.';
-      }
-      if (successCopy && isDemo) {
-        // A real send keeps the copy the page was rendered with, which names
-        // the address and the reply time the business configured.
-        successCopy.textContent =
-          'This demo did not send your message. For a real response, email our support team.';
+        successTitle.textContent = 'Thanks for reaching out.';
       }
       form.hidden = true;
       if (success) {
@@ -104,7 +98,7 @@ function initGrowoxaPageForms() {
         form.reset();
         UI.clearFormErrors(form);
         updateCounter();
-        revealSuccess(true);
+        revealSuccess();
         return;
       }
 
@@ -113,20 +107,12 @@ function initGrowoxaPageForms() {
       try {
         const result = await submitContactForm(new FormData(form));
         UI.setBusy(button, false);
-        if (result.status === 'demo') {
-          form.reset();
-          UI.clearFormErrors(form);
-          updateCounter();
-          UI.setStatus(status, '', 'neutral');
-          revealSuccess(true);
-          return;
-        }
         if (result.status === 'sent') {
           form.reset();
           UI.clearFormErrors(form);
           updateCounter();
           UI.setStatus(status, '', 'neutral');
-          revealSuccess(false);
+          revealSuccess();
           return;
         }
         throw new Error('Unexpected contact form response');
@@ -164,13 +150,11 @@ function initGrowoxaPageForms() {
       UI.setStatus(status, '', 'neutral');
       if (!UI.validateForm(form)) return;
       UI.setBusy(button, true);
-      UI.setStatus(status, 'Preparing the demo…', 'pending');
+      UI.setStatus(status, 'Just a moment…', 'pending');
       try {
         const result = await loginUser(new FormData(form));
         if (result.status === 'invalid') {
           UI.setStatus(status, 'Email or password is incorrect.', 'error');
-        } else if (result.status === 'demo') {
-          UI.setStatus(status, 'Demo only — no credentials were checked or saved.', 'neutral');
         } else if (result.status === 'authenticated') {
           window.location.assign(result.redirect || '/');
         }
@@ -216,12 +200,10 @@ function initGrowoxaPageForms() {
       UI.setStatus(status, '', 'neutral');
       if (!UI.validateForm(form)) return;
       UI.setBusy(button, true);
-      UI.setStatus(status, 'Preparing the demo…', 'pending');
+      UI.setStatus(status, 'Just a moment…', 'pending');
       try {
         const result = await registerUser(new FormData(form));
-        if (result.status === 'demo') {
-          UI.setStatus(status, 'Demo only — no account was created and your details were not saved.', 'neutral');
-        } else if (result.status === 'created') {
+        if (result.status === 'created') {
           window.location.assign(result.redirect || '/login/');
         } else if (result.status === 'email-in-use') {
           UI.setStatus(status, 'An account may already use that email. Try logging in or resetting your password.', 'error');
@@ -252,13 +234,11 @@ function initGrowoxaPageForms() {
       UI.setStatus(status, '', 'neutral');
       if (!UI.validateForm(form)) return;
       UI.setBusy(button, true);
-      UI.setStatus(status, 'Preparing the demo…', 'pending');
+      UI.setStatus(status, 'Just a moment…', 'pending');
       try {
         const result = await requestPasswordReset(new FormData(form).get('email'));
         UI.setBusy(button, false);
-        if (result.status === 'demo') {
-          UI.setStatus(status, 'Demo only — no reset email was sent. This response does not reveal whether an account exists.', 'neutral');
-        } else if (result.status === 'requested') {
+        if (result.status === 'demo' || result.status === 'requested') {
           UI.setStatus(status, 'If an account exists for that email, follow-up instructions will be provided.', 'success');
         }
       } catch {

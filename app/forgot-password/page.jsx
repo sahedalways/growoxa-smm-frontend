@@ -235,15 +235,6 @@ export default function Page() {
                   Reset your <span className="text-lime">password</span>
                 </h1>
 
-                <div className="pg-demo-notice mt-6" role="note">
-                  <span className="pg-demo-notice-mark" aria-hidden="true">
-                    i
-                  </span>
-                  <p>
-                    <strong>Demo only:</strong> password reset email isn’t
-                    connected, so no email will be sent.
-                  </p>
-                </div>
                 <form
                   id="reset-form"
                   className="pg-form mt-7 space-y-5"
@@ -265,13 +256,9 @@ export default function Page() {
                       data-validate
                       data-field-label="Email address"
                       data-error-id="reset-email-error"
-                      aria-describedby="reset-email-help reset-email-error"
+                      aria-describedby="reset-email-error"
                       aria-invalid="false"
                     />
-                    <p className="pg-help" id="reset-email-help">
-                      We won’t reveal whether an account exists for this
-                      address.
-                    </p>
                     <p className="pg-error" id="reset-email-error" hidden />
                   </div>
                   <p

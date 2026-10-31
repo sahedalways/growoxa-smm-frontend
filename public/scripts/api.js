@@ -509,7 +509,6 @@ function initApiDocs() {
           </div>
           <div class="doc-key-mask-row">
             <span class="doc-key-mask" aria-hidden="true">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span>
-            <span class="status-badge status-badge--muted">Not connected</span>
           </div>
           <div class="doc-keycard-actions">
             <a class="btn-primary min-h-11 px-5 text-xs" href="${escapeHtml(config.ACCOUNT_URL || '/dashboard/account/')}">Manage your API keys</a>

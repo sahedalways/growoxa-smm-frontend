@@ -32,7 +32,7 @@ function ServiceDetails({ service, variant, hidden = false }) {
       hidden={hidden}
     >
       <div>
-        <p className="catalog-details-heading">About this example</p>
+        <p className="catalog-details-heading">About this service</p>
         <p className="catalog-details-copy">{service.description}</p>
       </div>
       <dl className="catalog-details-specs">
@@ -50,13 +50,9 @@ function ServiceDetails({ service, variant, hidden = false }) {
         </div>
         <div>
           <dt>Rate</dt>
-          <dd>{formatRate(service.rate)} / 1,000 (example)</dd>
+          <dd>{formatRate(service.rate)} / 1,000</dd>
         </div>
       </dl>
-      <p className="catalog-details-note">
-        This is illustrative catalog data, not a live provider listing. No order
-        can be placed from this page.
-      </p>
     </div>
   );
 }
@@ -76,8 +72,8 @@ function ServiceActions({ service, expanded, onToggle, variant }) {
       <Link
         className="catalog-platform-link"
         href={`/services/platform/?platform=${encodeURIComponent(service.platformKey)}`}
-        aria-label={`Explore example ${service.platform} services`}
-      >
+          aria-label={`Explore ${service.platform} services`}
+        >
         Explore <span aria-hidden="true">↗</span>
       </Link>
     </div>
@@ -286,12 +282,6 @@ export default function ServiceCatalogExplorer({
               })}
             </div>
           </section>
-          <div className="catalog-sidebar-note">
-            <span className="catalog-note-mark" aria-hidden="true">
-              i
-            </span>
-            <p>Example listings only. Rates and service limits are not live.</p>
-          </div>
         </aside>
 
         <section className="catalog-results" aria-label="Service results">
@@ -352,9 +342,7 @@ export default function ServiceCatalogExplorer({
             <div>
               <p id="catalog-result-count" role="status" aria-live="polite">
                 Showing {visibleServices.length} of {filteredServices.length}{" "}
-                {filteredServices.length === 1
-                  ? "example service"
-                  : "example services"}
+                {filteredServices.length === 1 ? "service" : "services"}
               </p>
               <span>
                 {activePlatformName}
@@ -377,13 +365,13 @@ export default function ServiceCatalogExplorer({
               <div className="catalog-table-shell">
                 <table className="catalog-service-table">
                   <caption className="sr-only">
-                    Example service catalog with sample rates and service details
+                    Social media service catalog with rates and service details
                   </caption>
                   <thead>
                     <tr>
                       <th scope="col">ID</th>
                       <th scope="col">Service</th>
-                      <th scope="col">Example rate</th>
+                      <th scope="col">Rate</th>
                       <th scope="col">Min / max</th>
                       <th scope="col">Avg. time</th>
                       <th scope="col"><span className="sr-only">Actions</span></th>
@@ -440,7 +428,7 @@ export default function ServiceCatalogExplorer({
                       </div>
                       <div className="catalog-mobile-facts">
                         <div>
-                          <span>Example rate / 1,000</span>
+                          <span>Rate / 1,000</span>
                           <strong>{formatRate(service.rate)}</strong>
                         </div>
                         <div>
@@ -472,7 +460,7 @@ export default function ServiceCatalogExplorer({
                 ⌕
               </span>
               <h3>No matching services</h3>
-              <p>Try another keyword or clear your filters to browse examples.</p>
+              <p>Try another keyword or clear your filters to browse services.</p>
               <button
                 className="btn-secondary mt-5 min-h-11 px-5 text-xs"
                 type="button"
@@ -530,7 +518,7 @@ function FragmentRow({ service, expanded, onToggle }) {
         </td>
         <td>
           <strong className="catalog-table-rate">{formatRate(service.rate)}</strong>
-          <span className="catalog-table-muted">per 1,000 · example</span>
+          <span className="catalog-table-muted">per 1,000</span>
         </td>
         <td>
           <span className="catalog-table-muted">Not set</span>

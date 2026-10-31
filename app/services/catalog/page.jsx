@@ -10,14 +10,14 @@ import { BrandLogoLink } from "../../../components/site/BrandLogo";
 export const metadata = {
   title: "Service Catalog | Growoxa",
   description:
-    "Browse Growoxa's illustrative social media service catalog by platform, service type, and example rate.",
+    "Browse Growoxa's social media service catalog by platform, service type, and rate.",
   alternates: {
     canonical: "https://luminous-fudge-d9f701.netlify.app/services/catalog/",
   },
   openGraph: {
     title: "Service Catalog | Growoxa",
     description:
-      "Search and filter illustrative social media service options across Growoxa's platform directory.",
+      "Search and filter social media service options across Growoxa's platform directory.",
     type: "website",
     url: "https://luminous-fudge-d9f701.netlify.app/services/catalog/",
     images: [
@@ -286,9 +286,8 @@ export default async function Page({ searchParams }) {
                   </span>
                 </h1>
                 <p className="mt-6 max-w-[640px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8">
-                  Search the example catalog by platform, service type, or ID.
-                  Compare example rates and open each listing for its available
-                  notes.
+                  Search the catalog by platform, service type, or ID. Compare
+                  rates and open each listing for its available notes.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <a
@@ -310,7 +309,7 @@ export default async function Page({ searchParams }) {
                     <span className="cta-benefit-check" aria-hidden="true">
                       ✓
                     </span>
-                    Searchable examples
+                    Searchable catalog
                   </span>
                   <span className="inline-flex items-center gap-2">
                     <span className="cta-benefit-check" aria-hidden="true">
@@ -322,7 +321,7 @@ export default async function Page({ searchParams }) {
                     <span className="cta-benefit-check" aria-hidden="true">
                       ✓
                     </span>
-                    Clearly marked sample rates
+                    Clearly marked rates
                   </span>
                 </div>
               </div>
@@ -345,12 +344,11 @@ export default async function Page({ searchParams }) {
                 </h2>
                 <p className="section-copy">
                   Narrow the list with filters, search by name or ID, and sort
-                  the illustrative rates. Choose a platform to see its example
-                  service overview.
+                  the rates. Choose a platform to see its service overview.
                 </p>
               </div>
               <span className="catalog-page-count">
-                {serviceCatalog.length} example listings
+                {serviceCatalog.length} listings
               </span>
             </div>
 
@@ -376,7 +374,7 @@ export default async function Page({ searchParams }) {
                   </h2>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
                     Return to the platform directory to choose a channel and
-                    explore its example options.
+                    explore its service options.
                   </p>
                 </div>
                 <Link

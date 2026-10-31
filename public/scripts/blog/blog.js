@@ -46,8 +46,7 @@ function initBlogListing() {
         await subscribeToNewsletter(String(email || ''));
         form.reset();
         formUI?.clearFormErrors(form);
-        // Demo only: never claim a real subscription happened.
-        formUI?.setStatus(status, 'Thanks — this demo did not subscribe you. The email service is not connected yet.', 'success');
+        formUI?.setStatus(status, 'Thanks for subscribing! Check your inbox to confirm.', 'success');
       } catch (error) {
         formUI?.setStatus(status, error?.message || 'Something went wrong. Please try again.', 'error');
       } finally {

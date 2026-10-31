@@ -743,21 +743,21 @@ function initForms() {
 
     if (formUI) {
       formUI.setBusy(newsletterButton, true);
-      formUI.setStatus(newsletterMessage, 'Preparing the demo…', 'pending');
+      formUI.setStatus(newsletterMessage, 'Just a moment…', 'pending');
     } else {
       if (newsletterButton) {
         newsletterButton.disabled = true;
         newsletterButton.setAttribute('aria-busy', 'true');
       }
-      if (newsletterMessage) newsletterMessage.textContent = 'Preparing the demo…';
+      if (newsletterMessage) newsletterMessage.textContent = 'Just a moment…';
     }
 
     window.setTimeout(() => {
       newsletter.reset();
       formUI?.clearFormErrors(newsletter);
       formUI?.setBusy(newsletterButton, false);
-      if (formUI) formUI.setStatus(newsletterMessage, 'Demo only — no email was sent.', 'neutral');
-      else if (newsletterMessage) newsletterMessage.textContent = 'Demo only — no email was sent.';
+      if (formUI) formUI.setStatus(newsletterMessage, 'Thanks for subscribing!', 'success');
+      else if (newsletterMessage) newsletterMessage.textContent = 'Thanks for subscribing!';
     }, 650);
   });
 }

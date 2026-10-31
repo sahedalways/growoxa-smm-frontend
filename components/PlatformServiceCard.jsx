@@ -30,7 +30,7 @@ export default function PlatformServiceCard({
       <h3 className="platform-service-name">{service.name}</h3>
       <p className="platform-service-description">{service.description}</p>
       <div className="platform-service-rate">
-        <div className="platform-service-rate-copy">Example rate</div>
+            <div className="platform-service-rate-copy">Rate</div>
         <div className="platform-service-rate-value-wrap">
           <strong className="platform-service-rate-value">
             ${service.rate.toFixed(2)}

@@ -127,7 +127,6 @@ window.API_PAGE_DATA = {
                   { name: 'cancel', description: 'Whether the service can be cancelled through the API.' }
                 ],
                 notes: [
-                  'Example response only — the services, IDs, rates and limits on your account will differ.',
                   'Cache this list on your server and refresh it on a schedule (for example every few hours) instead of requesting it before every order.',
                   'The `type` value tells you which optional fields an order needs. Check it before you send `runs`, `interval`, `comments`, `usernames` or `answer_number`.'
                 ]
@@ -162,7 +161,6 @@ window.API_PAGE_DATA = {
                 fields: { action: 'add', service: 1, link: 'https://instagram.com/p/CwXyZ12345/', quantity: 1000 },
                 response: '{ "order": 23501 }',
                 notes: [
-                  'Example response only — `order` is an illustrative sample ID.',
                   'Only `key`, `action`, `service`, `link` and `quantity` are always required. Which extra fields you must send depends on the service `type` shown in the service list.',
                   'Validate `quantity` against the service `min` and `max` before sending, so the call never fails on limits.',
                   'If the request times out, check the order status or your order list before sending it again so you do not create a duplicate.'
@@ -204,7 +202,6 @@ window.API_PAGE_DATA = {
                   { name: 'currency', description: 'Currency the charge is quoted in.' }
                 ],
                 notes: [
-                  'Example response only — values above are illustrative sample data.',
                   'Poll at a reasonable interval. For batches, use the multiple-orders status endpoint instead of one call per order.'
                 ]
               }
@@ -249,7 +246,6 @@ window.API_PAGE_DATA = {
   }
 }`,
                 notes: [
-                  'Example response only — including one order that returns an error, so you can see the shape.',
                   'Send the IDs as one comma-separated string, not as an array parameter.',
                   'Always handle a per-order `error` key: one bad ID must not break your whole batch.',
                   'The endpoint accepts up to 100 order IDs in one call. Split larger batches rather than sending them all at once.'
@@ -290,7 +286,6 @@ window.API_PAGE_DATA = {
                   }
                 ],
                 notes: [
-                  'Example response only — `refill` is an illustrative sample ID.',
                   'Send either `order` or `orders`, not both.',
                   'Only services with `refill: true` in the service list can be refilled, and only inside their refill window.',
                   'A bulk refill answers with one row per order, each carrying its own `status` and `error`.'
@@ -331,7 +326,6 @@ window.API_PAGE_DATA = {
                   }
                 ],
                 notes: [
-                  'Example response only — statuses above are illustrative sample data.',
                   'The statuses below are the ones the panel actually returns, in the order a refill moves through them.',
                   'Poll refills far less often than orders; a refill usually takes much longer to resolve.'
                 ]
@@ -362,7 +356,6 @@ window.API_PAGE_DATA = {
   { "order": 23502, "cancel": 1 }
 ]`,
                 notes: [
-                  'Example response only — IDs above are illustrative sample data.',
                   'Only services with `cancel: true` in the service list can be cancelled, and only while the order is still running.',
                   'Cancelling never refunds delivered quantity. Check the order status afterwards to confirm what stopped.'
                 ]
@@ -393,7 +386,6 @@ window.API_PAGE_DATA = {
                   { name: 'currency', description: 'Currency code the balance is held in.' }
                 ],
                 notes: [
-                  'Example response only — the balance figure is illustrative sample data.',
                   'Check your balance before a batch of orders so you fail fast instead of part-way through a run.'
                 ]
               }
