@@ -7,19 +7,24 @@ export const dynamic = "force-dynamic";
  *  waits until the live commit matches the pushed SHA, so a blocked or failed
  *  rollout is caught instead of silently leaving the site stale.
  *
- *  CLI deploys (`vercel deploy`) carry no git metadata, so the workflow also
- *  passes NEXT_PUBLIC_BUILD_SHA as a build env var — Next inlines it at build
- *  time, which keeps the fallback path verifiable too. */
+ *  CLI deploys carry no git metadata — Vercel sets the git variables to empty
+ *  strings rather than omitting them — so the workflow also passes
+ *  NEXT_PUBLIC_BUILD_SHA as a build env var (Next inlines it at build time),
+ *  which keeps the fallback path verifiable too. Empty strings are treated as
+ *  missing. */
+const firstValue = (...values) =>
+  values.find((value) => typeof value === "string" && value.length > 0) ?? null;
+
 export function GET() {
   return Response.json(
     {
-      commit:
-        process.env.VERCEL_GIT_COMMIT_SHA ??
-        process.env.NEXT_PUBLIC_BUILD_SHA ??
-        null,
-      ref: process.env.VERCEL_GIT_COMMIT_REF ?? null,
-      environment: process.env.VERCEL_ENV ?? null,
-      deployment: process.env.VERCEL_URL ?? null,
+      commit: firstValue(
+        process.env.VERCEL_GIT_COMMIT_SHA,
+        process.env.NEXT_PUBLIC_BUILD_SHA,
+      ),
+      ref: firstValue(process.env.VERCEL_GIT_COMMIT_REF),
+      environment: firstValue(process.env.VERCEL_ENV),
+      deployment: firstValue(process.env.VERCEL_URL),
     },
     { headers: { "cache-control": "no-store, max-age=0" } },
   );

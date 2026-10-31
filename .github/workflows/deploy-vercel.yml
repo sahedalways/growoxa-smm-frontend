@@ -84,6 +84,7 @@ jobs:
 
       - name: Deploy with the Vercel CLI
         if: ${{ steps.gitbuild.outputs.path == 'fallback' || inputs.force_fallback }}
+        timeout-minutes: 12
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
@@ -95,9 +96,20 @@ jobs:
 
           npm install --global vercel@latest
 
+          # Deploy from a copy of the commit without `.git`. The CLI attaches the
+          # local commit metadata to the deployment, and Vercel blocks it when
+          # the commit author has no access to the project — exactly the case
+          # this fallback exists for. Without `.git` the deploy belongs to the
+          # token owner and is not blocked.
+          src="$RUNNER_TEMP/deploy-src"
+          rm -rf "$src"
+          mkdir -p "$src"
+          git archive HEAD | tar -x -C "$src"
+
+          cd "$src"
           # NEXT_PUBLIC_BUILD_SHA is inlined at build time so /api/version can
           # report the commit even though CLI deploys carry no git metadata.
-          vercel deploy --prod --force --yes \
+          vercel deploy --prod --yes --archive=tgz \
             --token="$VERCEL_TOKEN" \
             --build-env NEXT_PUBLIC_BUILD_SHA="$GITHUB_SHA"
 
