@@ -269,14 +269,16 @@ export default function AccountPage() {
 
   return (
     <div className="dash-page dash-account-page">
-      <header className="dash-page-head">
-        <div>
-          <p className="dash-eyebrow">Account</p>
-          <h1 className="dash-title">Your account</h1>
-          <p className="dash-subtitle">
-            Your name, your password and the API keys that let your own tools
-            order from Growoxa.
-          </p>
+      <header className="no-hero dash-page-hero">
+        <div className="no-hero-inner">
+          <div className="no-hero-content">
+            <h1 className="no-hero-title">Your account</h1>
+            <p className="no-hero-sub">
+              Your name, your password and the API keys that let your own tools
+              order from Growoxa.
+            </p>
+            <div className="no-hero-divider" />
+          </div>
         </div>
       </header>
 
@@ -305,7 +307,10 @@ export default function AccountPage() {
           aria-labelledby="account-tab-profile"
         >
           <div className="dash-card-head">
-            <h2 id="account-profile-title" className="dash-card-title">
+            <h2
+              id="account-profile-title"
+              className="dash-card-title dash-section-title"
+            >
               Profile
             </h2>
           </div>

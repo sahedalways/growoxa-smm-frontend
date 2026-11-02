@@ -25,6 +25,7 @@ import Modal from "./Modal";
 const NAV_ITEMS = [
   { href: "/dashboard/", label: "Overview", icon: HomeIcon, exact: true },
   { href: "/dashboard/new-order/", label: "New order", icon: CartIcon },
+  { href: "/dashboard/services/", label: "Services", icon: ListIcon },
   { href: "/dashboard/orders/", label: "Orders", icon: ListIcon },
   { href: "/dashboard/funds/", label: "Add funds", icon: WalletIcon },
   { href: "/dashboard/deposits/", label: "Deposits", icon: DepositIcon },
@@ -132,7 +133,7 @@ export default function DashboardShell({ children }) {
               className={`dash-nav-link${active ? " is-active" : ""}`}
               aria-current={active ? "page" : undefined}
             >
-              <ItemIcon className="h-[18px] w-[18px]" />
+              <ItemIcon className="h-[20px] w-[20px]" />
               <span>{label}</span>
             </Link>
           );
@@ -167,7 +168,7 @@ export default function DashboardShell({ children }) {
           onClick={logout}
           disabled={loggingOut}
         >
-          <LogoutIcon className="h-[18px] w-[18px]" />
+          <LogoutIcon className="h-[20px] w-[20px]" />
           <span>{loggingOut ? "Signing out…" : "Log out"}</span>
         </button>
       </div>

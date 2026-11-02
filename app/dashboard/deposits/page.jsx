@@ -9,7 +9,6 @@ import {
 } from "../../../lib/client-api";
 import StatusBadge from "../../../components/dashboard/StatusBadge";
 import Pagination from "../../../components/dashboard/Pagination";
-import { RefreshIcon } from "../../../components/dashboard/icons";
 
 /* Admin-managed methods live in the backend (`/admin/payment-methods`); this
  * list is only the fallback shown until /api/payment-methods answers. */
@@ -120,14 +119,16 @@ export default function DepositsPage() {
 
   return (
     <div className="dash-page">
-      <header className="dash-page-head">
-        <div>
-          <p className="dash-eyebrow">Wallet</p>
-          <h1 className="dash-title">Deposit requests</h1>
+      <header className="no-hero dash-page-hero">
+        <div className="no-hero-inner">
+          <div className="no-hero-content">
+            <h1 className="no-hero-title">Deposit requests</h1>
+            <p className="no-hero-sub">
+              Track your deposits and review their payment status.
+            </p>
+            <div className="no-hero-divider" />
+          </div>
         </div>
-        <button type="button" className="btn-secondary" onClick={load} disabled={state.loading}>
-          <RefreshIcon className={`h-4 w-4${state.loading ? " animate-spin" : ""}`} /> Refresh
-        </button>
       </header>
 
       <div className="dash-filters" role="search" aria-label="Filter deposit requests">

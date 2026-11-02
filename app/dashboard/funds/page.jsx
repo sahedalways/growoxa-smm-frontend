@@ -541,17 +541,22 @@ export default function FundsPage() {
 
   return (
     <div className="dash-page">
-      <header className="dash-page-head">
-        <div>
-          <p className="dash-eyebrow">Wallet</p>
-          <h1 className="dash-title">Add Funds</h1>
-        </div>
-        <div className="dash-page-actions">
-          <Link href="/dashboard/deposits/" className="btn-secondary dash-funds-deposits">
-            <DepositIcon aria-hidden="true" />
-            <span>Deposits</span>
-            <ArrowIcon aria-hidden="true" className="dash-funds-deposits-arrow" />
-          </Link>
+      <header className="no-hero dash-page-hero">
+        <div className="no-hero-inner">
+          <div className="no-hero-content">
+            <h1 className="no-hero-title">Add Funds</h1>
+            <p className="no-hero-sub">
+              Choose a payment method and add balance to your wallet.
+            </p>
+            <div className="no-hero-divider" />
+          </div>
+          <div className="no-hero-actions">
+            <Link href="/dashboard/deposits/" className="btn-secondary no-hero-btn no-hero-btn-dark dash-funds-deposits">
+              <DepositIcon aria-hidden="true" />
+              <span>Deposits</span>
+              <ArrowIcon aria-hidden="true" className="dash-funds-deposits-arrow" />
+            </Link>
+          </div>
         </div>
       </header>
 

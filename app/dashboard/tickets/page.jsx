@@ -7,7 +7,7 @@ import {
   formatDateTime,
   notify,
 } from "../../../lib/client-api";
-import { RefreshIcon, TicketIcon } from "../../../components/dashboard/icons";
+import { TicketIcon } from "../../../components/dashboard/icons";
 
 const STATUS_TABS = [
   { value: "", label: "All" },
@@ -103,33 +103,22 @@ export default function TicketsPage() {
 
   return (
     <div className="dash-page dash-tickets-page">
-      <header className="dash-page-head">
-        <div>
-          <p className="dash-eyebrow">Support</p>
-          <h1 className="dash-title">Support tickets</h1>
-          <p className="dash-subtitle">
-            Ask us anything about an order, a payment or the panel. We reply
-            here and by email.
-          </p>
-        </div>
-        <div className="dash-page-actions">
-          <button
-            type="button"
-            className="btn-secondary dash-tickets-refresh"
-            onClick={load}
-            disabled={state.loading}
-          >
-            <RefreshIcon
-              className={`h-4 w-4${state.loading ? " animate-spin" : ""}`}
-            />{" "}
-            Refresh
-          </button>
+      <header className="no-hero dash-page-hero">
+        <div className="no-hero-inner">
+          <div className="no-hero-content">
+            <h1 className="no-hero-title">Support tickets</h1>
+            <p className="no-hero-sub">
+              Ask us anything about an order, a payment or the panel. We reply
+              here and by email.
+            </p>
+            <div className="no-hero-divider" />
+          </div>
         </div>
       </header>
 
       <section className="dash-card premium-card" aria-label="Open a ticket">
         <div className="dash-card-head">
-          <h2 className="dash-card-title">Open a ticket</h2>
+          <h2 className="dash-card-title dash-section-title">Open a ticket</h2>
         </div>
 
         <form onSubmit={submit} noValidate>

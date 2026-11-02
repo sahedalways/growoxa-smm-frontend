@@ -84,16 +84,17 @@ export default function TicketPage({ params }) {
 
   return (
     <div className="dash-page">
-      <header className="dash-page-head">
-        <div>
-          <p className="dash-eyebrow">Ticket #{ticket.id}</p>
-          <h1 className="dash-title">{ticket.subject}</h1>
-          <p className="dash-subtitle">
-            Opened {formatDateTime(ticket.created_at)}
-            {ticket.assignee ? ` · handled by ${ticket.assignee}` : ""}
-          </p>
-        </div>
-        <div className="dash-page-actions">
+      <header className="no-hero dash-page-hero">
+        <div className="no-hero-inner">
+          <div className="no-hero-content">
+            <h1 className="no-hero-title">{ticket.subject}</h1>
+            <p className="no-hero-sub">
+              Opened {formatDateTime(ticket.created_at)}
+              {ticket.assignee ? ` · handled by ${ticket.assignee}` : ""}
+            </p>
+            <div className="no-hero-divider" />
+          </div>
+          <div className="no-hero-actions">
           <span
             className={`pg-badge pg-badge-${
               ticket.status === "open"
@@ -108,6 +109,7 @@ export default function TicketPage({ params }) {
           <Link href="/dashboard/tickets/" className="btn-secondary">
             All tickets
           </Link>
+          </div>
         </div>
       </header>
 

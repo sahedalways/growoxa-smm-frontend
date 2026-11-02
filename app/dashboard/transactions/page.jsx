@@ -7,7 +7,7 @@ import {
   formatMoney,
 } from "../../../lib/client-api";
 import Pagination from "../../../components/dashboard/Pagination";
-import { RefreshIcon, SearchIcon } from "../../../components/dashboard/icons";
+import { SearchIcon } from "../../../components/dashboard/icons";
 
 /* Transactions: the wallet ledger — every credit and debit in order, with
  * debounced search and pagination. */
@@ -70,14 +70,16 @@ export default function TransactionsPage() {
 
   return (
     <div className="dash-page">
-      <header className="dash-page-head">
-        <div>
-          <p className="dash-eyebrow">Wallet</p>
-          <h1 className="dash-title">Transactions</h1>
+      <header className="no-hero dash-page-hero">
+        <div className="no-hero-inner">
+          <div className="no-hero-content">
+            <h1 className="no-hero-title">Transactions</h1>
+            <p className="no-hero-sub">
+              Review wallet activity, including credits and charges.
+            </p>
+            <div className="no-hero-divider" />
+          </div>
         </div>
-        <button type="button" className="btn-secondary" onClick={load} disabled={state.loading}>
-          <RefreshIcon className={`h-4 w-4${state.loading ? " animate-spin" : ""}`} /> Refresh
-        </button>
       </header>
 
       <div className="dash-filters" role="search" aria-label="Filter transactions">

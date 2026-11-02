@@ -10,7 +10,6 @@ import {
 } from "../../../lib/client-api";
 import StatusBadge from "../../../components/dashboard/StatusBadge";
 import Pagination from "../../../components/dashboard/Pagination";
-import { RefreshIcon } from "../../../components/dashboard/icons";
 
 const STATUS_TABS = [
   { value: "", label: "All" },
@@ -99,14 +98,16 @@ export default function OrdersPage() {
 
   return (
     <div className="dash-page dash-orders-page">
-      <header className="dash-page-head">
-        <div>
-          <p className="dash-eyebrow">Orders</p>
-          <h1 className="dash-title">Order history</h1>
+      <header className="no-hero dash-orders-hero">
+        <div className="no-hero-inner">
+          <div className="no-hero-content">
+            <h1 className="no-hero-title">Order history</h1>
+            <p className="no-hero-sub">
+              Review your orders and track their progress.
+            </p>
+            <div className="no-hero-divider" />
+          </div>
         </div>
-        <button type="button" className="btn-secondary" onClick={load} disabled={state.loading}>
-          <RefreshIcon className={`h-4 w-4${state.loading ? " animate-spin" : ""}`} /> Refresh
-        </button>
       </header>
 
       <div className="dash-tabs dash-orders-tabs" role="tablist" aria-label="Filter orders by status">
@@ -126,14 +127,20 @@ export default function OrdersPage() {
 
       <section className="dash-card premium-card dash-orders-card" aria-label="Orders list">
         {state.error ? (
-          <p className="pg-status is-visible" data-tone="error" role="alert">
-            {state.error}
-          </p>
-        ) : null}
-
-        {state.loading && !state.payload ? (
+          <div className="dash-orders-error" role="alert">
+            <p>{state.error}</p>
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={load}
+              disabled={state.loading}
+            >
+              Try again
+            </button>
+          </div>
+        ) : state.loading && !state.payload ? (
           <p className="dash-empty">Loading orders…</p>
-        ) : orders.length === 0 && !state.error ? (
+        ) : orders.length === 0 ? (
           <div className="dash-empty dash-orders-empty">
             {!status ? (
               <Image
@@ -273,11 +280,13 @@ export default function OrdersPage() {
           </div>
         )}
 
-        <Pagination
-          meta={state.payload?.meta}
-          links={state.payload?.links}
-          onPage={setPage}
-        />
+        {!state.error ? (
+          <Pagination
+            meta={state.payload?.meta}
+            links={state.payload?.links}
+            onPage={setPage}
+          />
+        ) : null}
       </section>
     </div>
   );

@@ -66,11 +66,27 @@ export async function POST(request) {
     });
   }
 
+  const extra = {};
+  if (typeof body?.comments === "string" && body.comments.trim()) {
+    extra.comments = body.comments.trim();
+  }
+  if (typeof body?.usernames === "string" && body.usernames.trim()) {
+    extra.usernames = body.usernames.trim();
+  }
+  const runs = Number.parseInt(body?.runs, 10);
+  if (Number.isInteger(runs) && runs > 0) extra.runs = runs;
+  const interval = Number.parseInt(body?.interval, 10);
+  if (Number.isInteger(interval) && interval > 0) extra.interval = interval;
+  const answerNumber = Number.parseInt(body?.answer_number, 10);
+  if (Number.isInteger(answerNumber) && answerNumber > 0) {
+    extra.answer_number = answerNumber;
+  }
+
   try {
     const result = await apiFetch("/api/orders", {
       method: "POST",
       token,
-      body: { service_id: serviceId, link, quantity },
+      body: { service_id: serviceId, link, quantity, ...extra },
     });
     return Response.json(result, { status: 201 });
   } catch (error) {

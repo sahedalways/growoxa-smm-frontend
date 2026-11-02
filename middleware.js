@@ -38,6 +38,9 @@ async function maintenanceOn() {
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
   const hasSession = Boolean(request.cookies.get(AUTH_COOKIE)?.value);
+  const previewBypass =
+    process.env.NODE_ENV === "development" &&
+    Boolean(process.env.PREVIEW_DEMO_TOKEN);
 
   /* While the site is closed, every public page shows the notice. The
    * dashboard keeps working so staff can still order. */
@@ -51,7 +54,7 @@ export async function middleware(request) {
     }
   }
 
-  if (pathname.startsWith("/dashboard") && !hasSession) {
+  if (pathname.startsWith("/dashboard") && !hasSession && !previewBypass) {
     const url = new URL("/login/", request.url);
     // Keep the query string so a deep link like
     // /dashboard/new-order/?service=42 still lands on the right step after
@@ -70,7 +73,12 @@ export async function middleware(request) {
       pathname === "/register/") &&
     hasSession
   ) {
-    return NextResponse.redirect(new URL("/dashboard/", request.url));
+    const nextParam = request.nextUrl.searchParams.get("next");
+    const target =
+      nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
+        ? nextParam
+        : "/dashboard/";
+    return NextResponse.redirect(new URL(target, request.url));
   }
 
   return NextResponse.next();
