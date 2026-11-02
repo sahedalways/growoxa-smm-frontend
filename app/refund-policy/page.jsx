@@ -16,7 +16,7 @@ export const metadata = {
   openGraph: {
     title: "Refund Policy | Growoxa",
     description:
-      "A plain-language explanation of when and how Growoxa refunds orders — what is covered, what is not, and how to request a refund.",
+      "A plain-language explanation of when and how Growoxa refunds orders — what is covered, what is not, and how to request a refund",
     type: "website",
     url: "https://luminous-fudge-d9f701.netlify.app/refund-policy/",
     images: [
@@ -63,7 +63,10 @@ export default async function Page() {
               <Link className="nav-link transition" href="/about/">
                 About
               </Link>
-              <Link className="nav-link transition hidden lg:inline" href="/how-it-works/">
+              <Link
+                className="nav-link transition hidden lg:inline"
+                href="/how-it-works/"
+              >
                 How it works
               </Link>
               <Link className="nav-link transition" href="/services/">
@@ -352,10 +355,11 @@ export default async function Page() {
                       This policy explains when orders placed on Growoxa are
                       refunded, how refund amounts are calculated, and how to
                       request one. It applies to every order placed through the
-                      panel or the <Link href="/api/">API</Link> and forms part of our{" "}
-                      <Link href="/terms-of-service/">Terms of Service</Link>. How we
-                      handle your personal data while processing a refund is
-                      described in the{" "}
+                      panel or the <Link href="/api/">API</Link> and forms part
+                      of our{" "}
+                      <Link href="/terms-of-service/">Terms of Service</Link>.
+                      How we handle your personal data while processing a refund
+                      is described in the{" "}
                       <Link href="/privacy-policy/">Privacy Policy</Link>.
                     </p>
                     <p>
@@ -509,8 +513,7 @@ export default async function Page() {
                         <strong>Original payment method:</strong> where consumer
                         law requires it, or where we cannot resolve the issue
                         with balance credit, we refund to the payment method
-                        used for the top-up.{" "}
-                        {refundOriginalMethod}
+                        used for the top-up. {refundOriginalMethod}
                       </li>
                     </ul>
                   </section>
@@ -532,9 +535,7 @@ export default async function Page() {
                       <li>
                         Contact us through the{" "}
                         <Link href="/contact/">contact page</Link> or email{" "}
-                        <a href={`mailto:${supportEmail}`}>
-                          {supportEmail}
-                        </a>{" "}
+                        <a href={`mailto:${supportEmail}`}>{supportEmail}</a>{" "}
                         with the order ID and a short description of the
                         problem.
                       </li>
@@ -569,9 +570,8 @@ export default async function Page() {
                       request is approved — usually the same day. Refunds to an
                       original payment method depend on the payment provider and
                       typically take 5–10 business days after approval{" "}
-                      {refundProviderTimes}
-                      . We will always confirm the expected timing in our reply
-                      to your request.
+                      {refundProviderTimes}. We will always confirm the expected
+                      timing in our reply to your request.
                     </p>
                   </section>
                 </div>
@@ -608,12 +608,10 @@ export default async function Page() {
                     <h2 id="contact-us-title">Contact us</h2>
                     <p>
                       Questions about a refund or this policy? Reach us at{" "}
-                      <a href={`mailto:${supportEmail}`}>
-                        {supportEmail}
-                      </a>
-                      , or send a message through our{" "}
-                      <Link href="/contact/">contact page</Link> with your order ID
-                      and we will take it from there.
+                      <a href={`mailto:${supportEmail}`}>{supportEmail}</a>, or
+                      send a message through our{" "}
+                      <Link href="/contact/">contact page</Link> with your order
+                      ID and we will take it from there.
                     </p>
                   </section>
                 </div>
@@ -669,8 +667,7 @@ export default async function Page() {
                       className="btn-secondary mt-4 min-h-11 w-full px-4 text-xs"
                     >
                       Contact support
-                    </Link>
-                    {" "}
+                    </Link>{" "}
                     <a
                       href={`mailto:${supportEmail}`}
                       className="mt-3 inline-block break-all text-xs font-semibold text-mint"
