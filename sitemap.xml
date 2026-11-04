@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/</loc>
+    <loc>https://growoxa.com/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/about/</loc>
+    <loc>https://growoxa.com/about/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/how-it-works/</loc>
+    <loc>https://growoxa.com/how-it-works/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/services/</loc>
+    <loc>https://growoxa.com/services/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/services/catalog/</loc>
+    <loc>https://growoxa.com/services/catalog/</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/services/platform/</loc>
+    <loc>https://growoxa.com/services/platform/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/blog/</loc>
+    <loc>https://growoxa.com/blog/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/api/</loc>
+    <loc>https://growoxa.com/api/</loc>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/contact/</loc>
+    <loc>https://growoxa.com/contact/</loc>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/login/</loc>
+    <loc>https://growoxa.com/login/</loc>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://luminous-fudge-d9f701.netlify.app/register/</loc>
+    <loc>https://growoxa.com/register/</loc>
     <priority>0.3</priority>
   </url>
 </urlset>
