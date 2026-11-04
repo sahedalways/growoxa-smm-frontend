@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -46,6 +46,7 @@ export default function PlatformServicesList({ platformSlug }) {
   const [pending, setPending] = useState(false);
   const [search, setSearch] = useState("");
   const [term, setTerm] = useState("");
+  const serviceListTopRef = useRef(null);
 
   /* The directory links to a platform ("instagram"), but an old link may
    * still point at a category slug — the backend resolves both. */
@@ -147,6 +148,13 @@ export default function PlatformServicesList({ platformSlug }) {
   const total = meta?.total ?? 0;
   const lastPage = meta?.last_page ?? 1;
   const currentPage = meta?.current_page ?? 1;
+  const changePage = (page) => {
+    serviceListTopRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+    load(page);
+  };
 
   if (!platformSlug) {
     return (
@@ -296,7 +304,7 @@ export default function PlatformServicesList({ platformSlug }) {
       </section>
 
       <section className="site-container pb-16 pt-10 sm:pt-12 sm:pb-20">
-        <div className="platform-directory-toolbar">
+        <div className="platform-directory-toolbar" ref={serviceListTopRef}>
           <label className="platform-directory-search">
             <span className="platform-directory-label">Find a service</span>
             <span className="platform-directory-search-field">
@@ -438,7 +446,7 @@ export default function PlatformServicesList({ platformSlug }) {
                 <button
                   type="button"
                   className="platform-pagination-step"
-                  onClick={() => load(currentPage - 1)}
+                  onClick={() => changePage(currentPage - 1)}
                   disabled={currentPage <= 1 || pending}
                 >
                   <span aria-hidden="true">←</span> Previous
@@ -451,7 +459,7 @@ export default function PlatformServicesList({ platformSlug }) {
                 <button
                   type="button"
                   className="platform-pagination-step"
-                  onClick={() => load(currentPage + 1)}
+                  onClick={() => changePage(currentPage + 1)}
                   disabled={currentPage >= lastPage || pending}
                 >
                   Next <span aria-hidden="true">→</span>
