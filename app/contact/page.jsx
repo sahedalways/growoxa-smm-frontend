@@ -202,7 +202,7 @@ export default async function Page() {
               src="/assets/pulsegrow-contact-hero-bg.png"
               width={1600}
               height={900}
-              alt=""
+              alt="Contact page hero background showing support channels and customer service"
               aria-hidden="true"
               fetchPriority="high"
               decoding="async"
@@ -400,7 +400,7 @@ export default async function Page() {
                 <span className="contact-option-icon mini-icon">
                   <Image
                     src="/assets/contact-icon-email.png"
-                    alt=""
+                    alt="Email support contact icon"
                     width={512}
                     height={512}
                     className="h-7 w-7"
@@ -430,7 +430,7 @@ export default async function Page() {
                 <span className="contact-option-icon mini-icon">
                   <Image
                     src="/assets/contact-icon-support.png"
-                    alt=""
+                    alt="Support contact icon"
                     width={512}
                     height={512}
                     className="h-7 w-7"
@@ -1161,7 +1161,7 @@ export default async function Page() {
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
-                  alt=""
+                  alt="Growoxa dashboard showing growth metrics and analytics"
                   loading="lazy"
                   decoding="async"
                   className="contact-cta-art block h-auto w-full"

@@ -19,16 +19,19 @@ export async function generateMetadata({ searchParams }) {
     title,
     description,
     alternates: {
-      canonical: "https://luminous-fudge-d9f701.netlify.app/services/platform/",
+      canonical: "https://growoxa.com/services/platform/",
     },
     openGraph: {
       title,
       description,
       type: "website",
-      url: "https://luminous-fudge-d9f701.netlify.app/services/platform/",
+      url: "https://growoxa.com/services/platform/",
       images: [
         {
-          url: "https://luminous-fudge-d9f701.netlify.app/assets/pulsegrow-services-hero-bg.png",
+          url: "/assets/growoxa-logo-transparent.png",
+          width: 1271,
+          height: 291,
+          alt: "Growoxa logo",
         },
       ],
     },
@@ -271,7 +274,7 @@ export default async function Page({ searchParams }) {
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
-                  alt=""
+                  alt="Growoxa dashboard showing growth metrics and analytics"
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full"

@@ -722,7 +722,7 @@ export default function Page() {
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
-                  alt=""
+                  alt="Growoxa dashboard showing growth metrics and analytics"
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full"

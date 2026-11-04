@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luminous-fudge-d9f701.netlify.app/sitemap.xml
