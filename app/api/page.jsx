@@ -22,9 +22,9 @@ export const metadata = {
     url: "https://luminous-fudge-d9f701.netlify.app/api/",
     images: [
       {
-        url: "/assets/og-api.png",
-        width: 1200,
-        height: 630,
+        url: "/assets/growoxa-logo-transparent.png",
+        width: 1271,
+        height: 291,
       },
     ],
   },

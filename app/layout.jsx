@@ -14,8 +14,59 @@ export const viewport = {
 
 export const metadata = {
   manifest: "/manifest.webmanifest",
-  // The icon a phone draws on the home screen, and the one Windows and
-  // Android ask for. The tab favicon itself is fixed at 16px by the browser.
+  title: {
+    template: "%s | Growoxa",
+    default: "Growoxa – Best SMM Panel in Bangladesh",
+  },
+  description:
+    "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
+  keywords: [
+    "SMM panel",
+    "social media marketing",
+    "Bangladesh SMM panel",
+    "Growoxa",
+    "bKash",
+    "Nagad",
+    "Instagram followers",
+    "YouTube subscribers",
+    "TikTok followers",
+    "Facebook likes",
+  ],
+  authors: [{ name: "Growoxa", url: "https://growoxa.com" }],
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: "Growoxa",
+    title: "Growoxa – Best SMM Panel in Bangladesh",
+    description:
+      "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
+    images: [
+      {
+        url: "/assets/og-dashboard.png",
+        width: 1200,
+        height: 630,
+        alt: "Growoxa PulseGrow API Dashboard",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Growoxa – Best SMM Panel in Bangladesh",
+    description:
+      "Grow your social presence with fast, affordable and reliable social media services.",
+    images: ["/assets/og-dashboard.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: [
       // Older browsers and crawlers ask for /favicon.ico by name and never

@@ -17,9 +17,9 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/og-contact.png",
-        width: 1200,
-        height: 630,
+        url: "/assets/growoxa-logo-transparent.png",
+        width: 1271,
+        height: 291,
       },
     ],
   },

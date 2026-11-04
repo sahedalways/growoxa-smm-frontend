@@ -36,9 +36,10 @@ export async function generateMetadata() {
       url: "https://luminous-fudge-d9f701.netlify.app/",
       images: [
         {
-          url: "/assets/og-api.png",
+          url: "/assets/og-dashboard.png",
           width: 1200,
           height: 630,
+          alt: "Growoxa PulseGrow API Dashboard",
         },
       ],
     },
