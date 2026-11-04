@@ -1,19 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { findPlatform, serviceBadge } from "../lib/platforms";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 100;
 const ALL = "all";
-
-function normalize(value) {
-  return value
-    .toLocaleLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
-}
 
 function formatRate(rate) {
   return new Intl.NumberFormat("en-US", {
@@ -42,7 +35,7 @@ function ServiceDetails({ service, variant, hidden = false }) {
         </div>
         <div>
           <dt>Order limits</dt>
-          <dd>Not specified</dd>
+          <dd>{service.min}–{service.max}</dd>
         </div>
         <div>
           <dt>Average time</dt>
@@ -81,62 +74,99 @@ function ServiceActions({ service, expanded, onToggle, variant }) {
 }
 
 export default function ServiceCatalogExplorer({
-  services,
   initialPlatform = ALL,
 }) {
-  const knownPlatforms = useMemo(
-    () => new Set(services.map((service) => service.platformKey)),
-    [services],
-  );
+  const [services, setServices] = useState([]);
+  const [platformOptions, setPlatformOptions] = useState([]);
+  const [totalServices, setTotalServices] = useState(0);
+  const [page, setPage] = useState(1);
+  const [lastPage, setLastPage] = useState(1);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [search, setSearch] = useState("");
-  const [activePlatform, setActivePlatform] = useState(
-    knownPlatforms.has(initialPlatform) ? initialPlatform : ALL,
-  );
+  const [activePlatform, setActivePlatform] = useState(initialPlatform);
   const [activeCategory, setActiveCategory] = useState(ALL);
   const [sortOrder, setSortOrder] = useState("featured");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [expandedId, setExpandedId] = useState(null);
 
-  const platformOptions = useMemo(() => {
-    const options = new Map();
-    services.forEach((service) => {
-      const current = options.get(service.platformKey);
-      if (current) current.count += 1;
-      else {
-        options.set(service.platformKey, {
-          key: service.platformKey,
-          name: service.platform,
-          icon: service.icon,
-          count: 1,
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/service-platforms?limit=50", { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        setPlatformOptions((Array.isArray(payload?.data) ? payload.data : []).map((platform) => ({
+          key: platform.key,
+          name: platform.name,
+          icon: findPlatform(platform.key)?.icon,
+          count: Number(platform.services_count) || 0,
+          categories: platform.categories || [],
+        })));
+        setTotalServices((payload?.data || []).reduce((sum, platform) => sum + (Number(platform.services_count) || 0), 0));
+      })
+      .catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const query = new URLSearchParams({ page: String(page), per_page: String(PAGE_SIZE) });
+    if (activePlatform !== ALL) query.set("platform", activePlatform);
+    if (search.trim()) query.set("search", search.trim());
+    setLoading(true);
+    setError("");
+    fetch(`/api/services?${query.toString()}`, { cache: "no-store" })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((payload) => {
+        if (cancelled) return;
+        const platformByCategory = new Map();
+        platformOptions.forEach((platform) => platform.categories.forEach((category) => {
+          platformByCategory.set(category.slug, platform);
+        }));
+        const rows = (Array.isArray(payload?.data) ? payload.data : []).map((row) => {
+          const platform = platformByCategory.get(row.category_slug) ||
+            platformOptions.find((item) => row.category_slug?.startsWith(`${item.key}-`)) ||
+            (activePlatform !== ALL ? platformOptions.find((item) => item.key === activePlatform) : null);
+          const name = row.name || `Service ${row.id}`;
+          return {
+            id: row.id,
+            name,
+            platformKey: platform?.key || "other",
+            platform: platform?.name || "Other",
+            icon: platform?.icon || findPlatform(platform?.key)?.icon || "instagram-3d.png",
+            category: serviceBadge({ name, category: row.category }),
+            rate: Number(row.rate) || 0,
+            min: Number(row.min) || 0,
+            max: Number(row.max) || 0,
+            description: name,
+          };
         });
-      }
-    });
-    return [...options.values()];
-  }, [services]);
+        setServices((current) => page === 1 ? rows : [...current, ...rows]);
+        const total = Number(payload?.meta?.total);
+        if (Number.isFinite(total)) setTotalServices(total);
+        setLastPage(Number(payload?.meta?.last_page) || 1);
+      })
+      .catch((fetchError) => {
+        if (!cancelled) setError(fetchError.message || "Could not load services.");
+      })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [page, activePlatform, search, platformOptions]);
 
   const categoryOptions = useMemo(() => {
-    const categoryOrder = ["Audience", "Engagement", "Views & plays"];
-    return categoryOrder.filter((category) =>
-      services.some((service) => service.category === category),
-    );
+    return [...new Set(services.map((service) => service.category))].sort();
   }, [services]);
 
   const filteredServices = useMemo(() => {
-    const query = normalize(search);
-    const results = services.filter((service) => {
-      const matchesPlatform =
-        activePlatform === ALL || service.platformKey === activePlatform;
-      const matchesCategory =
-        activeCategory === ALL || service.category === activeCategory;
-      const searchable = normalize(
-        `${service.id} ${service.platform} ${service.name} ${service.category} ${service.description}`,
-      );
-      return (
-        matchesPlatform &&
-        matchesCategory &&
-        (!query || searchable.includes(query))
-      );
-    });
+    const results = services.filter((service) =>
+      activeCategory === ALL || service.category === activeCategory,
+    );
 
     if (sortOrder === "rate-asc") {
       results.sort((a, b) => a.rate - b.rate);
@@ -147,28 +177,31 @@ export default function ServiceCatalogExplorer({
     }
 
     return results;
-  }, [services, search, activePlatform, activeCategory, sortOrder]);
+  }, [services, activeCategory, sortOrder]);
 
-  const visibleServices = filteredServices.slice(0, visibleCount);
   const activePlatformName =
     platformOptions.find((platform) => platform.key === activePlatform)?.name ??
     "All platforms";
 
   function updatePlatform(value) {
+    if (value === activePlatform) return;
     setActivePlatform(value);
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
+    setServices([]);
     setExpandedId(null);
   }
 
   function updateCategory(value) {
     setActiveCategory(value);
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
     setExpandedId(null);
   }
 
   function updateSearch(value) {
+    if (value === search) return;
     setSearch(value);
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
+    setServices([]);
     setExpandedId(null);
   }
 
@@ -177,7 +210,8 @@ export default function ServiceCatalogExplorer({
     setActivePlatform(ALL);
     setActiveCategory(ALL);
     setSortOrder("featured");
-    setVisibleCount(PAGE_SIZE);
+    setPage(1);
+    setServices([]);
     setExpandedId(null);
   }
 
@@ -327,7 +361,7 @@ export default function ServiceCatalogExplorer({
                 value={sortOrder}
                 onChange={(event) => {
                   setSortOrder(event.target.value);
-                  setVisibleCount(PAGE_SIZE);
+                  setPage(1);
                 }}
               >
                 <option value="featured">Default order</option>
@@ -341,8 +375,7 @@ export default function ServiceCatalogExplorer({
           <div className="catalog-results-summary">
             <div>
               <p id="catalog-result-count" role="status" aria-live="polite">
-                Showing {visibleServices.length} of {filteredServices.length}{" "}
-                {filteredServices.length === 1 ? "service" : "services"}
+                Showing {filteredServices.length} of {totalServices} services
               </p>
               <span>
                 {activePlatformName}
@@ -360,6 +393,8 @@ export default function ServiceCatalogExplorer({
             ) : null}
           </div>
 
+          {error ? <p className="catalog-empty-state" role="alert">Could not load the live catalog ({error}).</p> : null}
+          {loading && page === 1 && services.length === 0 ? <p className="catalog-empty-state" role="status">Loading live services…</p> : null}
           {filteredServices.length ? (
             <div id="catalog-service-list">
               <div className="catalog-table-shell">
@@ -378,7 +413,7 @@ export default function ServiceCatalogExplorer({
                     </tr>
                   </thead>
                   <tbody>
-                    {visibleServices.map((service) => {
+                    {filteredServices.map((service) => {
                       const expanded = expandedId === service.id;
                       return (
                         <FragmentRow
@@ -396,7 +431,7 @@ export default function ServiceCatalogExplorer({
               </div>
 
               <div className="catalog-mobile-cards">
-                {visibleServices.map((service) => {
+                {filteredServices.map((service) => {
                   const expanded = expandedId === service.id;
                   return (
                     <article
@@ -433,7 +468,7 @@ export default function ServiceCatalogExplorer({
                         </div>
                         <div>
                           <span>Min / max</span>
-                          <strong>Not set</strong>
+                          <strong>{service.min.toLocaleString()}–{service.max.toLocaleString()}</strong>
                         </div>
                       </div>
                       <ServiceActions
@@ -471,18 +506,19 @@ export default function ServiceCatalogExplorer({
             </div>
           )}
 
-          {filteredServices.length > visibleServices.length ? (
+          {page < lastPage ? (
             <div className="catalog-load-more-wrap">
               <button
                 className="catalog-load-more"
                 type="button"
-                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
+                disabled={loading}
+                onClick={() => setPage((current) => current + 1)}
               >
-                Show more services
+                {loading ? "Loading…" : "Show more services"}
                 <span aria-hidden="true">↓</span>
               </button>
               <p>
-                Showing {visibleServices.length} of {filteredServices.length}
+                Showing {services.length} of {totalServices}
               </p>
             </div>
           ) : null}
@@ -521,7 +557,7 @@ function FragmentRow({ service, expanded, onToggle }) {
           <span className="catalog-table-muted">per 1,000</span>
         </td>
         <td>
-          <span className="catalog-table-muted">Not set</span>
+          <span className="catalog-table-muted">{service.min.toLocaleString()}–{service.max.toLocaleString()}</span>
         </td>
         <td>
           <span className="catalog-table-muted">Not set</span>

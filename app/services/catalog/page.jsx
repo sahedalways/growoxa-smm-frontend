@@ -3,7 +3,6 @@ import Link from "next/link";
 import AnimatedGrowthMark from "../../../components/AnimatedGrowthMark";
 import PageScripts from "../../../components/PageScripts";
 import ServiceCatalogExplorer from "../../../components/ServiceCatalogExplorer";
-import { serviceCatalog } from "../../../lib/service-catalog";
 import { platforms } from "../../../lib/platforms";
 
 import { BrandLogoLink } from "../../../components/site/BrandLogo";
@@ -358,14 +357,13 @@ export default async function Page({ searchParams }) {
                 </p>
               </div>
               <span className="catalog-page-count">
-                {serviceCatalog.length} listings
+                Live service listings
               </span>
             </div>
 
             <div className="mt-8">
               <ServiceCatalogExplorer
                 key={initialPlatform}
-                services={serviceCatalog}
                 initialPlatform={initialPlatform}
               />
             </div>
