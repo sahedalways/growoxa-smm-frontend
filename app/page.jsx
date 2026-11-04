@@ -26,20 +26,20 @@ export async function generateMetadata() {
     description:
       "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
     alternates: {
-      canonical: "https://luminous-fudge-d9f701.netlify.app/",
+      canonical: "https://growoxa.com/",
     },
     openGraph: {
       title: `Best SMM Panel In Bangladesh | ${brand}`,
       description:
         "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
       type: "website",
-      url: "https://luminous-fudge-d9f701.netlify.app/",
+      url: "https://growoxa.com/",
       images: [
         {
-          url: "/assets/og-dashboard.png",
-          width: 1200,
-          height: 630,
-          alt: "Growoxa PulseGrow API Dashboard",
+          url: "/assets/growoxa-logo-transparent.png",
+          width: 1271,
+          height: 291,
+          alt: "Growoxa logo",
         },
       ],
     },
@@ -223,7 +223,7 @@ export default async function Page() {
                 src="/assets/pulsegrow-home-hero-bg.png?v=20261013-creator"
                 width={1264}
                 height={848}
-                alt=""
+                alt="Growoxa hero background showing social media dashboard with growth metrics"
                 aria-hidden="true"
                 fetchPriority="high"
                 decoding="async"
@@ -1697,7 +1697,7 @@ export default async function Page() {
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
-                  alt=""
+                  alt="Growoxa dashboard showing growth metrics and analytics"
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full"

@@ -11,19 +11,20 @@ export const metadata = {
   description:
     "Practical playbooks, campaign planning tips and clear metrics to help you make your next move with confidence.",
   alternates: {
-    canonical: "https://luminous-fudge-d9f701.netlify.app/blog/",
+    canonical: "https://growoxa.com/blog/",
   },
   openGraph: {
     title: "Blog | Growoxa: Playbooks, guides and insights",
     description:
       "Practical playbooks, campaign planning tips and clear metrics to help you make your next move with confidence.",
     type: "website",
-    url: "https://luminous-fudge-d9f701.netlify.app/blog/",
+    url: "https://growoxa.com/blog/",
     images: [
       {
-        url: "https://luminous-fudge-d9f701.netlify.app/assets/blog/og-blog.png",
-        width: 1200,
-        height: 630,
+        url: "/assets/growoxa-logo-transparent.png",
+        width: 1271,
+        height: 291,
+        alt: "Growoxa logo",
       },
     ],
   },
@@ -202,7 +203,7 @@ export default function Page() {
               src="/assets/pulsegrow-blog-hero-bg.png"
               width={1600}
               height={900}
-              alt=""
+              alt="Growoxa blog page hero background with social media growth content"
               aria-hidden="true"
               fetchPriority="high"
               decoding="async"
@@ -433,7 +434,7 @@ export default function Page() {
                     src="/assets/blog/pulsegrow-blog-youtube-launch.png"
                     width={1200}
                     height={675}
-                    alt=""
+                    alt="Featured blog article illustration about social media growth"
                     loading="eager"
                     fetchPriority="high"
                     decoding="async"
@@ -760,7 +761,7 @@ export default function Page() {
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
-                  alt=""
+                  alt="Growoxa dashboard showing growth metrics and analytics"
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full"

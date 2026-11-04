@@ -12,19 +12,20 @@ export const metadata = {
   description:
     "Browse Growoxa's social media service catalog by platform, service type, and rate.",
   alternates: {
-    canonical: "https://luminous-fudge-d9f701.netlify.app/services/catalog/",
+    canonical: "https://growoxa.com/services/catalog/",
   },
   openGraph: {
     title: "Service Catalog | Growoxa",
     description:
       "Search and filter social media service options across Growoxa's platform directory.",
     type: "website",
-    url: "https://luminous-fudge-d9f701.netlify.app/services/catalog/",
+    url: "https://growoxa.com/services/catalog/",
     images: [
       {
-        url: "https://luminous-fudge-d9f701.netlify.app/assets/pulsegrow-services-hero-bg.png",
-        width: 1376,
-        height: 768,
+        url: "/assets/growoxa-logo-transparent.png",
+        width: 1271,
+        height: 291,
+        alt: "Growoxa logo",
       },
     ],
   },

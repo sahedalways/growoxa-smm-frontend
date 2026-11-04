@@ -2,7 +2,7 @@ import "../public/styles.css";
 import Script from "next/script";
 import { SiteProvider } from "../components/site/SiteContext";
 
-export const metadataBase = new URL("https://luminous-fudge-d9f701.netlify.app");
+export const metadataBase = new URL("https://growoxa.com");
 
 export const viewport = {
   width: "device-width",
@@ -42,10 +42,10 @@ export const metadata = {
       "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
     images: [
       {
-        url: "/assets/og-dashboard.png",
-        width: 1200,
-        height: 630,
-        alt: "Growoxa PulseGrow API Dashboard",
+        url: "/assets/growoxa-logo-transparent.png",
+        width: 1271,
+        height: 291,
+        alt: "Growoxa logo",
       },
     ],
   },
@@ -88,6 +88,35 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className="bg-night font-sans text-white antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "Growoxa",
+              "url": "https://growoxa.com",
+              "logo": "https://growoxa.com/icon.png",
+              "description":
+                "Grow your social presence with fast, affordable and reliable social media services. One simple SMM panel for creators, brands and agencies.",
+              "address": {
+                "@type": "PostalAddress",
+                "addressCountry": "BD"
+              },
+              "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+880-1234-567890",
+                "contactType": "customer service",
+                "availableLanguage": ["en", "bn"]
+              },
+              "sameAs": [
+                "https://facebook.com/growoxa",
+                "https://twitter.com/growoxa",
+                "https://instagram.com/growoxa"
+              ]
+            })
+          }}
+        />
         <Script src="/scripts/catalog-scroll.js" strategy="beforeInteractive" />
         <SiteProvider>{children}</SiteProvider>
       </body>

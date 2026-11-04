@@ -11,19 +11,20 @@ export const metadata = {
   description:
     "Browse Growoxa’s social media platform directory. Choose Instagram, YouTube, Facebook, TikTok and more to explore platforms in the panel.",
   alternates: {
-    canonical: "https://luminous-fudge-d9f701.netlify.app/services/",
+    canonical: "https://growoxa.com/services/",
   },
   openGraph: {
     title: "Social Media Platforms | Growoxa",
     description:
       "Browse the Growoxa platform directory and choose a social channel to explore in the panel.",
     type: "website",
-    url: "https://luminous-fudge-d9f701.netlify.app/services/",
+    url: "https://growoxa.com/services/",
     images: [
       {
-        url: "https://luminous-fudge-d9f701.netlify.app/assets/pulsegrow-services-hero-bg.png",
-        width: 1376,
-        height: 768,
+        url: "/assets/growoxa-logo-transparent.png",
+        width: 1271,
+        height: 291,
+        alt: "Growoxa logo",
       },
     ],
   },
@@ -493,7 +494,7 @@ export default function Page() {
                   src="/assets/pulsegrow-cta-growth.png"
                   width={1536}
                   height={1024}
-                  alt=""
+                  alt="Growoxa dashboard showing growth metrics and analytics"
                   loading="lazy"
                   decoding="async"
                   className="block h-auto w-full"

@@ -231,7 +231,7 @@ export default function Page() {
               fill
               sizes="100vw"
               loading="eager"
-              alt=""
+              alt="Growoxa about page hero background showing brand purpose and values"
               aria-hidden="true"
               fetchPriority="high"
               decoding="async"
@@ -515,7 +515,7 @@ export default function Page() {
           >
             <Image
               src="/assets/about-values-bg.webp"
-              alt=""
+              alt="About values visual representation"
               aria-hidden="true"
               unoptimized
               fill
