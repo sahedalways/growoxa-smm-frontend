@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-const PAGE_SIZE = 12;
 const ALL = "all";
 
 function normalize(value) {
@@ -94,7 +93,6 @@ export default function ServiceCatalogExplorer({
   );
   const [activeCategory, setActiveCategory] = useState(ALL);
   const [sortOrder, setSortOrder] = useState("featured");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [expandedId, setExpandedId] = useState(null);
 
   const platformOptions = useMemo(() => {
@@ -149,14 +147,13 @@ export default function ServiceCatalogExplorer({
     return results;
   }, [services, search, activePlatform, activeCategory, sortOrder]);
 
-  const visibleServices = filteredServices.slice(0, visibleCount);
+  const visibleServices = filteredServices;
   const activePlatformName =
     platformOptions.find((platform) => platform.key === activePlatform)?.name ??
     "All platforms";
 
   function updatePlatform(value) {
     setActivePlatform(value);
-    setVisibleCount(PAGE_SIZE);
     setExpandedId(null);
   }
 
@@ -327,7 +324,6 @@ export default function ServiceCatalogExplorer({
                 value={sortOrder}
                 onChange={(event) => {
                   setSortOrder(event.target.value);
-                  setVisibleCount(PAGE_SIZE);
                 }}
               >
                 <option value="featured">Default order</option>
@@ -341,7 +337,7 @@ export default function ServiceCatalogExplorer({
           <div className="catalog-results-summary">
             <div>
               <p id="catalog-result-count" role="status" aria-live="polite">
-                Showing {visibleServices.length} of {filteredServices.length}{" "}
+                {filteredServices.length}{" "}
                 {filteredServices.length === 1 ? "service" : "services"}
               </p>
               <span>
@@ -471,22 +467,7 @@ export default function ServiceCatalogExplorer({
             </div>
           )}
 
-          {filteredServices.length > visibleServices.length ? (
-            <div className="catalog-load-more-wrap">
-              <button
-                className="catalog-load-more"
-                type="button"
-                onClick={() => setVisibleCount((count) => count + PAGE_SIZE)}
-              >
-                Show more services
-                <span aria-hidden="true">↓</span>
-              </button>
-              <p>
-                Showing {visibleServices.length} of {filteredServices.length}
-              </p>
-            </div>
-          ) : null}
-        </section>
+          </section>
       </div>
     </div>
   );
