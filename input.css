@@ -1791,6 +1791,18 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .catalog-load-more { display: inline-flex; min-height: 38px; align-items: center; gap: .55rem; border: 1px solid rgba(71,223,160,.18); border-radius: 9px; background: rgba(71,223,160,.045); padding: .45rem .8rem; color: #a5e7bf; font: inherit; font-size: 12px; font-weight: 750; cursor: pointer; transition: border-color .18s ease,background .18s ease,color .18s ease; }
 .catalog-load-more:hover { border-color: rgba(189,255,74,.35); background: rgba(189,255,74,.07); color: var(--lime); }
 .catalog-load-more-wrap p { margin: 0; color: #718479; font-size: 11px; }
+.catalog-load-more:disabled { opacity: .72; cursor: default; }
+.catalog-load-more-error { margin: 0; padding: .8rem 1rem; color: #f0b4a8; font-size: 12px; text-align: center; }
+
+/* Catalog loading skeleton */
+.catalog-skel { display: block; height: 10px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.14) 50%, rgba(255,255,255,.06) 75%); background-size: 200% 100%; animation: dash-shimmer 1.5s ease infinite; }
+.catalog-skel-strong { height: 12px; }
+.catalog-skel-id { width: 38px; height: 16px; border-radius: 7px; }
+.catalog-skel-icon { flex: 0 0 38px; width: 38px; height: 38px; border-radius: 11px; }
+.catalog-skel-chip { width: 74px; height: 30px; border-radius: 8px; }
+.catalog-skel-btn { width: 100%; height: 36px; border-radius: 9px; }
+.catalog-skel-stack { display: grid; min-width: 0; flex: 1; gap: 7px; }
+@media (prefers-reduced-motion: reduce) { .catalog-skel { animation: none; } }
 .catalog-bottom-cta { background: radial-gradient(ellipse at 92% 4%,rgba(189,255,74,.12),transparent 31%),linear-gradient(130deg,#11271a,#0b1711 70%); }
 
 @media (max-width: 1023px) {
@@ -5179,7 +5191,11 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
   .no-catalog-table .no-table-cell-id {
     display: flex;
     align-items: center;
+    justify-content: flex-start;
     gap: .45rem;
+    min-width: 0;
+    height: auto;
+    padding: 0;
   }
 
   .no-catalog-table .no-table-cell-rate,
@@ -5277,21 +5293,9 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 }
 
 @media (max-width: 640px) {
-  .no-table-cell-id,
-  .no-table-cell-platform,
-  .no-catalog-table .no-table-id,
-  .no-catalog-table .no-table-platform {
-    display: none;
-  }
-
-  .no-catalog-table {
-    min-width: 700px;
-  }
-
-  .no-catalog-table .no-table-service {
-    width: 42%;
-  }
-
+  /* NOTE: the catalog table is rendered as stacked cards at this width
+     (see the card-layout rules under the earlier max-width: 640px block).
+     Do not force a min-width here — it re-introduces horizontal overflow. */
   .no-catalog-actions {
     gap: .35rem;
   }

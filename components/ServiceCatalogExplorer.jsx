@@ -88,6 +88,7 @@ export default function ServiceCatalogExplorer({
   const [activeCategory, setActiveCategory] = useState(ALL);
   const [sortOrder, setSortOrder] = useState("featured");
   const [expandedId, setExpandedId] = useState(null);
+  const [reloadToken, setReloadToken] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -116,8 +117,10 @@ export default function ServiceCatalogExplorer({
     const query = new URLSearchParams({ page: String(page), per_page: String(PAGE_SIZE) });
     if (activePlatform !== ALL) query.set("platform", activePlatform);
     if (search.trim()) query.set("search", search.trim());
+    /* eslint-disable react-hooks/set-state-in-effect -- starting a fetch is an intentional state transition */
     setLoading(true);
     setError("");
+    /* eslint-enable react-hooks/set-state-in-effect */
     fetch(`/api/services?${query.toString()}`, { cache: "no-store" })
       .then((response) => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -157,7 +160,7 @@ export default function ServiceCatalogExplorer({
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [page, activePlatform, search, platformOptions]);
+  }, [page, activePlatform, search, platformOptions, reloadToken]);
 
   const categoryOptions = useMemo(() => {
     return [...new Set(services.map((service) => service.category))].sort();
@@ -258,7 +261,7 @@ export default function ServiceCatalogExplorer({
           <section className="catalog-filter-card">
             <div className="catalog-filter-heading">
               <h2>Platforms</h2>
-              <span>{services.length}</span>
+              <span>{totalServices.toLocaleString("en-US")}</span>
             </div>
             <div className="catalog-filter-list">
               <button
@@ -268,7 +271,9 @@ export default function ServiceCatalogExplorer({
                 onClick={() => updatePlatform(ALL)}
               >
                 <span>All platforms</span>
-                <span className="catalog-filter-count">{services.length}</span>
+                <span className="catalog-filter-count">
+                  {totalServices.toLocaleString("en-US")}
+                </span>
               </button>
               {platformOptions.map((platform) => (
                 <button
@@ -279,7 +284,9 @@ export default function ServiceCatalogExplorer({
                   onClick={() => updatePlatform(platform.key)}
                 >
                   <span>{platform.name}</span>
-                  <span className="catalog-filter-count">{platform.count}</span>
+                  <span className="catalog-filter-count">
+                    {platform.count.toLocaleString("en-US")}
+                  </span>
                 </button>
               ))}
             </div>
@@ -297,23 +304,17 @@ export default function ServiceCatalogExplorer({
               >
                 <span>All service types</span>
               </button>
-              {categoryOptions.map((category) => {
-                const count = services.filter(
-                  (service) => service.category === category,
-                ).length;
-                return (
-                  <button
-                    className={`catalog-filter-option${activeCategory === category ? " is-active" : ""}`}
-                    type="button"
-                    key={category}
-                    aria-pressed={activeCategory === category}
-                    onClick={() => updateCategory(category)}
-                  >
-                    <span>{category}</span>
-                    <span className="catalog-filter-count">{count}</span>
-                  </button>
-                );
-              })}
+              {categoryOptions.map((category) => (
+                <button
+                  className={`catalog-filter-option${activeCategory === category ? " is-active" : ""}`}
+                  type="button"
+                  key={category}
+                  aria-pressed={activeCategory === category}
+                  onClick={() => updateCategory(category)}
+                >
+                  <span>{category}</span>
+                </button>
+              ))}
             </div>
           </section>
         </aside>
@@ -393,9 +394,27 @@ export default function ServiceCatalogExplorer({
             ) : null}
           </div>
 
-          {error ? <p className="catalog-empty-state" role="alert">Could not load the live catalog ({error}).</p> : null}
-          {loading && page === 1 && services.length === 0 ? <p className="catalog-empty-state" role="status">Loading live services…</p> : null}
-          {filteredServices.length ? (
+          {error && services.length === 0 ? (
+            <div className="catalog-empty-state" role="alert">
+              <span className="catalog-empty-icon" aria-hidden="true">
+                !
+              </span>
+              <h3>Could not load the catalog</h3>
+              <p>{error}. Check your connection and try again.</p>
+              <button
+                className="btn-secondary mt-5 min-h-11 px-5 text-xs"
+                type="button"
+                onClick={() => setReloadToken((token) => token + 1)}
+              >
+                Try again
+              </button>
+            </div>
+          ) : loading && services.length === 0 ? (
+            <div role="status" aria-busy="true">
+              <p className="sr-only">Loading services…</p>
+              <CatalogSkeleton />
+            </div>
+          ) : filteredServices.length ? (
             <div id="catalog-service-list">
               <div className="catalog-table-shell">
                 <table className="catalog-service-table">
@@ -496,15 +515,23 @@ export default function ServiceCatalogExplorer({
               </span>
               <h3>No matching services</h3>
               <p>Try another keyword or clear your filters to browse services.</p>
-              <button
-                className="btn-secondary mt-5 min-h-11 px-5 text-xs"
-                type="button"
-                onClick={resetFilters}
-              >
-                Clear filters
-              </button>
+              {hasActiveFilters ? (
+                <button
+                  className="btn-secondary mt-5 min-h-11 px-5 text-xs"
+                  type="button"
+                  onClick={resetFilters}
+                >
+                  Clear filters
+                </button>
+              ) : null}
             </div>
           )}
+
+          {error && services.length > 0 ? (
+            <p className="catalog-load-more-error" role="alert">
+              Could not load more services ({error}).
+            </p>
+          ) : null}
 
           {page < lastPage ? (
             <div className="catalog-load-more-wrap">
@@ -514,8 +541,17 @@ export default function ServiceCatalogExplorer({
                 disabled={loading}
                 onClick={() => setPage((current) => current + 1)}
               >
-                {loading ? "Loading…" : "Show more services"}
-                <span aria-hidden="true">↓</span>
+                {loading ? (
+                  <>
+                    <span className="form-spinner" aria-hidden="true" />
+                    Loading…
+                  </>
+                ) : (
+                  <>
+                    Show more services
+                    <span aria-hidden="true">↓</span>
+                  </>
+                )}
               </button>
               <p>
                 Showing {services.length} of {totalServices}
@@ -523,6 +559,102 @@ export default function ServiceCatalogExplorer({
             </div>
           ) : null}
         </section>
+      </div>
+    </div>
+  );
+}
+
+function CatalogSkeletonRow() {
+  return (
+    <tr aria-hidden="true">
+      <td>
+        <span className="catalog-skel catalog-skel-id" />
+      </td>
+      <td>
+        <div className="catalog-service-identity">
+          <span className="catalog-skel catalog-skel-icon" />
+          <div className="catalog-skel-stack">
+            <span className="catalog-skel" style={{ width: "38%" }} />
+            <span className="catalog-skel catalog-skel-strong" style={{ width: "88%" }} />
+            <span className="catalog-skel" style={{ width: "52%" }} />
+          </div>
+        </div>
+      </td>
+      <td>
+        <span className="catalog-skel catalog-skel-strong" style={{ width: "62px" }} />
+      </td>
+      <td>
+        <span className="catalog-skel" style={{ width: "86px" }} />
+      </td>
+      <td>
+        <span className="catalog-skel" style={{ width: "50px" }} />
+      </td>
+      <td>
+        <div className="catalog-service-actions">
+          <span className="catalog-skel catalog-skel-chip" />
+          <span className="catalog-skel catalog-skel-chip" />
+        </div>
+      </td>
+    </tr>
+  );
+}
+
+function CatalogSkeletonCard() {
+  return (
+    <article className="catalog-mobile-card" aria-hidden="true">
+      <div className="catalog-mobile-card-top">
+        <span className="catalog-skel catalog-skel-id" />
+        <span className="catalog-skel" style={{ width: "84px", height: "14px" }} />
+      </div>
+      <div className="catalog-service-identity">
+        <span className="catalog-skel catalog-skel-icon" />
+        <div className="catalog-skel-stack">
+          <span className="catalog-skel" style={{ width: "42%" }} />
+          <span className="catalog-skel catalog-skel-strong" style={{ width: "90%" }} />
+        </div>
+      </div>
+      <div className="catalog-mobile-facts">
+        <div>
+          <span className="catalog-skel" style={{ width: "68%" }} />
+          <span className="catalog-skel catalog-skel-strong" style={{ width: "46%" }} />
+        </div>
+        <div>
+          <span className="catalog-skel" style={{ width: "58%" }} />
+          <span className="catalog-skel catalog-skel-strong" style={{ width: "64%" }} />
+        </div>
+      </div>
+      <span className="catalog-skel catalog-skel-btn" />
+    </article>
+  );
+}
+
+function CatalogSkeleton() {
+  return (
+    <div>
+      <div className="catalog-table-shell">
+        <table className="catalog-service-table">
+          <caption className="sr-only">Loading services</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Service</th>
+              <th scope="col">Rate</th>
+              <th scope="col">Min / max</th>
+              <th scope="col">Avg. time</th>
+              <th scope="col"><span className="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: 8 }, (_, index) => (
+              <CatalogSkeletonRow key={index} />
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="catalog-mobile-cards">
+        {Array.from({ length: 4 }, (_, index) => (
+          <CatalogSkeletonCard key={index} />
+        ))}
       </div>
     </div>
   );
