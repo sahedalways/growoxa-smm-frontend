@@ -1,7 +1,7 @@
 /* Platform definitions, brand badges, and service-detail parsers for the
  * dashboard New Order page (/dashboard/new-order/).
  *
- * Keeps all 24 platform options (23 networks + "All categories") local with
+ * Keeps all 23 platform options local with
  * crisp inline SVGs so the page needs zero external icon requests. */
 
 export const NEW_ORDER_PLATFORMS = [
@@ -177,12 +177,6 @@ export const NEW_ORDER_PLATFORMS = [
     searchTerm: "Dribbble",
     keywords: ["dribbble"],
     linkPlaceholder: "https://dribbble.com/shots/SHOT_ID",
-  },
-  {
-    key: "all",
-    name: "All categories",
-    keywords: [],
-    linkPlaceholder: "https://example.com/your-public-link",
   },
 ];
 
@@ -509,15 +503,6 @@ export function PlatformBrandIcon({ platformKey, className = "h-5 w-5" }) {
             strokeWidth="1.6"
             strokeLinecap="round"
           />
-        </svg>
-      );
-    case "all":
-      return (
-        <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-          <rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2" fill="#47dfa0" />
-          <rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2" fill="#bdff4a" />
-          <rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2" fill="#bdff4a" opacity="0.7" />
-          <rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2" fill="#47dfa0" opacity="0.7" />
         </svg>
       );
     default:

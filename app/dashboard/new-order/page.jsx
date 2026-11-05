@@ -27,9 +27,9 @@ import {
   resolveAverageTime,
 } from "../../../components/dashboard/NewOrderPlatforms";
 
-/* Collapsed platform bar shows the top 11 networks + "All categories" (12 = 2
- * full rows of 6 on desktop); expanding reveals all 24 buttons (4 rows of 6). */
-const COLLAPSED_PLATFORM_COUNT = 11;
+/* Collapsed platform bar shows the top 12 networks (2 full rows of 6 on
+ * desktop); expanding reveals all 23 buttons (4 rows of 6). */
+const COLLAPSED_PLATFORM_COUNT = 12;
 
 const STAT_CARD_ICONS = {
   balance: "/assets/Balance.png",
@@ -519,19 +519,18 @@ export default function NewOrderPage() {
   const visiblePlatforms = useMemo(() => {
     if (showAllPlatforms) return NEW_ORDER_PLATFORMS;
     const head = NEW_ORDER_PLATFORMS.slice(0, COLLAPSED_PLATFORM_COUNT);
-    const allItem = NEW_ORDER_PLATFORMS[NEW_ORDER_PLATFORMS.length - 1];
     /* If the user picked a platform from rows 3–4 and collapsed the grid,
-     * swap it into the last slot before "All categories" so it stays visible. */
+     * swap it into the last slot so it stays visible. */
     if (
       activePlatform !== "all" &&
       !head.some((p) => p.key === activePlatform)
     ) {
       const chosen = NEW_ORDER_PLATFORMS.find((p) => p.key === activePlatform);
       if (chosen) {
-        return [...head.slice(0, COLLAPSED_PLATFORM_COUNT - 1), chosen, allItem];
+        return [...head.slice(0, COLLAPSED_PLATFORM_COUNT - 1), chosen];
       }
     }
-    return [...head, allItem];
+    return head;
   }, [showAllPlatforms, activePlatform]);
 
   const categoryOptions = useMemo(() => {

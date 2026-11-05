@@ -288,14 +288,14 @@ test("new order page renders summary cards, platform filters, service details, a
   await expect(page.getByRole("dialog")).toContainText("Giveaways & Rewards");
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
-  /* 2. Platform filter bar toggles cleanly between 24 and 12 options */
-  await expect(page.locator(".no-platform-btn")).toHaveCount(24);
+  /* 2. Platform filter bar toggles cleanly between 23 and 12 options */
+  await expect(page.locator(".no-platform-btn")).toHaveCount(23);
   await expect(page.locator('[data-platform-filter="dribbble"]')).toBeVisible();
-  await expect(page.locator('[data-platform-filter="all"]')).toBeVisible();
+  await expect(page.locator('[data-platform-filter="all"]')).toHaveCount(0);
   await page.getByRole("button", { name: /Show fewer platforms/i }).click();
   await expect(page.locator(".no-platform-btn")).toHaveCount(12);
   await page.getByRole("button", { name: /Show more platforms/i }).click();
-  await expect(page.locator(".no-platform-btn")).toHaveCount(24);
+  await expect(page.locator(".no-platform-btn")).toHaveCount(23);
 
   /* Filtering by Instagram updates Category & Service + Service Details */
   await page.locator('[data-platform-filter="instagram"]').click();
