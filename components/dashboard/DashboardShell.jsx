@@ -26,7 +26,7 @@ const NAV_ITEMS = [
   { href: "/dashboard/", label: "Overview", icon: HomeIcon, exact: true },
   { href: "/dashboard/new-order/", label: "New order", icon: CartIcon },
   { href: "/dashboard/services/", label: "Services", icon: ListIcon },
-  { href: "/dashboard/orders/", label: "Orders", icon: ListIcon },
+  { href: "/dashboard/orders/", label: "Orders", icon: TransactionsIcon },
   { href: "/dashboard/funds/", label: "Add funds", icon: WalletIcon },
   { href: "/dashboard/deposits/", label: "Deposits", icon: DepositIcon },
   {
