@@ -42,6 +42,7 @@ export default function DashboardShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [user, setUser] = useState(null);
   const [loggingOut, setLoggingOut] = useState(false);
   const [siteSettings, setSiteSettings] = useState(null);
@@ -132,9 +133,16 @@ export default function DashboardShell({ children }) {
               href={href}
               className={`dash-nav-link${active ? " is-active" : ""}`}
               aria-current={active ? "page" : undefined}
+              aria-label={sidebarCollapsed ? label : undefined}
+              title={sidebarCollapsed ? label : undefined}
             >
               <ItemIcon className="h-[20px] w-[20px]" />
-              <span>{label}</span>
+              <span
+                className="dash-nav-link-label"
+                aria-hidden={sidebarCollapsed}
+              >
+                {label}
+              </span>
             </Link>
           );
         })}
@@ -177,7 +185,27 @@ export default function DashboardShell({ children }) {
 
   return (
     <div className="dash-shell">
-      <aside className="dash-sidebar">{nav}</aside>
+      <aside className={`dash-sidebar${sidebarCollapsed ? " is-collapsed" : ""}`}>
+        {nav}
+        <button
+          type="button"
+          className="dash-sidebar-toggle"
+          onClick={() => setSidebarCollapsed((prev) => !prev)}
+          aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className={`h-4 w-4 transition-transform duration-300${sidebarCollapsed ? " rotate-180" : ""}`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+      </aside>
 
       {menuOpen ? (
         <div
