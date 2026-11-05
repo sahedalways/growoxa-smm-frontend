@@ -9,6 +9,8 @@ import {
   platformName,
   platformDescription,
   serviceBadge,
+  serviceDisplayName,
+  servicePlatformMismatch,
 } from "../../lib/platforms";
 
 /** Services are read through the same-origin BFF route, never the API host. */
@@ -83,7 +85,15 @@ export default function PlatformServicesList({ platformSlug }) {
           return res.json();
         })
         .then((data) => {
-          const rows = Array.isArray(data?.data) ? data.data : [];
+          const rows = (Array.isArray(data?.data) ? data.data : [])
+            .map((row) => ({ ...row, name: serviceDisplayName(row) }))
+            /* Rows filed under the wrong platform are mislabeled provider
+             * data — keep them out of the public listing. */
+            .filter(
+              (row) =>
+                !isKnownPlatform ||
+                !servicePlatformMismatch(row.name, platformSlug),
+            );
           setServices(rows);
           setMeta(data?.meta ?? null);
           if (rows.length > 0) setCategoryName(rows[0].category);

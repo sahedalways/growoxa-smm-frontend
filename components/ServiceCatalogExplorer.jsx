@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { findPlatform, serviceBadge } from "../lib/platforms";
+import { findPlatform, serviceBadge, serviceDisplayName, servicePlatformMismatch } from "../lib/platforms";
 
 const PAGE_SIZE = 100;
 const ALL = "all";
@@ -136,11 +136,18 @@ export default function ServiceCatalogExplorer({
           const platform = platformByCategory.get(row.category_slug) ||
             platformOptions.find((item) => row.category_slug?.startsWith(`${item.key}-`)) ||
             (activePlatform !== ALL ? platformOptions.find((item) => item.key === activePlatform) : null);
-          const name = row.name || `Service ${row.id}`;
+          const name = serviceDisplayName(row);
+          const platformKey = platform?.key || "other";
+          // Rows the provider filed under the wrong platform (e.g. an
+          // "Instagram Likes" service inside a YouTube category) are
+          // mislabeled data, not real services for this platform — skip them.
+          if (platformKey !== "other" && servicePlatformMismatch(name, platformKey)) {
+            return null;
+          }
           return {
             id: row.id,
             name,
-            platformKey: platform?.key || "other",
+            platformKey,
             platform: platform?.name || "Other",
             icon: platform?.icon || findPlatform(platform?.key)?.icon || "instagram-3d.png",
             category: serviceBadge({ name, category: row.category }),
@@ -149,7 +156,7 @@ export default function ServiceCatalogExplorer({
             max: Number(row.max) || 0,
             description: name,
           };
-        });
+        }).filter(Boolean);
         setServices((current) => page === 1 ? rows : [...current, ...rows]);
         const total = Number(payload?.meta?.total);
         if (Number.isFinite(total)) setTotalServices(total);

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { dashboardFetch, fieldError, formatMoney, notify } from "../../../lib/client-api";
+import { serviceDisplayName } from "../../../lib/platforms";
 import { SearchIcon } from "../../../components/dashboard/icons";
 import Modal from "../../../components/dashboard/Modal";
 
@@ -101,7 +102,10 @@ export default function DashboardServicesPage() {
     dashboardFetch(`/api/services/?${params.toString()}`)
       .then((payload) => {
         if (cancelled || seq !== fetchSeqRef.current) return;
-        const rows = Array.isArray(payload?.data) ? payload.data : [];
+        const rows = (Array.isArray(payload?.data) ? payload.data : []).map((row) => ({
+          ...row,
+          name: serviceDisplayName(row),
+        }));
         setServices(rows);
         const metaTotal = payload?.meta?.total;
         if (Number.isFinite(Number(metaTotal))) {

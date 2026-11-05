@@ -1723,7 +1723,7 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .catalog-filter-card { padding: 1rem; }
 .catalog-filter-heading { display: flex; align-items: center; justify-content: space-between; gap: .7rem; margin-bottom: .7rem; }
 .catalog-filter-heading h2 { margin: 0; color: #edf3ef; font-size: 14px; font-weight: 750; }
-.catalog-filter-heading > span { display: inline-flex; min-width: 23px; height: 23px; align-items: center; justify-content: center; border-radius: 999px; background: rgba(255,255,255,.055); color: #9caea3; font-size: 12px; font-weight: 700; }
+.catalog-filter-heading > span { display: inline-flex; min-width: 23px; height: 23px; align-items: center; justify-content: center; padding: 10px; border-radius: 15px; background: rgba(255,255,255,.055); color: #9caea3; font-size: 12px; font-weight: 700; }
 .catalog-filter-list { display: grid; gap: .2rem; }
 .catalog-filter-option { display: flex; min-width: 0; min-height: 37px; align-items: center; justify-content: space-between; gap: .6rem; border: 1px solid transparent; border-radius: 9px; background: transparent; padding: .45rem .55rem; color: #a3b2a9; font: inherit; font-size: 13px; text-align: left; cursor: pointer; transition: color .18s ease,border-color .18s ease,background .18s ease; }
 .catalog-filter-option:hover { background: rgba(255,255,255,.035); color: #eef4f0; }

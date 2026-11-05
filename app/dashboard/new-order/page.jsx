@@ -11,6 +11,7 @@ import {
   notify,
 } from "../../../lib/client-api";
 import { useSite } from "../../../components/site/SiteContext";
+import { serviceDisplayName } from "../../../lib/platforms";
 import {
   ArrowIcon,
   CartIcon,
@@ -30,6 +31,11 @@ import {
 /* Collapsed platform bar shows the top 12 networks (2 full rows of 6 on
  * desktop); expanding reveals all 23 buttons (4 rows of 6). */
 const COLLAPSED_PLATFORM_COUNT = 12;
+
+/* Provider rows carry decorative names ("-----", emoji, 𝐛𝐨𝐥𝐝 unicode,
+ * id-only labels) — normalize once when a row is received so every list,
+ * picker and modal renders the same clean name. */
+const normalizeServiceRow = (row) => ({ ...row, name: serviceDisplayName(row) });
 
 const STAT_CARD_ICONS = {
   balance: "/assets/Balance.png",
@@ -295,14 +301,15 @@ export default function NewOrderPage() {
     )
       .then((payload) => {
         if (seq !== fetchSeqRef.current) return;
-        const rows = Array.isArray(payload?.data) ? payload.data : [];
+        const rows = (Array.isArray(payload?.data) ? payload.data : []).map(normalizeServiceRow);
         const pinned = preserveService || pinnedServiceRef.current;
 
         if (pinned) {
-          const exists = rows.some((r) => String(r.id) === String(pinned.id));
-          const merged = exists ? rows : [pinned, ...rows];
+          const normalizedPinned = normalizeServiceRow(pinned);
+          const exists = rows.some((r) => String(r.id) === String(normalizedPinned.id));
+          const merged = exists ? rows : [normalizedPinned, ...rows];
           setServices(merged);
-          setSelected(pinned);
+          setSelected(normalizedPinned);
           pinnedServiceRef.current = null;
         } else {
           setServices(rows);
@@ -343,7 +350,7 @@ export default function NewOrderPage() {
     dashboardFetch(`/api/services/?${query}`)
       .then((payload) => {
         if (seq !== fetchSeqRef.current) return;
-        const rows = Array.isArray(payload?.data) ? payload.data : [];
+        const rows = (Array.isArray(payload?.data) ? payload.data : []).map(normalizeServiceRow);
         if (rows.length === 0) {
           setVirtualCategories([]);
           setActiveCategory(null);
@@ -619,7 +626,9 @@ export default function NewOrderPage() {
         `/api/services/?search=${encodeURIComponent(term)}&limit=40&per_page=40`,
       )
         .then((payload) => {
-          setSearchResults(Array.isArray(payload?.data) ? payload.data : []);
+          setSearchResults(
+            (Array.isArray(payload?.data) ? payload.data : []).map(normalizeServiceRow),
+          );
         })
         .catch(() => {
           setSearchResults([]);
