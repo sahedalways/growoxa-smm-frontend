@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { dashboardFetch, fieldError, formatMoney, notify } from "../../../lib/client-api";
-import { serviceDisplayName } from "../../../lib/platforms";
+import { serviceCategoryTitle, serviceDisplayName } from "../../../lib/platforms";
 import { SearchIcon } from "../../../components/dashboard/icons";
 import Modal from "../../../components/dashboard/Modal";
 
@@ -57,6 +57,9 @@ function getPaginationItems(currentPage, totalPages) {
 export default function DashboardServicesPage() {
   /* ── Platform filter state ──────────────────────────────────────────── */
   const [activePlatform, setActivePlatform] = useState("all");
+  const [activeCategory, setActiveCategory] = useState("");
+  const [categoryPlatforms, setCategoryPlatforms] = useState([]);
+  const [categoriesError, setCategoriesError] = useState(false);
 
   /* ── Search & pagination state ──────────────────────────────────────── */
   const [search, setSearch] = useState("");
@@ -77,7 +80,17 @@ export default function DashboardServicesPage() {
   const [viewService, setViewService] = useState(null);
 
   const fetchSeqRef = useRef(0);
-  const searchTimerRef = useRef(null);
+  useEffect(() => {
+    let cancelled = false;
+    dashboardFetch("/api/service-platforms/?limit=50")
+      .then(({ data }) => {
+        if (!cancelled) setCategoryPlatforms(Array.isArray(data) ? data : []);
+      })
+      .catch(() => {
+        if (!cancelled) setCategoriesError(true);
+      });
+    return () => { cancelled = true; };
+  }, []);
 
   /* ── Load services ──────────────────────────────────────────────────── */
 
@@ -95,9 +108,9 @@ export default function DashboardServicesPage() {
     if (activePlatform && activePlatform !== "all") {
       params.set("platform", activePlatform);
     }
-    if (search.trim()) {
-      params.set("search", search.trim());
-    }
+    if (activeCategory) params.set("category", activeCategory);
+    const term = search.trim();
+    if (term) params.set(/^\d+$/.test(term) ? "id" : "search", term);
 
     dashboardFetch(`/api/services/?${params.toString()}`)
       .then((payload) => {
@@ -129,27 +142,12 @@ export default function DashboardServicesPage() {
     return () => {
       cancelled = true;
     };
-  }, [activePlatform, search, page]);
+  }, [activePlatform, activeCategory, search, page]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadServices();
+    return loadServices();
   }, [loadServices]);
-
-  /* ── Debounced search ───────────────────────────────────────────────── */
-
-  useEffect(() => {
-    if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
-    searchTimerRef.current = setTimeout(() => {
-      setPage(1);
-      loadServices();
-    }, 300);
-    return () => {
-      if (searchTimerRef.current) clearTimeout(searchTimerRef.current);
-    };
-  }, [search, loadServices]);
-
-  /* ── Visible platforms for filter bar ───────────────────────────────── */
 
   /* ── Handlers ───────────────────────────────────────────────────────── */
 
@@ -157,6 +155,7 @@ export default function DashboardServicesPage() {
     const nextKey =
       activePlatform === platformKey && platformKey !== "all" ? "all" : platformKey;
     setActivePlatform(nextKey);
+    setActiveCategory("");
     setPage(1);
     setSearch("");
   };
@@ -246,6 +245,14 @@ export default function DashboardServicesPage() {
   const lastServiceOnPage = Math.min(clampedPage * PAGE_SIZE, totalServices);
   const paginationItems = getPaginationItems(clampedPage, totalPages);
 
+  const groups = new Map();
+  for (const service of services) {
+    const title = serviceCategoryTitle(service.category);
+    const key = service.category_slug || title;
+    if (!groups.has(key)) groups.set(key, { title, services: [] });
+    groups.get(key).services.push(service);
+  }
+
   /* ── Render ─────────────────────────────────────────────────────────── */
 
   return (
@@ -284,7 +291,7 @@ export default function DashboardServicesPage() {
           <div className="no-platforms-card" style={{ padding: "0.75rem 1.25rem" }}>
             <div className="no-platforms-grid" role="group" aria-label="Platforms">
               {[
-                { key: "all", name: "All categories", icon: null },
+                { key: "all", name: "All platforms", icon: null },
                 { key: "youtube", name: "YouTube", icon: "/assets/platform-icons/youtube-3d.png" },
                 { key: "facebook", name: "Facebook", icon: "/assets/platform-icons/facebook-3d.png" },
                 { key: "instagram", name: "Instagram", icon: "/assets/platform-icons/instagram-3d.png" },
@@ -329,6 +336,34 @@ export default function DashboardServicesPage() {
             </div>
           </div>
 
+          <div className="pg-field mt-4">
+            <label className="pg-label" htmlFor="dashboard-service-category">Category</label>
+            <select
+              id="dashboard-service-category"
+              className="pg-control"
+              value={activeCategory}
+              disabled={categoryPlatforms.length === 0}
+              onChange={(event) => {
+                setActiveCategory(event.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">All categories</option>
+              {categoryPlatforms
+                .filter((platform) => activePlatform === "all" || platform.key === activePlatform)
+                .map((platform) => (
+                  <optgroup key={platform.key} label={platform.name}>
+                    {platform.categories?.map((category) => (
+                      <option key={category.slug} value={category.slug}>
+                        {serviceCategoryTitle(category.name)}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+            </select>
+            {categoriesError && <p className="pg-help">Could not load category filters.</p>}
+          </div>
+
           {/* Search */}
           <div className="no-search-wrap" style={{ marginTop: "1rem" }}>
             <div className="no-search-box">
@@ -337,17 +372,23 @@ export default function DashboardServicesPage() {
                 id="service-search"
                 type="search"
                 className="pg-control no-search-input"
-                placeholder="Search services by name…"
+                placeholder="Search services by name or ID…"
                 autoComplete="off"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                aria-label="Search services by name"
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  setPage(1);
+                }}
+                aria-label="Search services by name or ID"
               />
               {search ? (
                 <button
                   type="button"
                   className="no-search-clear"
-                  onClick={() => setSearch("")}
+                  onClick={() => {
+                    setSearch("");
+                    setPage(1);
+                  }}
                   aria-label="Clear search"
                 >
                   <svg
@@ -429,8 +470,8 @@ export default function DashboardServicesPage() {
                 onClick={() => {
                   setSearch("");
                   setActivePlatform("all");
+                  setActiveCategory("");
                   setPage(1);
-                  loadServices();
                 }}
               >
                 Reset filters
@@ -450,9 +491,14 @@ export default function DashboardServicesPage() {
                     <th scope="col" className="no-table-action">Action</th>
                   </tr>
                 </thead>
-                <tbody>
-                  {services.map((svc) => {
-                    return (
+                {[...groups].map(([key, group]) => (
+                  <tbody key={key}>
+                    <tr className="no-catalog-category-row">
+                      <th scope="rowgroup" colSpan={7} className="catalog-category-heading">
+                        <h3>{group.title}</h3>
+                      </th>
+                    </tr>
+                    {group.services.map((svc) => (
                       <tr key={svc.id} className="no-table-row">
                         <td className="no-table-cell-id">
                           <span className="no-table-mobile-label">ID</span>
@@ -462,11 +508,6 @@ export default function DashboardServicesPage() {
                           <span className="no-table-service-name" title={svc.name}>
                             {svc.name}
                           </span>
-                          {svc.category ? (
-                            <span className="no-table-service-cat">
-                              {svc.category}
-                            </span>
-                          ) : null}
                         </td>
                         <td className="no-table-cell-rate">
                           <span className="no-table-mobile-label">
@@ -509,9 +550,9 @@ export default function DashboardServicesPage() {
                           </div>
                         </td>
                       </tr>
-                    );
-                  })}
-                </tbody>
+                    ))}
+                  </tbody>
+                ))}
               </table>
 
               {/* Pagination */}

@@ -5371,3 +5371,40 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
     transition: none !important;
   }
 }
+
+.catalog-category-heading {
+  margin: 0;
+  border-block: 1px solid rgba(71, 223, 160, .16);
+  background: #14271d;
+  padding: .8rem 1rem;
+  color: #dff8e7;
+  font-size: 1rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .catalog-explorer-compact .catalog-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(130px, .45fr) minmax(160px, .65fr);
+  }
+}
+
+.no-catalog-table tbody .no-catalog-category-row {
+  display: table-row;
+}
+
+.no-catalog-table .no-catalog-category-row th {
+  text-align: left;
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .no-catalog-table tbody .no-catalog-category-row {
+    display: block;
+    padding: 0;
+  }
+
+  .no-catalog-table .no-catalog-category-row th {
+    display: block;
+  }
+}

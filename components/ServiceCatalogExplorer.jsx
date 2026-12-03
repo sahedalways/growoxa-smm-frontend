@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { findPlatform, serviceBadge, serviceDisplayName, servicePlatformMismatch } from "../lib/platforms";
+import { findPlatform, serviceBadge, serviceCategoryTitle, serviceDisplayName, servicePlatformMismatch } from "../lib/platforms";
 
 const PAGE_SIZE = 100;
 const ALL = "all";
@@ -113,11 +113,15 @@ export default function ServiceCatalogExplorer({
     return () => { cancelled = true; };
   }, []);
 
+  const compactCategory = compact ? activeCategory : ALL;
+
   useEffect(() => {
     let cancelled = false;
     const query = new URLSearchParams({ page: String(page), per_page: String(compact ? 15 : PAGE_SIZE) });
     if (activePlatform !== ALL) query.set("platform", activePlatform);
-    if (search.trim()) query.set("search", search.trim());
+    const term = search.trim();
+    if (term) query.set(/^\d+$/.test(term) ? "id" : "search", term);
+    if (compactCategory !== ALL) query.set("category", compactCategory);
     /* eslint-disable react-hooks/set-state-in-effect -- starting a fetch is an intentional state transition */
     setLoading(true);
     setError("");
@@ -151,6 +155,8 @@ export default function ServiceCatalogExplorer({
             platformKey,
             platform: platform?.name || "Other",
             icon: platform?.icon || findPlatform(platform?.key)?.icon || "instagram-3d.png",
+            categorySlug: row.category_slug,
+            categoryTitle: serviceCategoryTitle(row.category),
             category: serviceBadge({ name, category: row.category }),
             rate: Number(row.rate) || 0,
             min: Number(row.min) || 0,
@@ -168,7 +174,7 @@ export default function ServiceCatalogExplorer({
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [page, activePlatform, search, platformOptions, reloadToken, compact]);
+  }, [page, activePlatform, search, platformOptions, reloadToken, compact, compactCategory]);
 
   const categoryOptions = useMemo(() => {
     return [...new Set(services.map((service) => service.category))].sort();
@@ -176,7 +182,7 @@ export default function ServiceCatalogExplorer({
 
   const filteredServices = useMemo(() => {
     const results = services.filter((service) =>
-      activeCategory === ALL || service.category === activeCategory,
+      compact || activeCategory === ALL || service.category === activeCategory,
     );
 
     if (sortOrder === "rate-asc") {
@@ -188,7 +194,28 @@ export default function ServiceCatalogExplorer({
     }
 
     return results;
-  }, [services, activeCategory, sortOrder]);
+  }, [services, activeCategory, sortOrder, compact]);
+
+  const groups = useMemo(() => {
+    if (!compact) return [{ services: filteredServices }];
+    const byCategory = new Map();
+    for (const service of filteredServices) {
+      const key = service.categorySlug || service.categoryTitle;
+      if (!byCategory.has(key)) {
+        byCategory.set(key, { key, title: service.categoryTitle, services: [] });
+      }
+      byCategory.get(key).services.push(service);
+    }
+    return [...byCategory.values()];
+  }, [compact, filteredServices]);
+
+  const categoryPlatforms = platformOptions.filter(
+    (platform) => activePlatform === ALL || platform.key === activePlatform,
+  );
+  const selectedCategory = compact
+    ? categoryPlatforms.flatMap((platform) => platform.categories)
+        .find((category) => category.slug === activeCategory)
+    : null;
 
   const activePlatformName =
     platformOptions.find((platform) => platform.key === activePlatform)?.name ??
@@ -197,6 +224,7 @@ export default function ServiceCatalogExplorer({
   function updatePlatform(value) {
     if (value === activePlatform) return;
     setActivePlatform(value);
+    if (compact) setActiveCategory(ALL);
     setPage(1);
     setServices([]);
     setExpandedId(null);
@@ -204,6 +232,7 @@ export default function ServiceCatalogExplorer({
 
   function updateCategory(value) {
     setActiveCategory(value);
+    if (compact) setServices([]);
     setPage(1);
     setExpandedId(null);
   }
@@ -367,7 +396,31 @@ export default function ServiceCatalogExplorer({
                 />
               </span>
             </label>
-            {compact ? platformFilter : <label className="catalog-sort-label" htmlFor="catalog-sort">
+            {compact && (
+              <>
+                {platformFilter}
+                <label className="catalog-select-label" htmlFor="catalog-category">
+                  Category
+                  <select
+                    id="catalog-category"
+                    value={activeCategory}
+                    onChange={(event) => updateCategory(event.target.value)}
+                  >
+                    <option value={ALL}>All categories</option>
+                    {categoryPlatforms.map((platform) => (
+                      <optgroup key={platform.key} label={platform.name}>
+                        {platform.categories.map((category) => (
+                          <option key={category.slug} value={category.slug}>
+                            {serviceCategoryTitle(category.name)}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                </label>
+              </>
+            )}
+            {!compact && <label className="catalog-sort-label" htmlFor="catalog-sort">
               Sort by
               <select
                 id="catalog-sort"
@@ -392,7 +445,8 @@ export default function ServiceCatalogExplorer({
               </p>
               <span>
                 {activePlatformName}
-                {activeCategory !== ALL ? ` · ${activeCategory}` : ""}
+                {selectedCategory ? ` · ${serviceCategoryTitle(selectedCategory.name)}` : ""}
+                {!compact && activeCategory !== ALL ? ` · ${activeCategory}` : ""}
               </span>
             </div>
             {hasActiveFilters ? (
@@ -428,97 +482,18 @@ export default function ServiceCatalogExplorer({
             </div>
           ) : filteredServices.length ? (
             <div id="catalog-service-list">
-              <div className="catalog-table-shell">
-                <table className="catalog-service-table">
-                  <caption className="sr-only">
-                    Social media service catalog with rates and service details
-                  </caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">ID</th>
-                      <th scope="col">Service</th>
-                      <th scope="col">Rate</th>
-                      <th scope="col">Min / max</th>
-                      <th scope="col">Avg. time</th>
-                      <th scope="col"><span className="sr-only">Actions</span></th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredServices.map((service) => {
-                      const expanded = expandedId === service.id;
-                      return (
-                        <FragmentRow
-                          key={`table-${service.id}`}
-                          service={service}
-                          expanded={expanded}
-                          onToggle={() =>
-                            setExpandedId(expanded ? null : service.id)
-                          }
-                        />
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="catalog-mobile-cards">
-                {filteredServices.map((service) => {
-                  const expanded = expandedId === service.id;
-                  return (
-                    <article
-                      className="catalog-mobile-card"
-                      key={`mobile-${service.id}`}
-                      data-catalog-service={service.id}
-                    >
-                      <div className="catalog-mobile-card-top">
-                        <span className="catalog-service-id">{service.id}</span>
-                        <span className="catalog-category-tag">
-                          {service.category}
-                        </span>
-                      </div>
-                      <div className="catalog-service-identity">
-                        <Image
-                          src={`/assets/platform-icons/${service.icon}`}
-                          width={38}
-                          height={38}
-                          alt=""
-                          aria-hidden="true"
-                          loading="lazy"
-                        />
-                        <div>
-                          <span className="catalog-platform-name">
-                            {service.platform}
-                          </span>
-                          <h3>{service.name}</h3>
-                        </div>
-                      </div>
-                      <div className="catalog-mobile-facts">
-                        <div>
-                          <span>Rate / 1,000</span>
-                          <strong>{formatRate(service.rate)}</strong>
-                        </div>
-                        <div>
-                          <span>Min / max</span>
-                          <strong>{service.min.toLocaleString()}–{service.max.toLocaleString()}</strong>
-                        </div>
-                      </div>
-                      <ServiceActions
-                        service={service}
-                        expanded={expanded}
-                        onToggle={() =>
-                          setExpandedId(expanded ? null : service.id)
-                        }
-                        variant="mobile"
-                      />
-                      <ServiceDetails
-                        service={service}
-                        variant="mobile"
-                        hidden={!expanded}
-                      />
-                    </article>
-                  );
-                })}
-              </div>
+              {groups.map((group) => (
+                <div key={group.key || ALL}>
+                  {group.title && (
+                    <h2 className="catalog-category-heading">{group.title}</h2>
+                  )}
+                  <CatalogRows
+                    services={group.services}
+                    expandedId={expandedId}
+                    setExpandedId={setExpandedId}
+                  />
+                </div>
+              ))}
             </div>
           ) : (
             <div className="catalog-empty-state" role="status">
@@ -573,6 +548,104 @@ export default function ServiceCatalogExplorer({
         </section>
       </div>
     </div>
+  );
+}
+
+function CatalogRows({ services, expandedId, setExpandedId }) {
+  return (
+    <>
+    <div className="catalog-table-shell">
+      <table className="catalog-service-table">
+        <caption className="sr-only">
+          Social media service catalog with rates and service details
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Service</th>
+            <th scope="col">Rate</th>
+            <th scope="col">Min / max</th>
+            <th scope="col">Avg. time</th>
+            <th scope="col"><span className="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {services.map((service) => {
+            const expanded = expandedId === service.id;
+            return (
+              <FragmentRow
+                key={`table-${service.id}`}
+                service={service}
+                expanded={expanded}
+                onToggle={() =>
+                  setExpandedId(expanded ? null : service.id)
+                }
+              />
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    <div className="catalog-mobile-cards">
+      {services.map((service) => {
+        const expanded = expandedId === service.id;
+        return (
+          <article
+            className="catalog-mobile-card"
+            key={`mobile-${service.id}`}
+            data-catalog-service={service.id}
+          >
+            <div className="catalog-mobile-card-top">
+              <span className="catalog-service-id">{service.id}</span>
+              <span className="catalog-category-tag">
+                {service.category}
+              </span>
+            </div>
+            <div className="catalog-service-identity">
+              <Image
+                src={`/assets/platform-icons/${service.icon}`}
+                width={38}
+                height={38}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+              />
+              <div>
+                <span className="catalog-platform-name">
+                  {service.platform}
+                </span>
+                <h3>{service.name}</h3>
+              </div>
+            </div>
+            <div className="catalog-mobile-facts">
+              <div>
+                <span>Rate / 1,000</span>
+                <strong>{formatRate(service.rate)}</strong>
+              </div>
+              <div>
+                <span>Min / max</span>
+                <strong>{service.min.toLocaleString()}–{service.max.toLocaleString()}</strong>
+              </div>
+            </div>
+            <ServiceActions
+              service={service}
+              expanded={expanded}
+              onToggle={() =>
+                setExpandedId(expanded ? null : service.id)
+              }
+              variant="mobile"
+            />
+            <ServiceDetails
+              service={service}
+              variant="mobile"
+              hidden={!expanded}
+            />
+          </article>
+        );
+      })}
+    </div>
+    </>
   );
 }
 
