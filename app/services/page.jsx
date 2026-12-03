@@ -1,22 +1,22 @@
 import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
-import Image from "next/image";
+import ServiceCatalogExplorer from "../../components/ServiceCatalogExplorer";
 import ServicesCatalog from "../../components/services/ServicesCatalog";
 
 import { BrandLogoLink } from "../../components/site/BrandLogo";
 import { SiteFooter } from "../../components/site/SiteFooter";
 import { SupportButton } from "../../components/site/SupportButton";
 export const metadata = {
-  title: "Social Media Platforms | Growoxa",
+  title: "Social Media Services | Growoxa",
   description:
-    "Browse Growoxa’s social media platform directory. Choose Instagram, YouTube, Facebook, TikTok and more to explore platforms in the panel.",
+    "Search Growoxa’s service catalog by name or ID, filter by platform, and compare rates and order limits.",
   alternates: {
     canonical: "https://growoxa.com/services/",
   },
   openGraph: {
-    title: "Social Media Platforms | Growoxa",
+    title: "Social Media Services | Growoxa",
     description:
-      "Browse the Growoxa platform directory and choose a social channel to explore in the panel.",
+      "Browse Growoxa’s social media services, rates, and order limits.",
     type: "website",
     url: "https://growoxa.com/services/",
     images: [
@@ -193,314 +193,57 @@ export default function Page() {
         <main id="main">
           <section
             id="services-hero"
-            className="section-divider relative isolate overflow-hidden bg-hero-radial"
+            className="section-divider bg-hero-radial"
             aria-labelledby="services-title"
           >
-            <Image
-              className="about-hero-mesh"
-              src="/assets/pulsegrow-services-hero-bg.png"
-              width={1376}
-              height={768}
-              alt=""
-              aria-hidden="true"
-              fetchPriority="high"
-              decoding="async"
-              quality={90}
-              loading="eager"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 lg:hidden"
-              style={{
-                background:
-                  "linear-gradient(180deg,#07110d 6%,rgba(7,17,13,.9) 36%,rgba(7,17,13,.6) 66%,rgba(7,17,13,.85) 100%)",
-              }}
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-0 hidden lg:block"
-              style={{
-                background:
-                  "linear-gradient(90deg,#07110d 18%,rgba(7,17,13,.82) 42%,rgba(7,17,13,.25) 68%,rgba(7,17,13,.45) 100%)",
-              }}
-              aria-hidden="true"
-            />
-            <div className="hero-grid pointer-events-none absolute inset-0" />
-            <div className="site-container relative py-16 sm:py-20 lg:py-24">
-              <div className="relative z-10 max-w-[620px]">
-                <div
-                  data-intro-order={1}
-                  className="hero-intro-item mb-6 inline-flex items-center gap-2 rounded-full border border-mint/20 bg-[#0f2118]/80 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[.13em] text-slate-200 shadow-[0_4px_24px_rgba(0,0,0,.16)]"
-                >
-                  <span className="hero-badge-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" focusable="false">
-                      <path
-                        className="hero-badge-axis"
-                        d="M4 19.5h16"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-one"
-                        x={5}
-                        y={13}
-                        width="2.8"
-                        height="5.5"
-                        rx={1}
-                        fill="currentColor"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-two"
-                        x="10.6"
-                        y="9.5"
-                        width="2.8"
-                        height={9}
-                        rx={1}
-                        fill="currentColor"
-                      />
-                      <rect
-                        className="hero-badge-bar hero-badge-bar-three"
-                        x="16.2"
-                        y={6}
-                        width="2.8"
-                        height="12.5"
-                        rx={1}
-                        fill="currentColor"
-                      />
-                      <path
-                        className="hero-badge-trend"
-                        pathLength={30}
-                        d="m4.5 11 4-3.2 3.7 2.3 6.6-6"
-                        stroke="currentColor"
-                        strokeWidth="1.45"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                      <circle
-                        className="hero-badge-signal"
-                        cx="18.8"
-                        cy="4.1"
-                        r="1.5"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </span>
-                  <span>Platforms for social growth</span>
-                </div>
+            <div className="site-container flex flex-wrap items-end justify-between gap-5 py-8 sm:py-12">
+              <div>
                 <h1
                   id="services-title"
-                  data-intro-order={2}
-                  className="hero-intro-item max-w-[650px] text-[2.8rem] font-semibold leading-[1.03] tracking-[-.065em] text-white sm:text-6xl lg:text-[4.15rem]"
+                  className="text-4xl font-semibold tracking-tight text-white sm:text-5xl"
                 >
-                  Explore the platforms for{" "}
-                  <span className="bg-gradient-to-r from-lime to-mint bg-clip-text text-transparent">
-                    your next move.
-                  </span>
+                  Social media <span className="text-lime">services</span>
                 </h1>
-                <p
-                  data-intro-order={3}
-                  className="hero-intro-item mt-6 max-w-[540px] text-[15px] leading-7 text-slate-300 sm:text-base sm:leading-8"
-                >
-                  Browse the main channels you use every day. Choose a platform
-                  that fits your audience and campaign, then keep your growth
-                  journey in one clear place.
+                <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">
+                  Search by service name or ID and compare rates and order limits.
                 </p>
-                <div
-                  data-intro-order={4}
-                  className="hero-intro-item mt-8 flex flex-col gap-3 sm:flex-row"
-                >
-                  <Link
-                    href="/services/catalog/#service-catalog"
-                    className="btn-primary min-h-[52px] px-6"
-                  >
-                    View service catalog <span aria-hidden="true">↗</span>
-                  </Link>
-                  <a
-                    href="#catalog"
-                    className="btn-secondary min-h-[52px] px-6"
-                  >
-                    Browse platforms <span aria-hidden="true">↓</span>
-                  </a>
-                </div>
-                <div
-                  data-intro-order={5}
-                  className="hero-intro-item mt-8 flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-medium text-slate-300"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <span className="cta-benefit-check" aria-hidden="true">
-                      ✓
-                    </span>
-                    10 social platforms
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="cta-benefit-check" aria-hidden="true">
-                      ✓
-                    </span>
-                    Searchable platform list
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <span className="cta-benefit-check" aria-hidden="true">
-                      ✓
-                    </span>
-                    Live catalogue
-                  </span>
-                </div>
               </div>
+              <a href="#catalog" className="btn-secondary min-h-10 px-4 text-sm">
+                Browse platforms <span aria-hidden="true">↓</span>
+              </a>
             </div>
           </section>
+          <div id="service-catalog" className="site-container py-6 sm:py-8">
+            <ServiceCatalogExplorer compact />
+            <Link
+              href="/services/catalog/#service-catalog"
+              className="mt-4 inline-flex text-sm font-semibold text-mint hover:text-lime"
+            >
+              Advanced filters and sorting <span className="ml-1" aria-hidden="true">↗</span>
+            </Link>
+          </div>
           <section
             id="catalog"
-            className="section-divider relative isolate overflow-hidden site-container section-space"
+            className="section-divider site-container scroll-mt-24 py-10 sm:py-14"
             aria-labelledby="catalog-title"
           >
-            <span
-              className="ghost-heading"
-              data-ghost-text="PLATFORMS"
-              aria-hidden="true"
-            >
-              PLATFORMS
-            </span>
-            <div data-about-reveal className="max-w-2xl">
-              <p className="eyebrow-line mb-4">
-                <span className="eyebrow-anim" aria-hidden="true">
-                  <svg viewBox="0 0 18 18" fill="none">
-                    <path
-                      d="M2 15.5h14"
-                      stroke="#47dfa0"
-                      strokeWidth={1}
-                      strokeLinecap="round"
-                      opacity=".5"
-                    />
-                    <rect
-                      className="hero-badge-bar hero-badge-bar-one"
-                      x={3}
-                      y={10}
-                      width="2.6"
-                      height="4.5"
-                      rx="0.9"
-                      fill="#bdff4a"
-                    />
-                    <rect
-                      className="hero-badge-bar hero-badge-bar-two"
-                      x="7.2"
-                      y="7.5"
-                      width="2.6"
-                      height={7}
-                      rx="0.9"
-                      fill="#47dfa0"
-                    />
-                    <rect
-                      className="hero-badge-bar hero-badge-bar-three"
-                      x="11.4"
-                      y={5}
-                      width="2.6"
-                      height="9.5"
-                      rx="0.9"
-                      fill="#bdff4a"
-                      opacity=".7"
-                    />
-                    <path
-                      className="hero-badge-trend"
-                      pathLength={30}
-                      d="m2.5 8.5 3-2.4 2.8 1.7 5-4.5"
-                      stroke="#bdff4a"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <circle
-                      className="hero-badge-signal"
-                      cx="13.3"
-                      cy="3.3"
-                      r="1.1"
-                      fill="#47dfa0"
-                    />
-                  </svg>
-                </span>
-                <span className="h-px w-8 bg-mint/40" />
-                Browse Services
-              </p>
-              <h2 id="catalog-title" className="section-title">
-                Choose a <span className="text-lime">platform</span>
-              </h2>
-              <p className="section-copy">
-                Every service we offer, grouped by the platform it belongs to.
-                Pick a platform to see what is available for it.
-              </p>
-            </div>
+            <h2 id="catalog-title" className="section-title">
+              Browse by <span className="text-lime">platform</span>
+            </h2>
             <ServicesCatalog />
           </section>
           <section
             id="service-signup"
-            className="section-divider site-container py-16 sm:py-20"
+            className="site-container pb-12 sm:pb-16"
             aria-labelledby="service-signup-title"
           >
-            <div className="cta-surface relative overflow-hidden rounded-[28px] border border-mint/15 px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-12">
-              <div className="cta-layout relative z-10 grid gap-8 lg:grid-cols-[1.12fr_.88fr] lg:items-center lg:gap-10">
-                <div className="cta-copy">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-lime/20 bg-lime/[0.07] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-lime">
-                    <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-                    Make your next move
-                  </span>
-                  <h2
-                    id="service-signup-title"
-                    className="cta-heading mt-5 max-w-xl text-3xl font-semibold leading-tight tracking-[-.05em] sm:text-4xl xl:text-5xl"
-                  >
-                    Ready to grow?
-                    <span className="cta-heading-accent block text-lime">
-                      Choose your platforms.
-                    </span>
-                  </h2>
-                  <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300">
-                    Create your account, choose the platforms that fit your
-                    campaign, and keep your growth journey easy to follow.
-                  </p>
-                  <div className="cta-benefits mt-5 flex flex-wrap gap-x-5 gap-y-3 text-[11px] font-medium text-slate-200">
-                    <span className="inline-flex items-center gap-2">
-                      <span className="cta-benefit-check" aria-hidden="true">
-                        ✓
-                      </span>
-                      Simple to get started
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <span className="cta-benefit-check" aria-hidden="true">
-                        ✓
-                      </span>
-                      Explore platforms in one place
-                    </span>
-                    <span className="inline-flex items-center gap-2">
-                      <span className="cta-benefit-check" aria-hidden="true">
-                        ✓
-                      </span>
-                      Track in one place
-                    </span>
-                  </div>
-                  <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                    <Link
-                      href="/register/"
-                      className="btn-primary min-h-[52px] px-6"
-                    >
-                      Create your free account <span aria-hidden="true">↗</span>
-                    </Link>
-                    <Link
-                      href="/contact/"
-                      className="btn-secondary min-h-[52px] px-6"
-                    >
-                      Talk to support
-                    </Link>
-                  </div>
-                </div>
-                <Image
-                  src="/assets/pulsegrow-cta-growth.png"
-                  width={1536}
-                  height={1024}
-                  alt="Growoxa dashboard showing growth metrics and analytics"
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-auto w-full"
-                  quality={90}
-                />
-              </div>
+            <div className="cta-surface relative isolate flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-mint/15 p-6 sm:p-8">
+              <h2 id="service-signup-title" className="text-2xl font-semibold text-white">
+                Ready to place an order?
+              </h2>
+              <Link href="/register/" className="btn-primary min-h-11 px-5 text-sm">
+                Create your free account <span aria-hidden="true">↗</span>
+              </Link>
             </div>
           </section>
         </main>

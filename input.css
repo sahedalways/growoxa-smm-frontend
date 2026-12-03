@@ -1718,6 +1718,7 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .catalog-explorer { min-width: 0; }
 .catalog-mobile-filters { display: none; }
 .catalog-browser-grid { display: grid; grid-template-columns: 242px minmax(0,1fr); align-items: start; gap: 1.1rem; }
+.catalog-explorer-compact .catalog-browser-grid { grid-template-columns: minmax(0, 1fr); }
 .catalog-filter-sidebar { position: sticky; top: 96px; display: grid; gap: .85rem; min-width: 0; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(71,223,160,.28) rgba(255,255,255,.03); }
 .catalog-filter-card, .catalog-results { min-width: 0; border: 1px solid rgba(255,255,255,.075); border-radius: 18px; background: linear-gradient(150deg,rgba(14,30,21,.88),rgba(8,18,13,.96)); }
 .catalog-filter-card { padding: 1rem; }

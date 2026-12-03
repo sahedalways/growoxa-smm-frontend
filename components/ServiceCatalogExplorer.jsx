@@ -75,6 +75,7 @@ function ServiceActions({ service, expanded, onToggle, variant }) {
 
 export default function ServiceCatalogExplorer({
   initialPlatform = ALL,
+  compact = false,
 }) {
   const [services, setServices] = useState([]);
   const [platformOptions, setPlatformOptions] = useState([]);
@@ -114,7 +115,7 @@ export default function ServiceCatalogExplorer({
 
   useEffect(() => {
     let cancelled = false;
-    const query = new URLSearchParams({ page: String(page), per_page: String(PAGE_SIZE) });
+    const query = new URLSearchParams({ page: String(page), per_page: String(compact ? 15 : PAGE_SIZE) });
     if (activePlatform !== ALL) query.set("platform", activePlatform);
     if (search.trim()) query.set("search", search.trim());
     /* eslint-disable react-hooks/set-state-in-effect -- starting a fetch is an intentional state transition */
@@ -167,7 +168,7 @@ export default function ServiceCatalogExplorer({
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
-  }, [page, activePlatform, search, platformOptions, reloadToken]);
+  }, [page, activePlatform, search, platformOptions, reloadToken, compact]);
 
   const categoryOptions = useMemo(() => {
     return [...new Set(services.map((service) => service.category))].sort();
@@ -228,24 +229,28 @@ export default function ServiceCatalogExplorer({
   const hasActiveFilters =
     Boolean(search) || activePlatform !== ALL || activeCategory !== ALL;
 
+  const platformFilter = (
+    <label className="catalog-select-label" htmlFor="catalog-platform-filter">
+      Platform
+      <select
+        id="catalog-platform-filter"
+        value={activePlatform}
+        onChange={(event) => updatePlatform(event.target.value)}
+      >
+        <option value={ALL}>All platforms</option>
+        {platformOptions.map((platform) => (
+          <option key={platform.key} value={platform.key}>
+            {platform.name}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+
   return (
-    <div className="catalog-explorer">
-      <div className="catalog-mobile-filters" aria-label="Service filters">
-        <label className="catalog-select-label" htmlFor="catalog-platform-filter">
-          Platform
-          <select
-            id="catalog-platform-filter"
-            value={activePlatform}
-            onChange={(event) => updatePlatform(event.target.value)}
-          >
-            <option value={ALL}>All platforms</option>
-            {platformOptions.map((platform) => (
-              <option key={platform.key} value={platform.key}>
-                {platform.name}
-              </option>
-            ))}
-          </select>
-        </label>
+    <div className={compact ? "catalog-explorer catalog-explorer-compact" : "catalog-explorer"}>
+      {!compact && <div className="catalog-mobile-filters" aria-label="Service filters">
+        {platformFilter}
         <label className="catalog-select-label" htmlFor="catalog-category-filter">
           Service type
           <select
@@ -261,10 +266,10 @@ export default function ServiceCatalogExplorer({
             ))}
           </select>
         </label>
-      </div>
+      </div>}
 
       <div className="catalog-browser-grid">
-        <aside className="catalog-filter-sidebar" aria-label="Filter catalog">
+        {!compact && <aside className="catalog-filter-sidebar" aria-label="Filter catalog">
           <section className="catalog-filter-card">
             <div className="catalog-filter-heading">
               <h2>Platforms</h2>
@@ -324,7 +329,7 @@ export default function ServiceCatalogExplorer({
               ))}
             </div>
           </section>
-        </aside>
+        </aside>}
 
         <section className="catalog-results" aria-label="Service results">
           <div className="catalog-controls">
@@ -362,7 +367,7 @@ export default function ServiceCatalogExplorer({
                 />
               </span>
             </label>
-            <label className="catalog-sort-label" htmlFor="catalog-sort">
+            {compact ? platformFilter : <label className="catalog-sort-label" htmlFor="catalog-sort">
               Sort by
               <select
                 id="catalog-sort"
@@ -377,7 +382,7 @@ export default function ServiceCatalogExplorer({
                 <option value="rate-desc">Rate: high to low</option>
                 <option value="name">Name: A to Z</option>
               </select>
-            </label>
+            </label>}
           </div>
 
           <div className="catalog-results-summary">
