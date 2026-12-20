@@ -10,6 +10,7 @@ import {
   notify,
 } from "../../../lib/client-api";
 import { useSite } from "../../../components/site/SiteContext";
+import { isServiceUnavailable } from "../../../lib/new-order";
 import { serviceDisplayName } from "../../../lib/platforms";
 import {
   ArrowIcon,
@@ -217,6 +218,11 @@ export default function NewOrderPage() {
   const pinnedServiceRef = useRef(null);
   const fetchSeqRef = useRef(0);
   const submitLockRef = useRef(false);
+  const deepLinkHandledRef = useRef(false);
+  const deepLinkTargetRef = useRef(null);
+  const linkInputRef = useRef(null);
+  const formSectionRef = useRef(null);
+  const [deepLinkNotice, setDeepLinkNotice] = useState(null);
 
   /* ── Wallet & total service count ───────────────────────────────────── */
 
@@ -368,8 +374,15 @@ export default function NewOrderPage() {
       }
 
       if (seq !== fetchSeqRef.current) return;
-      setPlatformServices(merged);
-      const groups = groupServicesByType(merged);
+      // A deep-linked or searched service must always appear in the dropdown,
+      // even if the paged platform query did not return it (stale catalogue,
+      // unusual category, or provider pagination quirks).
+      let rowsWithPinned = merged;
+      if (pinned && !merged.some((row) => String(row.id) === String(pinned.id))) {
+        rowsWithPinned = [normalizeServiceRow(pinned), ...merged];
+      }
+      setPlatformServices(rowsWithPinned);
+      const groups = groupServicesByType(rowsWithPinned);
       const pinnedType = pinned ? detectServiceType(`${pinned.category || ""} ${pinned.name || ""}`) : null;
       applyTypeSelection(groups, preferredTypeName || pinnedType, pinned);
     } catch (error) {
@@ -389,38 +402,83 @@ export default function NewOrderPage() {
   /* ── Initial catalogue + deep-link bootstrap ────────────────────────── */
 
   useEffect(() => {
+    // Deep links are a one-time bootstrap. Later platform/type/service changes
+    // must stay under the user's control.
+    if (deepLinkHandledRef.current) return undefined;
+    deepLinkHandledRef.current = true;
+
     let cancelled = false;
     const params =
       typeof window !== "undefined"
         ? new URLSearchParams(window.location.search)
         : new URLSearchParams();
-    const deepServiceId = params.get("service");
+    const rawServiceId = params.get("service");
+    const parsedId = rawServiceId && /^\d+$/.test(rawServiceId) ? Number(rawServiceId) : null;
+    // Garbage ids are ignored entirely; only positive integers are deep links.
+    const deepServiceId =
+      Number.isSafeInteger(parsedId) && parsedId > 0 ? parsedId : null;
     const deepPlatform = (params.get("platform") || "").toLowerCase();
+
+    const clearStaleFormState = () => {
+      setLink("");
+      setQuantity("");
+      setComments("");
+      setUsernames("");
+      setRuns("");
+      setIntervalVal("");
+      setAnswerNumber("");
+      setFormErrors({});
+      setResult(null);
+      setQuoteRecord({ key: null, data: null, error: null });
+      setDeepLinkNotice(null);
+      setSearch("");
+      setSearchResults([]);
+      setSearchOpen(false);
+    };
 
     const boot = async () => {
       try {
         if (deepServiceId) {
+          clearStaleFormState();
           const svcPayload = await dashboardFetch(
             `/api/services/?id=${encodeURIComponent(deepServiceId)}&limit=1`,
           ).catch(() => null);
           if (cancelled) return;
-          const deepService = svcPayload?.data?.[0] ? normalizeServiceRow(svcPayload.data[0]) : null;
-          if (deepService) {
-            pinnedServiceRef.current = deepService;
-            const detected = detectPlatformKey(deepService.category || "");
+          const rawService = Array.isArray(svcPayload?.data)
+            ? svcPayload.data.find((row) => String(row?.id) === String(deepServiceId))
+            : null;
+          const deepService = rawService ? normalizeServiceRow(rawService) : null;
+
+          if (deepService && !isServiceUnavailable(deepService)) {
+            const detected = detectPlatformKey(
+              `${deepService.category || ""} ${deepService.name || ""}`,
+            );
             const platformKey = detected !== "default" ? detected : "all";
-            const typeName = detectServiceType(`${deepService.category || ""} ${deepService.name || ""}`);
+            const typeName = detectServiceType(
+              `${deepService.category || ""} ${deepService.name || ""}`,
+            );
+            const platObj =
+              platformKey !== "all"
+                ? NEW_ORDER_PLATFORMS.find((p) => p.key === platformKey) || null
+                : null;
             if (platformKey !== "all") {
               setActivePlatform(platformKey);
               const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === platformKey);
               if (idx >= COLLAPSED_PLATFORM_COUNT) setShowAllPlatforms(true);
-              const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === platformKey);
-              await fetchServicesForPlatform(platObj || null, deepService, typeName);
-              return;
             }
-            await fetchServicesForPlatform(null, deepService, typeName);
+            pinnedServiceRef.current = deepService;
+            deepLinkTargetRef.current = String(deepService.id);
+            await fetchServicesForPlatform(platObj, deepService, typeName);
             return;
           }
+
+          // Unknown, disabled, or failed lookup: tell the user once and keep
+          // the normal default flow usable instead of leaving blank selectors.
+          setDeepLinkNotice(
+            "That service is no longer available. Pick another service below.",
+          );
+          await fetchServicesForPlatform(null);
+          return;
         }
 
         if (deepPlatform && NEW_ORDER_PLATFORMS.some((p) => p.key === deepPlatform)) {
@@ -444,6 +502,27 @@ export default function NewOrderPage() {
     boot();
     return () => { cancelled = true; };
   }, [fetchServicesForPlatform]);
+
+  /* ── Deep-link landing: focus Link and bring the form into view ──────── */
+
+  useEffect(() => {
+    const targetId = deepLinkTargetRef.current;
+    if (!targetId || !selected || String(selected.id) !== targetId) return undefined;
+    deepLinkTargetRef.current = null;
+    const frame = requestAnimationFrame(() => {
+      linkInputRef.current?.focus();
+      if (
+        typeof window !== "undefined" &&
+        window.matchMedia?.("(max-width: 767px)").matches
+      ) {
+        formSectionRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [selected]);
 
   /* ── Close popovers on outside click / Escape ───────────────────────── */
 
@@ -509,6 +588,7 @@ export default function NewOrderPage() {
     const nextKey =
       activePlatform === platformKey && platformKey !== "all" ? "all" : platformKey;
     setActivePlatform(nextKey);
+    setDeepLinkNotice(null);
     setCatOpen(false);
     setSvcOpen(false);
     setSearchOpen(false);
@@ -527,6 +607,7 @@ export default function NewOrderPage() {
     setActiveCategory({ id: category.id, name: category.name, slug: category.slug, count: category.count });
     setServices(Array.isArray(category.services) ? category.services : []);
     setSelected((Array.isArray(category.services) && category.services[0]) || null);
+    setDeepLinkNotice(null);
     setCatOpen(false);
     setSvcOpen(false);
     setSvcFilter("");
@@ -535,6 +616,7 @@ export default function NewOrderPage() {
 
   const handleSelectService = (service) => {
     setSelected(service);
+    setDeepLinkNotice(null);
     setSvcOpen(false);
     setSvcFilter("");
     setFormErrors({});
@@ -574,6 +656,7 @@ export default function NewOrderPage() {
 
   const handlePickSearchResult = (service) => {
     const normalized = normalizeServiceRow(service);
+    setDeepLinkNotice(null);
     setSearch("");
     setSearchResults([]);
     setSearchOpen(false);
@@ -1070,6 +1153,7 @@ export default function NewOrderPage() {
         <section
           className="no-panel premium-card"
           aria-labelledby="new-order-card-title"
+          ref={formSectionRef}
         >
           <header className="no-panel-head">
             <div className="no-panel-head-left">
@@ -1087,6 +1171,16 @@ export default function NewOrderPage() {
           </header>
 
           <form className="no-form-body" onSubmit={handleSubmit} noValidate>
+            {deepLinkNotice ? (
+              <p
+                className="pg-status is-visible no-deeplink-notice"
+                data-tone="error"
+                role="status"
+              >
+                {deepLinkNotice}
+              </p>
+            ) : null}
+
             {catalogError ? (
               <p
                 className="pg-status is-visible"
@@ -1392,6 +1486,7 @@ export default function NewOrderPage() {
                 Link
               </label>
               <input
+                ref={linkInputRef}
                 id="order-link"
                 name="link"
                 type="url"

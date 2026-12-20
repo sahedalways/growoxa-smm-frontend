@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { dashboardFetch, fieldError, formatMoney, notify } from "../../../lib/client-api";
+import { dashboardFetch } from "../../../lib/client-api";
+import { newOrderHref } from "../../../lib/new-order";
 import { serviceCategoryTitle, serviceDisplayName } from "../../../lib/platforms";
 import { SearchIcon } from "../../../components/dashboard/icons";
 import Modal from "../../../components/dashboard/Modal";
@@ -22,6 +23,10 @@ function formatRate(rate) {
   const value = Number(rate);
   if (!Number.isFinite(value)) return "—";
   if (value === 0) return "$0.00";
+  // Provider rates are per 1,000 units and can be far below a cent.
+  if (value < 0.01) {
+    return `$${value.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")}`;
+  }
   return `$${value.toFixed(2)}`;
 }
 
@@ -69,14 +74,7 @@ export default function DashboardServicesPage() {
   const [servicesLoading, setServicesLoading] = useState(true);
   const [servicesError, setServicesError] = useState(null);
 
-  /* ── Order action state ─────────────────────────────────────────────── */
-  const [orderServiceId, setOrderServiceId] = useState(null);
-  const [selectedOrderService, setSelectedOrderService] = useState(null);
-  const [orderLink, setOrderLink] = useState("");
-  const [orderQty, setOrderQty] = useState("");
-  const [orderFormErrors, setOrderFormErrors] = useState({});
-  const [orderSubmitting, setOrderSubmitting] = useState(false);
-  const [orderResult, setOrderResult] = useState(null);
+  /* ── Service details modal state ────────────────────────────────────── */
   const [viewService, setViewService] = useState(null);
 
   const fetchSeqRef = useRef(0);
@@ -158,83 +156,6 @@ export default function DashboardServicesPage() {
     setActiveCategory("");
     setPage(1);
     setSearch("");
-  };
-
-  const handleSelectService = (service) => {
-    setOrderServiceId(service.id);
-    setSelectedOrderService(service);
-    setOrderLink("");
-    setOrderQty("");
-    setOrderFormErrors({});
-    setOrderResult(null);
-  };
-
-  const handlePlaceOrder = async (event) => {
-    event.preventDefault();
-    if (orderSubmitting) return;
-
-    const errors = {};
-    const linkTrimmed = orderLink.trim();
-    const qtyInt = Number.parseInt(orderQty, 10);
-
-    if (!orderServiceId) {
-      errors.service = "Please select a service first.";
-    }
-    if (!linkTrimmed) {
-      errors.link = "Please enter a public target link.";
-    } else if (!/^https?:\/\/\S+$/i.test(linkTrimmed)) {
-      errors.link = "Enter a valid link starting with https:// or http://.";
-    }
-    if (!Number.isInteger(qtyInt) || qtyInt < 1) {
-      errors.quantity = "Enter a valid quantity.";
-    }
-
-    if (Object.keys(errors).length > 0) {
-      setOrderFormErrors(errors);
-      return;
-    }
-
-    setOrderSubmitting(true);
-    setOrderFormErrors({});
-
-    try {
-      const payload = await dashboardFetch("/api/orders/", {
-        method: "POST",
-        body: JSON.stringify({
-          service_id: orderServiceId,
-          link: linkTrimmed,
-          quantity: qtyInt,
-        }),
-      });
-      setOrderResult(payload?.data ?? null);
-      loadServices();
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new Event("dash:user-updated"));
-      }
-    } catch (error) {
-      if (error?.status !== 401) {
-        const linkErr = fieldError(error, "link");
-        const qtyErr = fieldError(error, "quantity");
-        const msg = linkErr || qtyErr || error.message;
-        setOrderFormErrors({
-          ...(linkErr ? { link: linkErr } : {}),
-          ...(qtyErr ? { quantity: qtyErr } : {}),
-          ...(!linkErr && !qtyErr ? { submit: msg } : {}),
-        });
-        notify("error", msg);
-      }
-    } finally {
-      setOrderSubmitting(false);
-    }
-  };
-
-  const resetOrder = () => {
-    setOrderResult(null);
-    setOrderServiceId(null);
-    setSelectedOrderService(null);
-    setOrderLink("");
-    setOrderQty("");
-    setOrderFormErrors({});
   };
 
   /* ── Pagination ─────────────────────────────────────────────────────── */
@@ -484,7 +405,7 @@ export default function DashboardServicesPage() {
                   <tr>
                     <th scope="col" className="no-table-id">ID</th>
                     <th scope="col" className="no-table-service">Service</th>
-                    <th scope="col" className="no-table-rate">Rate / 1K</th>
+                    <th scope="col" className="no-table-rate">Rate / 1,000</th>
                     <th scope="col" className="no-table-min">Min</th>
                     <th scope="col" className="no-table-max">Max</th>
                     <th scope="col" className="no-table-platform">Platform</th>
@@ -511,7 +432,7 @@ export default function DashboardServicesPage() {
                         </td>
                         <td className="no-table-cell-rate">
                           <span className="no-table-mobile-label">
-                            Rate / 1K
+                            Rate / 1,000
                           </span>
                           {formatRate(svc.rate)}
                         </td>
@@ -539,14 +460,13 @@ export default function DashboardServicesPage() {
                             >
                               View
                             </button>
-                            <button
-                              type="button"
+                            <Link
+                              href={newOrderHref(svc.id)}
                               className="no-catalog-action no-catalog-buy"
-                              onClick={() => handleSelectService(svc)}
                               aria-label={`Buy ${svc.name}`}
                             >
                               Buy
-                            </button>
+                            </Link>
                           </div>
                         </td>
                       </tr>
@@ -662,18 +582,15 @@ export default function DashboardServicesPage() {
             >
               Close
             </button>
-            <button
-              type="button"
-              className="btn-primary"
-              disabled={!viewService}
-              onClick={() => {
-                if (!viewService) return;
-                handleSelectService(viewService);
-                setViewService(null);
-              }}
-            >
-              Buy this service
-            </button>
+            {viewService ? (
+              <Link
+                href={newOrderHref(viewService.id)}
+                className="btn-primary"
+                onClick={() => setViewService(null)}
+              >
+                Buy this service
+              </Link>
+            ) : null}
           </>
         }
       >
@@ -690,7 +607,7 @@ export default function DashboardServicesPage() {
             ) : null}
             <dl className="no-service-detail-grid">
               <div>
-                <dt>Rate / 1K</dt>
+                <dt>Rate / 1,000</dt>
                 <dd>{formatRate(viewService.rate)}</dd>
               </div>
               <div>
@@ -720,173 +637,6 @@ export default function DashboardServicesPage() {
             </dl>
           </div>
         ) : null}
-      </Modal>
-
-      {/* ── Service details panel ─────────────────────────────────────── */}
-      <Modal
-        open={Boolean(orderServiceId)}
-        title="Place an order"
-        onClose={resetOrder}
-        busy={orderSubmitting}
-        footer={
-          <>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={resetOrder}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              form="quick-order-form"
-              className="btn-primary"
-              disabled={orderSubmitting || !orderServiceId}
-            >
-              {orderSubmitting ? (
-                <>
-                  <span className="form-spinner" aria-hidden="true" />{" "}
-                  Placing…
-                </>
-              ) : (
-                "Place order"
-              )}
-            </button>
-          </>
-        }
-      >
-        <form id="quick-order-form" onSubmit={handlePlaceOrder} noValidate>
-          <div className="no-form-body">
-            <div className="pg-field">
-              <span className="pg-label">
-                Service
-              </span>
-              <div className="no-order-service-summary">
-                <span className="no-service-id">
-                  {selectedOrderService?.id ?? orderServiceId}
-                </span>
-                <span>
-                  {selectedOrderService?.name || "Selected service"}
-                </span>
-                <strong>
-                  {selectedOrderService
-                    ? formatRate(selectedOrderService.rate)
-                    : "—"}
-                </strong>
-              </div>
-            </div>
-
-            <div className="pg-field">
-              <label className="pg-label" htmlFor="quick-order-link">
-                Link
-              </label>
-              <input
-                id="quick-order-link"
-                name="link"
-                type="url"
-                inputMode="url"
-                className="pg-control"
-                placeholder="https://example.com/your-public-link"
-                value={orderLink}
-                onChange={(e) => {
-                  setOrderLink(e.target.value);
-                  setOrderFormErrors((prev) => ({ ...prev, link: undefined }));
-                }}
-                aria-invalid={orderFormErrors.link ? true : undefined}
-              />
-              {orderFormErrors.link ? (
-                <p className="pg-help pg-help-error" role="alert">
-                  {orderFormErrors.link}
-                </p>
-              ) : null}
-            </div>
-
-            <div className="pg-field">
-              <label className="pg-label" htmlFor="quick-order-qty">
-                Quantity
-              </label>
-              <input
-                id="quick-order-qty"
-                name="quantity"
-                type="text"
-                inputMode="numeric"
-                autoComplete="off"
-                className="pg-control"
-                placeholder="Enter quantity"
-                value={orderQty}
-                onChange={(e) => {
-                  setOrderQty(e.target.value.replace(/\D/g, ""));
-                  setOrderFormErrors((prev) => ({
-                    ...prev,
-                    quantity: undefined,
-                  }));
-                }}
-              />
-              {orderFormErrors.quantity ? (
-                <p className="pg-help pg-help-error" role="alert">
-                  {orderFormErrors.quantity}
-                </p>
-              ) : null}
-            </div>
-
-            {orderFormErrors.submit ? (
-              <p className="pg-status is-visible" data-tone="error" role="alert">
-                {orderFormErrors.submit}
-              </p>
-            ) : null}
-          </div>
-        </form>
-      </Modal>
-
-      {/* ── Order Placed Success Modal ─────────────────────────────────── */}
-      <Modal
-        open={Boolean(orderResult)}
-        title="Order placed"
-        onClose={resetOrder}
-        footer={
-          <>
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={resetOrder}
-            >
-              Place another order
-            </button>
-            <Link href="/dashboard/orders/" className="btn-primary">
-              Track in Orders <span aria-hidden="true">↗</span>
-            </Link>
-          </>
-        }
-      >
-        <p className="dash-success-check" aria-hidden="true">
-          ✓
-        </p>
-        <p className="dash-modal-lead">
-          Order <strong className="text-lime">#{orderResult?.id}</strong> is in
-          the queue.
-        </p>
-        <dl className="dash-review">
-          <div className="dash-review-row">
-            <dt>Service</dt>
-            <dd>{orderResult?.service || `Service #${orderResult?.service_id}`}</dd>
-          </div>
-          <div className="dash-review-row">
-            <dt>Quantity</dt>
-            <dd>
-              {orderResult
-                ? Number(orderResult.quantity).toLocaleString("en-US")
-                : "—"}
-            </dd>
-          </div>
-          <div className="dash-review-row">
-            <dt>Charge</dt>
-            <dd className="dash-review-charge">
-              {orderResult
-                ? formatMoney(orderResult.charge, orderResult.currency || "USD")
-                : "—"}
-            </dd>
-          </div>
-        </dl>
       </Modal>
     </div>
   );
