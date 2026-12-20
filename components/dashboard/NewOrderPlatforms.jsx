@@ -616,6 +616,49 @@ export function resolveAverageTime(service) {
 }
 
 /** Extract clean structured details + warning notes for the Service Details card. */
+
+/**
+ * Map a service/category name to a stable order-form "type" bucket.
+ * Rules are ordered deliberately (more specific before generic):
+ * - Special order modes (Drip Feed, Poll, Mentions) belong to Other even when
+ *   their decorative name also contains a generic word like "Followers".
+ * - Watch Time before Views/Plays.
+ * - Subscribers/Followers/Members as audience types.
+ * - Likes before Comments so "Comment Likes" resolves as Likes.
+ * - Comments catches custom comments/comment services.
+ * - Views catches views/impressions/reach/plays/viewers.
+ * - Shares/Saves/Reactions then Other fallback.
+ */
+export function detectServiceType(text) {
+  const s = String(text || "").toLowerCase();
+  const specialOtherModes = [
+    "drip feed",
+    "dripfeed",
+    "drip-feed",
+    "poll",
+    "mention",
+    "mentions",
+  ];
+  if (specialOtherModes.some((key) => s.includes(key))) return "Other";
+
+  const rules = [
+    ["Watch Time", ["watch time", "watchtime", "watch hours", "watch hour"]],
+    ["Subscribers", ["subscriber", "subscribers"]],
+    ["Followers", ["follower", "followers"]],
+    ["Members", ["member", "members"]],
+    ["Likes", ["like", "likes"]],
+    ["Comments", ["custom comment", "comment", "comments"]],
+    ["Views", ["view", "views", "impression", "impressions", "reach", "play", "plays", "viewer", "viewers"]],
+    ["Shares", ["share", "shares", "repost", "reposts", "retweet", "retweets"]],
+    ["Saves", ["save", "saves", "bookmark", "bookmarks"]],
+    ["Reactions", ["reaction", "reactions"]],
+  ];
+  for (const [type, keys] of rules) {
+    if (keys.some((k) => s.includes(k))) return type;
+  }
+  return "Other";
+}
+
 export function buildServiceDetails(service, category) {
   if (!service) return { specs: [], warnings: [], rawLines: [] };
 

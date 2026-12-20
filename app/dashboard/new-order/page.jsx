@@ -22,6 +22,7 @@ import {
   NEW_ORDER_PLATFORMS,
   buildServiceDetails,
   detectPlatformKey,
+  detectServiceType,
   getLinkPlaceholder,
   resolveAverageTime,
 } from "../../../components/dashboard/NewOrderPlatforms";
@@ -29,6 +30,7 @@ import {
 /* Collapsed platform bar shows the top 12 networks (2 full rows of 6 on
  * desktop); expanding reveals all 23 buttons (4 rows of 6). */
 const COLLAPSED_PLATFORM_COUNT = 12;
+const TYPE_ORDER = ["Followers","Likes","Views","Comments","Shares","Saves","Subscribers","Watch Time","Members","Reactions","Other"];
 
 /* Provider rows carry decorative names ("-----", emoji, 𝐛𝐨𝐥𝐝 unicode,
  * id-only labels) — normalize once when a row is received so every list,
@@ -169,8 +171,9 @@ export default function NewOrderPage() {
   /* ── Platform & catalogue state ─────────────────────────────────────── */
   const [showAllPlatforms, setShowAllPlatforms] = useState(false);
   const [activePlatform, setActivePlatform] = useState("all");
-  const [activeCategory, setActiveCategory] = useState(null);
-  const [services, setServices] = useState([]);
+  const [activeCategory, setActiveCategory] = useState(null); // selected type bucket
+  const [platformServices, setPlatformServices] = useState([]); // all services for selected platform
+  const [services, setServices] = useState([]); // services for selected type
   const [catalogLoading, setCatalogLoading] = useState(true);
   const [catalogError, setCatalogError] = useState(null);
 
@@ -183,8 +186,10 @@ export default function NewOrderPage() {
   const searchWrapRef = useRef(null);
 
   /* ── Custom dropdowns state ─────────────────────────────────────────── */
+  const [catOpen, setCatOpen] = useState(false);
   const [svcOpen, setSvcOpen] = useState(false);
   const [svcFilter, setSvcFilter] = useState("");
+  const catWrapRef = useRef(null);
   const svcWrapRef = useRef(null);
 
   /* ── Selected service & order form state ────────────────────────────── */
@@ -265,15 +270,66 @@ export default function NewOrderPage() {
     };
   }, []);
 
-  /* ── Load services for a platform (paged, flat list) ───────────────── */
 
-  const fetchServicesForPlatform = useCallback(async (platform, preserveService = null) => {
+
+
+  const groupServicesByType = useCallback((rows) => {
+    const map = new Map();
+    for (const row of rows) {
+      const type = detectServiceType(`${row.category || ""} ${row.name || ""}`);
+      if (!map.has(type)) map.set(type, []);
+      map.get(type).push(row);
+    }
+    const types = [...map.keys()].sort((a,b) => {
+      const ia = TYPE_ORDER.indexOf(a); const ib = TYPE_ORDER.indexOf(b);
+      return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.localeCompare(b);
+    });
+    return types.map((type) => ({
+      id: type.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      name: type,
+      slug: type.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+      count: map.get(type).length,
+      // Preserve provider order so the auto-selected service really is the
+      // first one returned for this platform/type.
+      services: map.get(type).slice(),
+    }));
+  }, []);
+
+  const applyTypeSelection = useCallback((typeGroups, preferredTypeName = null, pinned = null) => {
+    const groups = Array.isArray(typeGroups) ? typeGroups : [];
+    if (groups.length === 0) {
+      setActiveCategory(null);
+      setServices([]);
+      setSelected(null);
+      return;
+    }
+    const preferred = preferredTypeName
+      ? groups.find((g) => g.name.toLowerCase() === String(preferredTypeName).toLowerCase())
+      : null;
+    const followers = groups.find((g) => g.name === "Followers");
+    const chosenGroup = preferred || followers || groups[0];
+    const rows = chosenGroup.services || [];
+    setActiveCategory({ id: chosenGroup.id, name: chosenGroup.name, slug: chosenGroup.slug, count: chosenGroup.count });
+    setServices(rows);
+    if (pinned) {
+      const normalizedPinned = normalizeServiceRow(pinned);
+      const match = rows.find((r) => String(r.id) === String(normalizedPinned.id));
+      setSelected(match || rows[0] || null);
+    } else {
+      setSelected(rows[0] || null);
+    }
+  }, []);
+
+  /* ── Load services for a platform (paged once per platform) ────────── */
+
+  const fetchServicesForPlatform = useCallback(async (platform, preserveService = null, preferredTypeName = null) => {
     const seq = ++fetchSeqRef.current;
     const pinned = preserveService || pinnedServiceRef.current;
     pinnedServiceRef.current = null;
 
     setCatalogLoading(true);
     setCatalogError(null);
+    setPlatformServices([]);
     setServices([]);
     setSelected(null);
     setActiveCategory(null);
@@ -312,29 +368,23 @@ export default function NewOrderPage() {
       }
 
       if (seq !== fetchSeqRef.current) return;
-
-      if (pinned) {
-        const normalizedPinned = normalizeServiceRow(pinned);
-        const exists = merged.some((r) => String(r.id) === String(normalizedPinned.id));
-        const finalRows = exists ? merged : [normalizedPinned, ...merged];
-        setServices(finalRows);
-        setSelected(finalRows.find((r) => String(r.id) === String(normalizedPinned.id)) || normalizedPinned);
-      } else {
-        setServices(merged);
-        setSelected(merged[0] ?? null);
-      }
-      setActiveCategory(merged[0] ? { name: merged[0].category || platform?.name || "Services", slug: merged[0].category_slug || "all" } : null);
+      setPlatformServices(merged);
+      const groups = groupServicesByType(merged);
+      const pinnedType = pinned ? detectServiceType(`${pinned.category || ""} ${pinned.name || ""}`) : null;
+      applyTypeSelection(groups, preferredTypeName || pinnedType, pinned);
     } catch (error) {
       if (seq !== fetchSeqRef.current) return;
       if (error?.status !== 401) {
         setCatalogError(error.message);
+        setPlatformServices([]);
         setServices([]);
         setSelected(null);
+        setActiveCategory(null);
       }
     } finally {
       if (seq === fetchSeqRef.current) setCatalogLoading(false);
     }
-  }, []);
+  }, [applyTypeSelection, groupServicesByType]);
 
   /* ── Initial catalogue + deep-link bootstrap ────────────────────────── */
 
@@ -359,15 +409,16 @@ export default function NewOrderPage() {
             pinnedServiceRef.current = deepService;
             const detected = detectPlatformKey(deepService.category || "");
             const platformKey = detected !== "default" ? detected : "all";
+            const typeName = detectServiceType(`${deepService.category || ""} ${deepService.name || ""}`);
             if (platformKey !== "all") {
               setActivePlatform(platformKey);
               const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === platformKey);
               if (idx >= COLLAPSED_PLATFORM_COUNT) setShowAllPlatforms(true);
               const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === platformKey);
-              await fetchServicesForPlatform(platObj || null, deepService);
+              await fetchServicesForPlatform(platObj || null, deepService, typeName);
               return;
             }
-            await fetchServicesForPlatform(null, deepService);
+            await fetchServicesForPlatform(null, deepService, typeName);
             return;
           }
         }
@@ -401,6 +452,9 @@ export default function NewOrderPage() {
       if (searchWrapRef.current && !searchWrapRef.current.contains(event.target)) {
         setSearchOpen(false);
       }
+      if (catWrapRef.current && !catWrapRef.current.contains(event.target)) {
+        setCatOpen(false);
+      }
       if (svcWrapRef.current && !svcWrapRef.current.contains(event.target)) {
         setSvcOpen(false);
       }
@@ -408,6 +462,7 @@ export default function NewOrderPage() {
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setSearchOpen(false);
+        setCatOpen(false);
         setSvcOpen(false);
         setAvgTipOpen(false);
       }
@@ -436,6 +491,8 @@ export default function NewOrderPage() {
     return head;
   }, [showAllPlatforms, activePlatform]);
 
+  const categoryOptions = useMemo(() => groupServicesByType(platformServices), [platformServices, groupServicesByType]);
+
   const filteredServiceMenu = useMemo(() => {
     const q = svcFilter.trim().toLowerCase();
     if (!q) return services;
@@ -452,6 +509,7 @@ export default function NewOrderPage() {
     const nextKey =
       activePlatform === platformKey && platformKey !== "all" ? "all" : platformKey;
     setActivePlatform(nextKey);
+    setCatOpen(false);
     setSvcOpen(false);
     setSearchOpen(false);
     setFormErrors({});
@@ -463,6 +521,16 @@ export default function NewOrderPage() {
     }
     const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === nextKey);
     fetchServicesForPlatform(platObj || null);
+  };
+
+  const handleSelectCategory = (category) => {
+    setActiveCategory({ id: category.id, name: category.name, slug: category.slug, count: category.count });
+    setServices(Array.isArray(category.services) ? category.services : []);
+    setSelected((Array.isArray(category.services) && category.services[0]) || null);
+    setCatOpen(false);
+    setSvcOpen(false);
+    setSvcFilter("");
+    setFormErrors((prev) => ({ ...prev, quantity: undefined, service: undefined, submit: undefined }));
   };
 
   const handleSelectService = (service) => {
@@ -506,8 +574,6 @@ export default function NewOrderPage() {
 
   const handlePickSearchResult = (service) => {
     const normalized = normalizeServiceRow(service);
-    pinnedServiceRef.current = normalized;
-    setSelected(normalized);
     setSearch("");
     setSearchResults([]);
     setSearchOpen(false);
@@ -515,17 +581,36 @@ export default function NewOrderPage() {
 
     const detected = detectPlatformKey(normalized.category || "");
     const platformKey = detected !== "default" ? detected : "all";
+    const typeName = detectServiceType(`${normalized.category || ""} ${normalized.name || ""}`);
+
     if (platformKey !== "all") {
       setActivePlatform(platformKey);
       const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === platformKey);
       if (idx >= COLLAPSED_PLATFORM_COUNT) setShowAllPlatforms(true);
-      const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === platformKey);
-      fetchServicesForPlatform(platObj || null, normalized);
+    }
+
+    // If this platform's services are already loaded, switch type/service locally (no refetch).
+    const platformMatches = platformKey === "all" ? activePlatform === "all" : activePlatform === platformKey;
+    if (platformMatches && platformServices.length > 0) {
+      const groups = groupServicesByType(platformServices);
+      const hasType = groups.find((g) => g.name.toLowerCase() === typeName.toLowerCase());
+      if (hasType) {
+        applyTypeSelection(groups, typeName, normalized);
+        return;
+      }
+      // Service's type not present (unlikely) - add it into current platform services.
+      const merged = platformServices.some((s) => String(s.id) === String(normalized.id))
+        ? platformServices
+        : [normalized, ...platformServices];
+      setPlatformServices(merged);
+      applyTypeSelection(groupServicesByType(merged), typeName, normalized);
       return;
     }
-    setServices((prev) =>
-      prev.some((s) => String(s.id) === String(normalized.id)) ? prev : [normalized, ...prev],
-    );
+
+    // Need to load platform data.
+    const platObj = platformKey !== "all" ? NEW_ORDER_PLATFORMS.find((p) => p.key === platformKey) : null;
+    pinnedServiceRef.current = normalized;
+    fetchServicesForPlatform(platObj || null, normalized, typeName);
   };
 
   /* ── Special SMM service type detection ─────────────────────────────── */
@@ -1097,6 +1182,77 @@ export default function NewOrderPage() {
               ) : null}
             </div>
 
+            {/* Category (type) selector */}
+            <div
+              className={`pg-field${catOpen ? " is-layer-open" : ""}`}
+              ref={catWrapRef}
+            >
+              <label className="pg-label" id="order-category-label">
+                Category
+              </label>
+              <div className="no-select-shell">
+                <button
+                  type="button"
+                  id="order-category"
+                  className={`pg-control no-select-trigger${catOpen ? " is-open" : ""}`}
+                  aria-haspopup="listbox"
+                  aria-expanded={catOpen}
+                  aria-labelledby="order-category-label order-category"
+                  disabled={catalogLoading && categoryOptions.length === 0}
+                  onClick={() => {
+                    setSvcOpen(false);
+                    setCatOpen((prev) => !prev);
+                  }}
+                >
+                  <span className="no-select-trigger-main">
+                    <span className="no-select-text">
+                      {activeCategory
+                        ? `${activeCategory.name}${activeCategory.count ? ` (${activeCategory.count})` : ""}`
+                        : catalogLoading
+                          ? "Loading categories…"
+                          : "No categories available"}
+                    </span>
+                  </span>
+                  <ChevronDownIcon
+                    className={`no-select-chevron h-4 w-4${catOpen ? " rotate-180" : ""}`}
+                  />
+                </button>
+
+                {catOpen ? (
+                  <div className="no-dropdown-menu" role="listbox" aria-labelledby="order-category-label">
+                    {categoryOptions.length === 0 ? (
+                      <p className="no-dropdown-empty">
+                        {catalogLoading ? "Loading categories…" : "No categories available."}
+                      </p>
+                    ) : (
+                      <ul className="no-dropdown-list">
+                        {categoryOptions.map((cat) => {
+                          const isSelected = String(activeCategory?.slug) === String(cat.slug);
+                          return (
+                            <li key={cat.slug}>
+                              <button
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                className={`no-dropdown-option${isSelected ? " is-selected" : ""}`}
+                                onClick={() => handleSelectCategory(cat)}
+                              >
+                                <span className="no-option-row">
+                                  <span className="no-option-label">{cat.name}</span>
+                                  <span className="text-muted">({cat.count})</span>
+                                </span>
+                                {isSelected ? <span className="no-option-check" aria-hidden="true">✓</span> : null}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
             {/* Service selector */}
             <div
               className={`pg-field${svcOpen ? " is-layer-open" : ""}`}
@@ -1132,7 +1288,9 @@ export default function NewOrderPage() {
                       <span className="no-select-text text-muted">
                         {catalogLoading
                           ? "Loading services…"
-                          : "No services available"}
+                          : activeCategory
+                            ? "No services of this type"
+                            : "No services available"}
                       </span>
                     </span>
                   )}
@@ -1164,7 +1322,9 @@ export default function NewOrderPage() {
 
                     {filteredServiceMenu.length === 0 ? (
                       <p className="no-dropdown-empty">
-                        No services match your filter.
+                        {services.length === 0
+                          ? "No services of this type"
+                          : "No services match your filter."}
                       </p>
                     ) : (
                       <ul className="no-dropdown-list">
@@ -1191,6 +1351,7 @@ export default function NewOrderPage() {
                                   </span>
                                 </span>
                                 <span className="no-service-option-meta">
+                                  <span className="truncate">{svc.category || "Service"}</span>
                                   <span>
                                     Min {formatNumberSpaced(svc.min)} · Max{" "}
                                     {formatNumberSpaced(svc.max)}
