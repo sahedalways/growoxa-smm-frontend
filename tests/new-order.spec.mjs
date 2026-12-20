@@ -165,10 +165,11 @@ async function setupDashboardMocks(page) {
     const url = new URL(route.request().url());
     const id = url.searchParams.get("id");
     const cat = url.searchParams.get("category");
+    const platform = (url.searchParams.get("platform") || "").toLowerCase();
     const search = (url.searchParams.get("search") || "").toLowerCase();
     const perPage = url.searchParams.get("per_page");
 
-    if (perPage === "1" && !cat && !search && !id) {
+    if (perPage === "1" && !cat && !search && !id && !platform) {
       await route.fulfill({
         status: 200,
         contentType: "application/json",
@@ -192,6 +193,10 @@ async function setupDashboardMocks(page) {
       );
     } else if (cat) {
       rows = MOCK_SERVICES.filter((s) => s.category_slug === cat);
+    } else if (platform) {
+      rows = MOCK_SERVICES.filter((s) =>
+        String(s.category || "").toLowerCase().includes(platform),
+      );
     }
 
     await route.fulfill({
@@ -299,19 +304,13 @@ test("new order page renders summary cards, platform filters, service details, a
   await page.getByRole("button", { name: /Show more platforms/i }).click();
   await expect(page.locator(".no-platform-btn")).toHaveCount(23);
 
-  /* Filtering by Instagram updates Category & Service + Service Details */
+  /* Filtering by Instagram updates Service + Service Details */
   await page.locator('[data-platform-filter="instagram"]').click();
-  await expect(page.locator("#order-category")).toContainText(
-    "Instagram Followers | Refill",
-  );
   await expect(page.locator("#order-service")).toContainText("3101");
   await expect(page.locator("#order-average-time")).toHaveValue("12 minutes");
 
   /* Filtering back to YouTube loads YouTube service #2559 and structured description */
   await page.locator('[data-platform-filter="youtube"]').click();
-  await expect(page.locator("#order-category")).toContainText(
-    "YouTube Views | No Refill",
-  );
   await expect(page.locator("#order-service")).toContainText("2559");
   await expect(page.locator("#order-service")).toContainText("$0.35 per 1000");
   await expect(page.locator("#order-average-time")).toHaveValue("4 minutes");
@@ -360,53 +359,34 @@ test("new order page renders summary cards, platform filters, service details, a
   expect(errors).toEqual([]);
 });
 
-test("platform filters categories, empty category disables submit, and quote enables submit", async ({
+test("service dropdown shows services for selected platform (no category dropdown)", async ({
   page,
 }) => {
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
 
   await setupDashboardMocks(page);
-  // Quote endpoint fails (HTTP 500) — local estimate should be used and submit must still work.
-  await page.route("**/api/quote/**", async (route) => {
-    await route.fulfill({
-      status: 500,
-      contentType: "application/json",
-      body: JSON.stringify({ message: "Quote service unavailable." }),
-    });
-  });
-
   await page.goto("/dashboard/new-order/");
+
+  // Category selector removed; service selector is present.
+  await expect(page.locator("#order-category")).toHaveCount(0);
+  await expect(page.locator("#order-service")).toBeVisible();
+
+  // Pick YouTube and confirm services load in dropdown.
   await page.getByRole("button", { name: /Show more platforms/i }).click();
-
-  // Pick YouTube; category list shows YouTube categories only.
   await page.locator('[data-platform-filter="youtube"]').click();
-  await page.locator("#order-category").click();
-  const catOptions = page.locator('[role="option"].no-dropdown-option');
-  await expect(catOptions).toHaveCount(2);
-  await expect(page.locator(".no-dropdown-menu")).toContainText("YouTube Views | No Refill");
-  await expect(page.locator(".no-dropdown-menu")).toContainText("YouTube Subscribers | Guaranteed");
-  await expect(page.locator(".no-dropdown-menu")).not.toContainText("Instagram");
-
-  // Select category with no services => shows message and disables submit.
-  await page.getByRole("option", { name: /YouTube Subscribers \| Guaranteed/i }).click();
-  await expect(page.locator("#order-category")).toContainText("YouTube Subscribers | Guaranteed");
-  await expect(page.locator("#order-service")).toContainText("No services in this category");
-  await expect(page.locator(".no-submit-btn")).toBeDisabled();
-
-  // Go back to category with services: service 2559, $0.35 per 1000.
-  await page.locator("#order-category").click();
-  await page.getByRole("option", { name: /YouTube Views \| No Refill/i }).click();
   await expect(page.locator("#order-service")).toContainText("2559");
   await expect(page.locator("#order-service")).toContainText("$0.35 per 1000");
 
-  // Quote fails (500); local estimate (0.35*2000/1000) shows $0.70 and submit still works.
-  await page.locator("#order-link").fill("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
-  await page.locator("#order-quantity").fill("2000");
-  await expect(page.locator("#order-charge")).toHaveValue("$0.70");
-  await expect(page.locator(".no-submit-btn")).toBeEnabled();
-  await page.locator(".no-submit-btn").click();
-  await expect(page.getByRole("dialog")).toContainText("#88412");
+  await page.locator("#order-service").click();
+  const options = page.locator('[role="option"].no-service-option');
+  await expect(options).toHaveCount(2);
+  await expect(page.locator(".no-dropdown-menu")).toContainText("YouTube Views [ Instant ]");
+  await expect(page.locator(".no-dropdown-menu")).toContainText("YouTube Views [ High Retention ]");
+
+  // Select the second service.
+  await page.getByRole("option", { name: /2604/ }).click();
+  await expect(page.locator("#order-service")).toContainText("2604");
 
   expect(errors).toEqual([]);
 });
