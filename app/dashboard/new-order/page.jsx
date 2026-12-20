@@ -21,6 +21,7 @@ import Modal from "../../../components/dashboard/Modal";
 import {
   NEW_ORDER_PLATFORMS,
   buildServiceDetails,
+  categoryMatchesPlatform,
   detectPlatformKey,
   getLinkPlaceholder,
   resolveAverageTime,
@@ -146,14 +147,21 @@ function formatNumberSpaced(value) {
 }
 
 function formatRatePer1k(rate) {
-  // `rate` is the per-unit price from API. Display as per 1000 units.
-  const perUnit = Number(rate);
-  if (!Number.isFinite(perUnit) || perUnit < 0) return String(rate ?? "—");
-  const value = perUnit * 1000;
+  // API rate is the price per 1,000 units. Display as-is.
+  const value = Number(rate);
+  if (!Number.isFinite(value) || value < 0) return String(rate ?? "—");
   if (value === 0) return "$0.00";
   if (value < 0.01) return `$${value.toFixed(6).replace(/0+$/, "").replace(/\.$/, "")}`;
   if (value < 1) return `$${value.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")}`;
   return `$${value.toFixed(2)}`;
+}
+
+function normalizeCategory(item) {
+  return {
+    id: item?.id ?? item?.attributes?.slug ?? item?.slug ?? "",
+    name: item?.attributes?.name ?? item?.name ?? "",
+    slug: item?.attributes?.slug ?? item?.slug ?? "",
+  };
 }
 
 export default function NewOrderPage() {
@@ -168,6 +176,8 @@ export default function NewOrderPage() {
   /* ── Platform & catalogue state ─────────────────────────────────────── */
   const [showAllPlatforms, setShowAllPlatforms] = useState(false);
   const [activePlatform, setActivePlatform] = useState("all");
+  const [categories, setCategories] = useState([]);
+  const [virtualCategories, setVirtualCategories] = useState(null);
   const [activeCategory, setActiveCategory] = useState(null);
   const [services, setServices] = useState([]);
   const [catalogLoading, setCatalogLoading] = useState(true);
@@ -182,8 +192,11 @@ export default function NewOrderPage() {
   const searchWrapRef = useRef(null);
 
   /* ── Custom dropdowns state ─────────────────────────────────────────── */
+  const [catOpen, setCatOpen] = useState(false);
+  const [catFilter, setCatFilter] = useState("");
   const [svcOpen, setSvcOpen] = useState(false);
   const [svcFilter, setSvcFilter] = useState("");
+  const catWrapRef = useRef(null);
   const svcWrapRef = useRef(null);
 
   /* ── Selected service & order form state ────────────────────────────── */
@@ -210,6 +223,7 @@ export default function NewOrderPage() {
 
   const pinnedServiceRef = useRef(null);
   const fetchSeqRef = useRef(0);
+  const submitLockRef = useRef(false);
 
   /* ── Wallet & total service count ───────────────────────────────────── */
 
@@ -262,56 +276,154 @@ export default function NewOrderPage() {
       cancelled = true;
     };
   }, []);
+  /* ── Load services for a chosen category (paged) ───────────────────── */
 
-  /* ── Load services for a chosen category ────────────────────────────── */
+  const fetchServicesForCategory = useCallback(async (category, preserveService = null) => {
+    const seq = ++fetchSeqRef.current;
+    const pinned = preserveService || pinnedServiceRef.current;
+    pinnedServiceRef.current = null;
 
-  /* ── Load services for a platform (flat list, no category picker) ───── */
+    if (!category) {
+      setServices([]);
+      setSelected(null);
+      setCatalogLoading(false);
+      return;
+    }
 
-  const fetchServicesForPlatform = useCallback((platform) => {
+    // Synthetic/virtual categories may already carry their rows.
+    if (Array.isArray(category.preloadedServices)) {
+      const rows = category.preloadedServices.map(normalizeServiceRow);
+      setServices(rows);
+      setCatalogLoading(false);
+      setCatalogError(null);
+      if (pinned && rows.some((r) => String(r.id) === String(pinned.id))) {
+        setSelected(rows.find((r) => String(r.id) === String(pinned.id)) || pinned);
+      } else {
+        setSelected(rows[0] ?? null);
+      }
+      return;
+    }
+
+    setCatalogLoading(true);
+    setCatalogError(null);
+    setServices([]);
+    setSelected(null);
+
+    try {
+      const merged = [];
+      const seen = new Set();
+      const perPage = 100;
+      let page = 1;
+      let lastPage = 1;
+
+      while (page <= lastPage && page <= 50) {
+        const payload = await dashboardFetch(
+          `/api/services/?category=${encodeURIComponent(category.slug)}&per_page=${perPage}&page=${page}`,
+        );
+        if (seq !== fetchSeqRef.current) return;
+        const rows = (Array.isArray(payload?.data) ? payload.data : []).map(normalizeServiceRow);
+        let added = 0;
+        for (const row of rows) {
+          const key = String(row.id);
+          if (seen.has(key)) continue;
+          seen.add(key);
+          merged.push(row);
+          added += 1;
+        }
+
+        const metaLast = Number(payload?.meta?.last_page);
+        if (Number.isFinite(metaLast) && metaLast > 0) {
+          lastPage = metaLast;
+        } else if (rows.length < perPage) {
+          break;
+        }
+        if (added === 0 || rows.length === 0) break;
+        page += 1;
+      }
+
+      if (seq !== fetchSeqRef.current) return;
+
+      if (pinned) {
+        const normalizedPinned = normalizeServiceRow(pinned);
+        const exists = merged.some((r) => String(r.id) === String(normalizedPinned.id));
+        const finalRows = exists ? merged : [normalizedPinned, ...merged];
+        setServices(finalRows);
+        setSelected(finalRows.find((r) => String(r.id) === String(normalizedPinned.id)) || normalizedPinned);
+      } else {
+        setServices(merged);
+        setSelected(merged[0] ?? null);
+      }
+    } catch (error) {
+      if (seq !== fetchSeqRef.current) return;
+      if (error?.status !== 401) {
+        setCatalogError(error.message);
+        setServices([]);
+        setSelected(null);
+      }
+    } finally {
+      if (seq === fetchSeqRef.current) setCatalogLoading(false);
+    }
+  }, []);
+
+  /* ── Fallback loader when categories are missing / platform has no match ─ */
+
+  const fetchPlatformFallback = useCallback(async (platform) => {
     const seq = ++fetchSeqRef.current;
     setCatalogLoading(true);
     setCatalogError(null);
+    setServices([]);
+    setSelected(null);
+    setVirtualCategories(null);
+    setActiveCategory(null);
 
     const query = platform?.apiPlatform
-      ? `platform=${encodeURIComponent(platform.apiPlatform)}&limit=200&per_page=200`
+      ? `platform=${encodeURIComponent(platform.apiPlatform)}&per_page=100&page=1&limit=100`
       : platform?.searchTerm || platform?.name
-        ? `search=${encodeURIComponent(platform.searchTerm || platform.name)}&limit=200&per_page=200`
-        : `limit=200&per_page=200`;
+        ? `search=${encodeURIComponent(platform.searchTerm || platform.name)}&per_page=100&page=1&limit=100`
+        : `per_page=100&page=1&limit=100`;
 
-    dashboardFetch(`/api/services/?${query}`)
-      .then((payload) => {
-        if (seq !== fetchSeqRef.current) return;
-        const rows = (Array.isArray(payload?.data) ? payload.data : []).map(normalizeServiceRow);
-        const pinned = pinnedServiceRef.current;
-        if (pinned) {
-          const normalizedPinned = normalizeServiceRow(pinned);
-          const exists = rows.some((r) => String(r.id) === String(normalizedPinned.id));
-          const merged = exists ? rows : [normalizedPinned, ...rows];
-          setServices(merged);
-          setSelected(normalizedPinned);
-          pinnedServiceRef.current = null;
-        } else {
-          setServices(rows);
-          setSelected((prev) => (prev && rows.some((r) => String(r.id) === String(prev.id)) ? prev : rows[0] ?? null));
+    try {
+      const payload = await dashboardFetch(`/api/services/?${query}`);
+      if (seq !== fetchSeqRef.current) return;
+      const rows = (Array.isArray(payload?.data) ? payload.data : []).map(normalizeServiceRow);
+      if (rows.length === 0) {
+        setVirtualCategories([]);
+        setActiveCategory(null);
+        setServices([]);
+        setSelected(null);
+        return;
+      }
+      const grouped = new Map();
+      for (const svc of rows) {
+        const catName = svc.category || platform?.name || "Services";
+        if (!grouped.has(catName)) {
+          grouped.set(catName, {
+            id: `virtual-${catName}`,
+            name: catName,
+            slug: `virtual-${catName}`,
+            preloadedServices: [],
+          });
         }
-        // keep a synthetic activeCategory for details/link placeholder
-        setActiveCategory(rows[0] ? { id: "all", name: rows[0].category || platform?.name || "All", slug: "all" } : null);
-      })
-      .catch((error) => {
-        if (seq !== fetchSeqRef.current) return;
-        if (error?.status !== 401) {
-          setCatalogError(error.message);
-          setServices([]);
-          setSelected(null);
-          setActiveCategory(null);
-        }
-      })
-      .finally(() => {
-        if (seq === fetchSeqRef.current) setCatalogLoading(false);
-      });
+        grouped.get(catName).preloadedServices.push(svc);
+      }
+      const vCats = [...grouped.values()];
+      setVirtualCategories(vCats);
+      setActiveCategory(vCats[0]);
+      setServices(vCats[0].preloadedServices);
+      setSelected(vCats[0].preloadedServices[0] ?? null);
+    } catch (error) {
+      if (seq !== fetchSeqRef.current) return;
+      if (error?.status !== 401) {
+        setCatalogError(error.message);
+        setVirtualCategories([]);
+        setActiveCategory(null);
+        setServices([]);
+        setSelected(null);
+      }
+    } finally {
+      if (seq === fetchSeqRef.current) setCatalogLoading(false);
+    }
   }, []);
-
-
   /* ── Initial catalogue + deep-link bootstrap ────────────────────────── */
 
   useEffect(() => {
@@ -325,37 +437,98 @@ export default function NewOrderPage() {
 
     const boot = async () => {
       try {
+        const [catPayload, svcPayload] = await Promise.all([
+          dashboardFetch("/api/categories/").catch((err) => {
+            if (err?.status !== 401) return null;
+            throw err;
+          }),
+          deepServiceId
+            ? dashboardFetch(
+                `/api/services/?id=${encodeURIComponent(deepServiceId)}&limit=1`,
+              ).catch(() => null)
+            : Promise.resolve(null),
+        ]);
 
-        if (deepServiceId) {
-          const svcPayload = await dashboardFetch(
-            `/api/services/?id=${encodeURIComponent(deepServiceId)}&limit=1`,
-          ).catch(() => null);
-          if (cancelled) return;
-          const deepService = svcPayload?.data?.[0] ? normalizeServiceRow(svcPayload.data[0]) : null;
-          if (deepService) {
-            pinnedServiceRef.current = deepService;
-            const detected = detectPlatformKey(deepService.category || "");
-            if (detected !== "default") {
-              setActivePlatform(detected);
-              const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === detected);
+        if (cancelled) return;
+
+        const rows = (catPayload?.data ?? [])
+          .map(normalizeCategory)
+          .filter((c) => c.slug && c.name);
+        setCategories(rows);
+
+        const deepService = svcPayload?.data?.[0]
+          ? normalizeServiceRow(svcPayload.data[0])
+          : null;
+
+        if (deepService) {
+          pinnedServiceRef.current = deepService;
+          const detected = detectPlatformKey(deepService.category || "");
+          const platformKey = detected !== "default" ? detected : "all";
+          if (platformKey !== "all") {
+            setActivePlatform(platformKey);
+            const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === platformKey);
+            if (idx >= COLLAPSED_PLATFORM_COUNT) setShowAllPlatforms(true);
+          }
+
+          const matchedCat = rows.find(
+            (c) =>
+              c.slug === deepService.category_slug ||
+              c.name.toLowerCase() === String(deepService.category || "").toLowerCase(),
+          );
+
+          if (matchedCat) {
+            const catPlatform = detectPlatformKey(matchedCat.name);
+            if (catPlatform !== "default") {
+              setActivePlatform(catPlatform);
+              const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === catPlatform);
               if (idx >= COLLAPSED_PLATFORM_COUNT) setShowAllPlatforms(true);
-              const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === detected);
-              if (platObj) { fetchServicesForPlatform(platObj); return; }
             }
-            fetchServicesForPlatform(null);
+            setActiveCategory(matchedCat);
+            await fetchServicesForCategory(matchedCat, deepService);
             return;
           }
+
+          // No matching real category: build a synthetic one so the user still sees context.
+          const synthetic = {
+            id: `virtual-${deepService.category_slug || deepService.category || deepService.id}`,
+            name: deepService.category || "Selected service",
+            slug: deepService.category_slug || `virtual-${deepService.id}`,
+            preloadedServices: [deepService],
+          };
+          setVirtualCategories([synthetic]);
+          setActiveCategory(synthetic);
+          setServices([deepService]);
+          setSelected(deepService);
+          setCatalogLoading(false);
+          return;
         }
 
         if (deepPlatform && NEW_ORDER_PLATFORMS.some((p) => p.key === deepPlatform)) {
           setActivePlatform(deepPlatform);
           const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === deepPlatform);
           if (idx >= COLLAPSED_PLATFORM_COUNT) setShowAllPlatforms(true);
-          const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === deepPlatform);
-          if (platObj) { fetchServicesForPlatform(platObj); return; }
+
+          const platMatches = rows.filter((c) => categoryMatchesPlatform(c, deepPlatform));
+          if (platMatches.length > 0) {
+            setVirtualCategories(null);
+            setActiveCategory(platMatches[0]);
+            await fetchServicesForCategory(platMatches[0]);
+          } else {
+            const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === deepPlatform);
+            if (platObj) await fetchPlatformFallback(platObj);
+            else setCatalogLoading(false);
+          }
+          return;
         }
 
-        fetchServicesForPlatform(null);
+        if (rows.length > 0) {
+          setVirtualCategories(null);
+          setActiveCategory(rows[0]);
+          await fetchServicesForCategory(rows[0]);
+        } else {
+          // No categories available at all: fall back to a flat "all" list grouped virtually.
+          await fetchPlatformFallback(null);
+        }
       } catch (error) {
         if (!cancelled && error?.status !== 401) {
           setCatalogError(error.message);
@@ -365,8 +538,10 @@ export default function NewOrderPage() {
     };
 
     boot();
-    return () => { cancelled = true; };
-  }, [fetchServicesForPlatform]);
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchServicesForCategory, fetchPlatformFallback]);
 
   /* ── Close popovers on outside click / Escape ───────────────────────── */
 
@@ -375,6 +550,9 @@ export default function NewOrderPage() {
       if (searchWrapRef.current && !searchWrapRef.current.contains(event.target)) {
         setSearchOpen(false);
       }
+      if (catWrapRef.current && !catWrapRef.current.contains(event.target)) {
+        setCatOpen(false);
+      }
       if (svcWrapRef.current && !svcWrapRef.current.contains(event.target)) {
         setSvcOpen(false);
       }
@@ -382,6 +560,7 @@ export default function NewOrderPage() {
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         setSearchOpen(false);
+        setCatOpen(false);
         setSvcOpen(false);
         setAvgTipOpen(false);
       }
@@ -401,10 +580,7 @@ export default function NewOrderPage() {
     const head = NEW_ORDER_PLATFORMS.slice(0, COLLAPSED_PLATFORM_COUNT);
     /* If the user picked a platform from rows 3–4 and collapsed the grid,
      * swap it into the last slot so it stays visible. */
-    if (
-      activePlatform !== "all" &&
-      !head.some((p) => p.key === activePlatform)
-    ) {
+    if (activePlatform !== "all" && !head.some((p) => p.key === activePlatform)) {
       const chosen = NEW_ORDER_PLATFORMS.find((p) => p.key === activePlatform);
       if (chosen) {
         return [...head.slice(0, COLLAPSED_PLATFORM_COUNT - 1), chosen];
@@ -413,6 +589,17 @@ export default function NewOrderPage() {
     return head;
   }, [showAllPlatforms, activePlatform]);
 
+  const categoryOptions = useMemo(() => {
+    if (virtualCategories !== null) return virtualCategories;
+    if (activePlatform === "all") return categories;
+    return categories.filter((c) => categoryMatchesPlatform(c, activePlatform));
+  }, [categories, virtualCategories, activePlatform]);
+
+  const filteredCategoryMenu = useMemo(() => {
+    const q = catFilter.trim().toLowerCase();
+    if (!q) return categoryOptions;
+    return categoryOptions.filter((c) => c.name.toLowerCase().includes(q));
+  }, [categoryOptions, catFilter]);
 
   const filteredServiceMenu = useMemo(() => {
     const q = svcFilter.trim().toLowerCase();
@@ -430,19 +617,44 @@ export default function NewOrderPage() {
     const nextKey =
       activePlatform === platformKey && platformKey !== "all" ? "all" : platformKey;
     setActivePlatform(nextKey);
+    setVirtualCategories(null);
+    setCatOpen(false);
     setSvcOpen(false);
     setSearchOpen(false);
     setFormErrors({});
+    setSvcFilter("");
+    setCatFilter("");
 
     if (nextKey === "all") {
-      fetchServicesForPlatform(null);
+      if (categories.length > 0) {
+        const nextCat = categories[0] ?? null;
+        setActiveCategory(nextCat);
+        fetchServicesForCategory(nextCat);
+      } else {
+        fetchPlatformFallback(null);
+      }
       return;
     }
 
-    const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === nextKey);
-    if (platObj) fetchServicesForPlatform(platObj);
+    const matching = categories.filter((c) => categoryMatchesPlatform(c, nextKey));
+    if (matching.length > 0) {
+      setActiveCategory(matching[0]);
+      fetchServicesForCategory(matching[0]);
+    } else {
+      const platObj = NEW_ORDER_PLATFORMS.find((p) => p.key === nextKey);
+      if (platObj) fetchPlatformFallback(platObj);
+      else fetchPlatformFallback(null);
+    }
   };
 
+  const handleSelectCategory = (category) => {
+    setActiveCategory(category);
+    setCatOpen(false);
+    setCatFilter("");
+    setSvcFilter("");
+    setFormErrors({});
+    fetchServicesForCategory(category);
+  };
 
   const handleSelectService = (service) => {
     setSelected(service);
@@ -493,18 +705,37 @@ export default function NewOrderPage() {
     setFormErrors({});
 
     const detected = detectPlatformKey(normalized.category || "");
-    const plat = detected !== "default" ? NEW_ORDER_PLATFORMS.find((p) => p.key === detected) : null;
-    if (plat && activePlatform !== plat.key) {
-      setActivePlatform(plat.key);
-      const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === plat.key);
+    const platformKey = detected !== "default" ? detected : "all";
+    if (platformKey !== "all") {
+      setActivePlatform(platformKey);
+      const idx = NEW_ORDER_PLATFORMS.findIndex((p) => p.key === platformKey);
       if (idx >= COLLAPSED_PLATFORM_COUNT) setShowAllPlatforms(true);
-      fetchServicesForPlatform(plat);
+    }
+
+    const matchedCat = categories.find(
+      (c) =>
+        c.slug === normalized.category_slug ||
+        c.name.toLowerCase() === String(normalized.category || "").toLowerCase(),
+    );
+
+    if (matchedCat) {
+      setVirtualCategories(null);
+      setActiveCategory(matchedCat);
+      fetchServicesForCategory(matchedCat, normalized);
       return;
     }
 
-    setServices((prev) =>
-      prev.some((s) => String(s.id) === String(normalized.id)) ? prev : [normalized, ...prev],
-    );
+    // No real category match: create a synthetic category containing this service.
+    const synthetic = {
+      id: `virtual-${normalized.category_slug || normalized.category || normalized.id}`,
+      name: normalized.category || "Selected service",
+      slug: normalized.category_slug || `virtual-${normalized.id}`,
+      preloadedServices: [normalized],
+    };
+    setVirtualCategories([synthetic]);
+    setActiveCategory(synthetic);
+    setServices([normalized]);
+    setSelected(normalized);
   };
 
   /* ── Special SMM service type detection ─────────────────────────────── */
@@ -531,6 +762,7 @@ export default function NewOrderPage() {
 
   const runsInt = Number.parseInt(runs, 10);
   const baseQtyInt = Number.parseInt(effectiveQuantityStr, 10);
+  // Keep existing drip-feed behavior: send total quantity = qty * runs (and also send runs/interval).
   const quantityNumber =
     isDripFeed && Number.isInteger(runsInt) && runsInt > 1 && Number.isInteger(baseQtyInt)
       ? baseQtyInt * runsInt
@@ -603,22 +835,16 @@ export default function NewOrderPage() {
       !activeQuoteError,
   );
 
-  // Local estimate from API rate (rate is per 1 unit). Server quote is source of truth.
+  // API rate is price per 1,000 units. Local estimate is only a fallback.
   const localCharge =
     selected && Number.isFinite(Number(selected.rate)) && Number.isInteger(quantityNumber) && quantityNumber > 0
-      ? Number(selected.rate) * quantityNumber
+      ? (Number(selected.rate) * quantityNumber) / 1000
       : null;
 
-  // Prefer server quote when it looks sane; otherwise fall back to local calc.
   const serverCharge = activeQuote != null ? Number(activeQuote.charge) : null;
-  const serverLooksSane =
-    serverCharge != null && localCharge != null
-      ? Math.abs(serverCharge - localCharge) / Math.max(localCharge, 0.0001) < 0.05
-      : serverCharge != null;
-
+  const effectiveCharge = serverCharge != null ? serverCharge : localCharge;
   const currency = activeQuote?.currency || wallet?.currency || "USD";
   const balance = wallet?.balance ?? null;
-  const effectiveCharge = serverLooksSane ? serverCharge : localCharge;
   const insufficient =
     effectiveCharge != null &&
     balance != null &&
@@ -628,7 +854,7 @@ export default function NewOrderPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (submitting) return;
+    if (submitting || submitLockRef.current) return;
 
     const errors = {};
     const linkTrimmed = link.trim();
@@ -677,7 +903,9 @@ export default function NewOrderPage() {
       return;
     }
 
-    // If no server quote yet, still allow submit; backend is source of truth for charge.
+    // Server quote is preferred for display, but submit is allowed if quote failed;
+    // backend computes the final charge.
+    submitLockRef.current = true;
     setSubmitting(true);
     setFormErrors({});
 
@@ -720,6 +948,7 @@ export default function NewOrderPage() {
         notify("error", msg);
       }
     } finally {
+      submitLockRef.current = false;
       setSubmitting(false);
     }
   };
@@ -843,34 +1072,34 @@ export default function NewOrderPage() {
             rel="noopener noreferrer"
             className="no-stat-card premium-card"
           >
-          <span className="no-stat-icon" aria-hidden="true">
-            <Image
-              src={STAT_CARD_ICONS.telegram}
-              alt=""
-              width={112}
-              height={112}
-              quality={90}
-              className="no-stat-icon-img"
-            />
-          </span>
-          <div className="no-stat-body">
-            <span className="no-stat-label">Join Telegram</span>
-            <strong className="no-stat-value">Join Channel</strong>
-            <span className="no-stat-sub">News &amp; updates</span>
-          </div>
-        </a>
-      ) : (
-        <Link href="/dashboard/tickets/" className="no-stat-card premium-card">
-          <span className="no-stat-icon" aria-hidden="true">
-            <Image
-              src={STAT_CARD_ICONS.telegram}
-              alt=""
-              width={112}
-              height={112}
-              quality={90}
-              className="no-stat-icon-img"
-            />
-          </span>
+            <span className="no-stat-icon" aria-hidden="true">
+              <Image
+                src={STAT_CARD_ICONS.telegram}
+                alt=""
+                width={112}
+                height={112}
+                quality={90}
+                className="no-stat-icon-img"
+              />
+            </span>
+            <div className="no-stat-body">
+              <span className="no-stat-label">Join Telegram</span>
+              <strong className="no-stat-value">Join Channel</strong>
+              <span className="no-stat-sub">News &amp; updates</span>
+            </div>
+          </a>
+        ) : (
+          <Link href="/dashboard/tickets/" className="no-stat-card premium-card">
+            <span className="no-stat-icon" aria-hidden="true">
+              <Image
+                src={STAT_CARD_ICONS.telegram}
+                alt=""
+                width={112}
+                height={112}
+                quality={90}
+                className="no-stat-icon-img"
+              />
+            </span>
             <div className="no-stat-body">
               <span className="no-stat-label">Join Telegram</span>
               <strong className="no-stat-value">Join Channel</strong>
@@ -1078,6 +1307,160 @@ export default function NewOrderPage() {
               ) : null}
             </div>
 
+            {/* Category selector */}
+            <div
+              className={`pg-field${catOpen ? " is-layer-open" : ""}`}
+              ref={catWrapRef}
+            >
+              <label className="pg-label" id="order-category-label">
+                Category
+              </label>
+              <div className="no-select-shell">
+                <button
+                  type="button"
+                  id="order-category"
+                  className={`pg-control no-select-trigger${catOpen ? " is-open" : ""}`}
+                  aria-haspopup="listbox"
+                  aria-expanded={catOpen}
+                  aria-labelledby="order-category-label order-category"
+                  disabled={categoryOptions.length === 0 && catalogLoading}
+                  onClick={() => {
+                    setSvcOpen(false);
+                    setCatOpen((prev) => !prev);
+                  }}
+                >
+                  <span className="no-select-trigger-main">
+                    <span className="no-select-icon" aria-hidden="true">
+                      {(function () {
+                        const plat = NEW_ORDER_PLATFORMS.find(
+                          (p) => p.key === activeCategoryPlatformKey,
+                        );
+                        if (plat?.icon) {
+                          return (
+                            <Image
+                              src={plat.icon}
+                              alt=""
+                              width={28}
+                              height={28}
+                              quality={90}
+                              className="h-[18px] w-[18px]"
+                            />
+                          );
+                        }
+                        return (
+                          <span className="h-[18px] w-[18px] flex items-center justify-center rounded bg-mint/10 text-mint text-[10px] font-bold">
+                            {activeCategoryPlatformKey.charAt(0).toUpperCase()}
+                          </span>
+                        );
+                      })()}
+                    </span>
+                    <span className="no-select-text">
+                      {activeCategory
+                        ? activeCategory.name
+                        : catalogLoading
+                          ? "Loading categories…"
+                          : activePlatform !== "all"
+                            ? "No categories for this platform"
+                            : "No categories available"}
+                    </span>
+                  </span>
+                  <ChevronDownIcon
+                    className={`no-select-chevron h-4 w-4${
+                      catOpen ? " rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                {catOpen ? (
+                  <div
+                    className="no-dropdown-menu"
+                    role="listbox"
+                    aria-labelledby="order-category-label"
+                  >
+                    {categoryOptions.length > 6 ? (
+                      <div className="no-dropdown-search">
+                        <SearchIcon className="h-3.5 w-3.5 shrink-0 text-muted" />
+                        <input
+                          type="search"
+                          placeholder="Filter categories…"
+                          value={catFilter}
+                          onChange={(e) => setCatFilter(e.target.value)}
+                          autoFocus
+                        />
+                      </div>
+                    ) : null}
+
+                    {filteredCategoryMenu.length === 0 ? (
+                      <div className="no-dropdown-empty">
+                        <p>No matching categories.</p>
+                        {activePlatform !== "all" ? (
+                          <button
+                            type="button"
+                            className="dash-link mt-2"
+                            onClick={() => handleSelectPlatform("all")}
+                          >
+                            Show all categories
+                          </button>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <ul className="no-dropdown-list">
+                        {filteredCategoryMenu.map((cat) => {
+                          const isSelected = activeCategory?.slug === cat.slug;
+                          const iconKey = detectPlatformKey(cat.name);
+                          return (
+                            <li key={cat.slug}>
+                              <button
+                                type="button"
+                                role="option"
+                                aria-selected={isSelected}
+                                className={`no-dropdown-option${
+                                  isSelected ? " is-selected" : ""
+                                }`}
+                                onClick={() => handleSelectCategory(cat)}
+                              >
+                                <span className="no-option-row">
+                                  {(function () {
+                                    const plat = NEW_ORDER_PLATFORMS.find(
+                                      (p) => p.key === iconKey,
+                                    );
+                                    if (plat?.icon) {
+                                      return (
+                                        <Image
+                                          src={plat.icon}
+                                          alt=""
+                                          width={24}
+                                          height={24}
+                                          quality={90}
+                                          className="h-4 w-4 shrink-0"
+                                        />
+                                      );
+                                    }
+                                    return (
+                                      <span className="h-4 w-4 flex items-center justify-center rounded bg-mint/10 text-mint text-[10px] font-bold shrink-0">
+                                        {iconKey.charAt(0).toUpperCase()}
+                                      </span>
+                                    );
+                                  })()}
+                                  <span className="no-option-label">
+                                    {cat.name}
+                                  </span>
+                                </span>
+                                {isSelected ? (
+                                  <span className="no-option-check" aria-hidden="true">
+                                    ✓
+                                  </span>
+                                ) : null}
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+                  </div>
+                ) : null}
+              </div>
+            </div>
 
             {/* Service selector */}
             <div
@@ -1099,7 +1482,8 @@ export default function NewOrderPage() {
                   aria-labelledby="order-service-label order-service"
                   disabled={catalogLoading && !selected}
                   onClick={() => {
-                                setSvcOpen((prev) => !prev);
+                    setCatOpen(false);
+                    setSvcOpen((prev) => !prev);
                   }}
                 >
                   {selected ? (
@@ -1415,7 +1799,7 @@ export default function NewOrderPage() {
                   {formErrors.runs ? (
                     <p className="pg-help pg-help-error" role="alert">
                       {formErrors.runs}
-                      </p>
+                    </p>
                   ) : null}
                 </div>
                 <div className="pg-field">
@@ -1437,7 +1821,7 @@ export default function NewOrderPage() {
                   {formErrors.interval ? (
                     <p className="pg-help pg-help-error" role="alert">
                       {formErrors.interval}
-                      </p>
+                    </p>
                   ) : null}
                 </div>
               </div>
@@ -1504,10 +1888,6 @@ export default function NewOrderPage() {
               {activeQuoteError ? (
                 <p className="pg-help pg-help-error" role="alert">
                   {activeQuoteError}
-                </p>
-              ) : !serverLooksSane && localCharge != null && activeQuote ? (
-                <p className="pg-help" role="status">
-                  Showing estimated charge from service rate. Final charge is confirmed securely on submit.
                 </p>
               ) : null}
               {insufficient || formErrors.charge ? (

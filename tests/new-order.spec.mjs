@@ -288,7 +288,9 @@ test("new order page renders summary cards, platform filters, service details, a
   await expect(page.getByRole("dialog")).toContainText("Giveaways & Rewards");
   await page.getByRole("button", { name: "Close", exact: true }).click();
 
-  /* 2. Platform filter bar toggles cleanly between 23 and 12 options */
+  /* 2. Platform filter bar starts collapsed (12). Expand to see all 23. */
+  await expect(page.locator(".no-platform-btn")).toHaveCount(12);
+  await page.getByRole("button", { name: /Show more platforms/i }).click();
   await expect(page.locator(".no-platform-btn")).toHaveCount(23);
   await expect(page.locator('[data-platform-filter="dribbble"]')).toBeVisible();
   await expect(page.locator('[data-platform-filter="all"]')).toHaveCount(0);
@@ -354,6 +356,57 @@ test("new order page renders summary cards, platform filters, service details, a
   await page.locator(".no-submit-btn").click();
   await expect(page.getByRole("dialog")).toContainText("#88412");
   await expect(page.getByRole("dialog")).toContainText("$0.70");
+
+  expect(errors).toEqual([]);
+});
+
+test("platform filters categories, empty category disables submit, and quote enables submit", async ({
+  page,
+}) => {
+  const errors = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+
+  await setupDashboardMocks(page);
+  // Quote endpoint fails (HTTP 500) — local estimate should be used and submit must still work.
+  await page.route("**/api/quote/**", async (route) => {
+    await route.fulfill({
+      status: 500,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "Quote service unavailable." }),
+    });
+  });
+
+  await page.goto("/dashboard/new-order/");
+  await page.getByRole("button", { name: /Show more platforms/i }).click();
+
+  // Pick YouTube; category list shows YouTube categories only.
+  await page.locator('[data-platform-filter="youtube"]').click();
+  await page.locator("#order-category").click();
+  const catOptions = page.locator('[role="option"].no-dropdown-option');
+  await expect(catOptions).toHaveCount(2);
+  await expect(page.locator(".no-dropdown-menu")).toContainText("YouTube Views | No Refill");
+  await expect(page.locator(".no-dropdown-menu")).toContainText("YouTube Subscribers | Guaranteed");
+  await expect(page.locator(".no-dropdown-menu")).not.toContainText("Instagram");
+
+  // Select category with no services => shows message and disables submit.
+  await page.getByRole("option", { name: /YouTube Subscribers \| Guaranteed/i }).click();
+  await expect(page.locator("#order-category")).toContainText("YouTube Subscribers | Guaranteed");
+  await expect(page.locator("#order-service")).toContainText("No services in this category");
+  await expect(page.locator(".no-submit-btn")).toBeDisabled();
+
+  // Go back to category with services: service 2559, $0.35 per 1000.
+  await page.locator("#order-category").click();
+  await page.getByRole("option", { name: /YouTube Views \| No Refill/i }).click();
+  await expect(page.locator("#order-service")).toContainText("2559");
+  await expect(page.locator("#order-service")).toContainText("$0.35 per 1000");
+
+  // Quote fails (500); local estimate (0.35*2000/1000) shows $0.70 and submit still works.
+  await page.locator("#order-link").fill("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
+  await page.locator("#order-quantity").fill("2000");
+  await expect(page.locator("#order-charge")).toHaveValue("$0.70");
+  await expect(page.locator(".no-submit-btn")).toBeEnabled();
+  await page.locator(".no-submit-btn").click();
+  await expect(page.getByRole("dialog")).toContainText("#88412");
 
   expect(errors).toEqual([]);
 });
