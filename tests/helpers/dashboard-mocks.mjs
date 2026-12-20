@@ -151,7 +151,7 @@ export async function setupDashboardMocks(page, options = {}) {
     }
     const svc = services.find((s) => Number(s.id) === Number(body.service_id)) || services[0];
     const qty = Number(body.quantity) || 0;
-    const charge = quoteChargeOverride || ((Number(svc.rate) * qty) / 1000).toFixed(2);
+    const charge = quoteChargeOverride || String(Math.round(Number(svc.rate) * qty * 1000) / 1e6);
     await route.fulfill({
       status: 200,
       contentType: "application/json",
@@ -169,7 +169,7 @@ export async function setupDashboardMocks(page, options = {}) {
         return;
       }
       const svc = services.find((s) => Number(s.id) === Number(body.service_id)) || services[0];
-      const charge = ((Number(svc.rate) * Number(body.quantity)) / 1000).toFixed(2);
+      const charge = String(Math.round(Number(svc.rate) * Number(body.quantity) * 1000) / 1e6);
       await route.fulfill({
         status: 201,
         contentType: "application/json",

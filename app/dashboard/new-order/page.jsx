@@ -10,6 +10,13 @@ import {
   notify,
 } from "../../../lib/client-api";
 import { useSite } from "../../../components/site/SiteContext";
+import {
+  calcCharge,
+  formatCharge,
+  formatRatePer1k,
+  quantityBounds,
+  quantityRangeMessage,
+} from "../../../lib/charge";
 import { isServiceUnavailable } from "../../../lib/new-order";
 import { serviceDisplayName } from "../../../lib/platforms";
 import {
@@ -148,15 +155,7 @@ function formatNumberSpaced(value) {
   return num.toLocaleString("en-US");
 }
 
-function formatRatePer1k(rate) {
-  // API rate is the price per 1,000 units. Display as-is.
-  const value = Number(rate);
-  if (!Number.isFinite(value) || value < 0) return String(rate ?? "—");
-  if (value === 0) return "$0.00";
-  if (value < 0.01) return `$${value.toFixed(6).replace(/0+$/, "").replace(/\.$/, "")}`;
-  if (value < 1) return `$${value.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")}`;
-  return `$${value.toFixed(2)}`;
-}
+/* formatRatePer1k now lives in lib/charge.js (single source with calcCharge). */
 
 
 
@@ -726,13 +725,15 @@ export default function NewOrderPage() {
       ? baseQtyInt * runsInt
       : baseQtyInt;
 
-  const minQty = selected ? Number(selected.min) || 1 : null;
-  const maxQty = selected ? Number(selected.max) || 0 : null;
+  /* Min defaults to 100 when missing/0; max missing/0 = no upper limit.
+   * Recomputed on every render, so switching service re-validates the
+   * existing quantity against the new bounds immediately. */
+  const { min: minQty, max: maxQty } = quantityBounds(selected);
   const withinRange =
     Boolean(selected) &&
     Number.isInteger(quantityNumber) &&
     quantityNumber >= minQty &&
-    (maxQty === 0 || quantityNumber <= maxQty);
+    (maxQty === null || quantityNumber <= maxQty);
 
   /* ── Live server-side quote (/api/quote/) ───────────────────────────── */
 
@@ -793,13 +794,11 @@ export default function NewOrderPage() {
       !activeQuoteError,
   );
 
-  // API rate is price per 1,000 units. Local estimate is only a fallback.
-  const localCharge =
-    selected && Number.isFinite(Number(selected.rate)) && Number.isInteger(quantityNumber) && quantityNumber > 0
-      ? (Number(selected.rate) * quantityNumber) / 1000
-      : null;
+  /* One helper for every estimate/balance check: charge = rate × qty ÷ 1000.
+   * The server quote wins once available; local estimate is the fallback. */
+  const localCharge = selected && withinRange ? calcCharge(selected.rate, quantityNumber) : null;
 
-  const serverCharge = activeQuote != null ? Number(activeQuote.charge) : null;
+  const serverCharge = activeQuote != null && Number.isFinite(Number(activeQuote.charge)) ? Number(activeQuote.charge) : null;
   const effectiveCharge = serverCharge != null ? serverCharge : localCharge;
   const currency = activeQuote?.currency || wallet?.currency || "USD";
   const balance = wallet?.balance ?? null;
@@ -846,7 +845,7 @@ export default function NewOrderPage() {
     }
 
     if (selected && !withinRange) {
-      errors.quantity = `Quantity must be between ${formatNumberSpaced(minQty)} and ${formatNumberSpaced(maxQty)}.`;
+      errors.quantity = quantityRangeMessage(selected);
     }
 
     if (Object.keys(errors).length > 0) {
@@ -948,11 +947,18 @@ export default function NewOrderPage() {
 
   const telegramHref = (telegramUrl || "").trim();
 
-  const chargeDisplayValue = quoteLoading
-    ? "Calculating…"
-    : effectiveCharge != null
-      ? formatMoney(effectiveCharge, currency)
-      : formatMoney(0, currency);
+  /* Empty quantity resets to $0.00; invalid/out-of-range shows nothing
+   * misleading (local estimate is suppressed, only a valid quote shows). */
+  const quantityEmpty = !effectiveQuantityStr || String(effectiveQuantityStr).trim() === "";
+  const chargeDisplayValue = quantityEmpty
+    ? formatCharge(0, currency)
+    : !withinRange
+      ? "—"
+      : quoteLoading
+        ? "Calculating…"
+        : effectiveCharge != null
+          ? formatCharge(effectiveCharge, currency)
+          : formatCharge(0, currency);
 
   return (
     <div className="dash-page no-page">
@@ -1447,8 +1453,10 @@ export default function NewOrderPage() {
                                 <span className="no-service-option-meta">
                                   <span className="truncate">{svc.category || "Service"}</span>
                                   <span>
-                                    Min {formatNumberSpaced(svc.min)} · Max{" "}
-                                    {formatNumberSpaced(svc.max)}
+                                    Min {formatNumberSpaced(quantityBounds(svc).min)} · Max{" "}
+                                    {quantityBounds(svc).max === null
+                                      ? "No limit"
+                                      : formatNumberSpaced(quantityBounds(svc).max)}
                                   </span>
                                   <span className="no-service-option-badges">
                                     {svc.refill ? (
@@ -1636,7 +1644,7 @@ export default function NewOrderPage() {
               <div className="no-qty-meta" id="order-quantity-meta">
                 <span>
                   {selected
-                    ? `Min: ${formatNumberSpaced(selected.min)} - Max: ${formatNumberSpaced(selected.max)}`
+                    ? `Min: ${formatNumberSpaced(minQty)} - Max: ${maxQty === null ? "No limit" : formatNumberSpaced(maxQty)}`
                     : "Min: — - Max: —"}
                 </span>
                 {selected && !isCustomComments ? (
@@ -1644,25 +1652,26 @@ export default function NewOrderPage() {
                     <button
                       type="button"
                       className="no-qty-quick-btn"
-                      onClick={() => setQuantity(String(selected.min))}
+                      onClick={() => setQuantity(String(minQty))}
                     >
                       Min
                     </button>
-                    <button
-                      type="button"
-                      className="no-qty-quick-btn"
-                      onClick={() => setQuantity(String(selected.max))}
-                    >
-                      Max
-                    </button>
+                    {maxQty !== null ? (
+                      <button
+                        type="button"
+                        className="no-qty-quick-btn"
+                        onClick={() => setQuantity(String(maxQty))}
+                      >
+                        Max
+                      </button>
+                    ) : null}
                   </span>
                 ) : null}
               </div>
               {formErrors.quantity ||
               (effectiveQuantityStr !== "" && selected && !withinRange) ? (
                 <p className="pg-help pg-help-error" role="alert">
-                  {formErrors.quantity ||
-                    `Allowed: ${formatNumberSpaced(selected.min)} – ${formatNumberSpaced(selected.max)}.`}
+                  {formErrors.quantity || quantityRangeMessage(selected)}
                 </p>
               ) : null}
             </div>
@@ -1862,11 +1871,11 @@ export default function NewOrderPage() {
                   </div>
                   <div>
                     <span>Minimum</span>
-                    <strong>{formatNumberSpaced(selected.min)}</strong>
+                    <strong>{formatNumberSpaced(quantityBounds(selected).min)}</strong>
                   </div>
                   <div>
                     <span>Maximum</span>
-                    <strong>{formatNumberSpaced(selected.max)}</strong>
+                    <strong>{quantityBounds(selected).max === null ? "No limit" : formatNumberSpaced(quantityBounds(selected).max)}</strong>
                   </div>
                 </div>
               </div>
@@ -1983,7 +1992,7 @@ export default function NewOrderPage() {
           <div className="dash-review-row">
             <dt>Charge</dt>
             <dd className="dash-review-charge">
-              {result ? formatMoney(result.charge, result.currency || currency) : "—"}
+              {result ? formatCharge(result.charge, result.currency || currency) : "—"}
             </dd>
           </div>
         </dl>

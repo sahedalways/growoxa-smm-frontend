@@ -354,6 +354,122 @@ test("server 422 field errors are shown and form values are kept", async ({ page
   expect(state.orderPosts).toHaveLength(1);
 });
 
+/* ── ADDENDUM v4: charge table, quantity limits, balance ───────────────
+ * rate is per 1,000 units: charge = rate × quantity ÷ 1000 for every type.
+ * One service per rate (min 1 so qty 100 is in range; max huge). */
+const CHARGE_SERVICES = [
+  { id: 4101, name: "Followers Rate 1.50", category: "Instagram Followers | Refill", category_slug: "instagram-followers-refill", type: "Default", rate: "1.50", min: 1, max: 1000000 },
+  { id: 4102, name: "Likes Rate 0.15", category: "Instagram Likes", category_slug: "instagram-likes", type: "Default", rate: "0.15", min: 1, max: 1000000 },
+  { id: 4103, name: "Views Rate 0.90", category: "Instagram Views", category_slug: "instagram-views", type: "Default", rate: "0.90", min: 1, max: 1000000 },
+  { id: 4104, name: "Followers Rate 0.0035", category: "Instagram Followers | No Refill", category_slug: "instagram-followers-no-refill", type: "Default", rate: "0.0035", min: 1, max: 1000000 },
+];
+const CHARGE_CASES = [
+  { serviceId: 4101, quantity: 100, expected: "$0.15" },
+  { serviceId: 4101, quantity: 1000, expected: "$1.50" },
+  { serviceId: 4101, quantity: 2000, expected: "$3.00" },
+  { serviceId: 4101, quantity: 2500, expected: "$3.75" },
+  { serviceId: 4102, quantity: 100, expected: "$0.015" },
+  { serviceId: 4102, quantity: 1000, expected: "$0.15" },
+  { serviceId: 4102, quantity: 2000, expected: "$0.30" },
+  { serviceId: 4102, quantity: 10000, expected: "$1.50" },
+  { serviceId: 4103, quantity: 2000, expected: "$1.80" },
+  { serviceId: 4104, quantity: 1000, expected: "$0.0035" },
+];
+
+const rateOf = (id) => CHARGE_SERVICES.find((s) => s.id === id).rate;
+
+for (const c of CHARGE_CASES) {
+  test(`charge table (server quote): rate ${rateOf(c.serviceId)} qty ${c.quantity} shows ${c.expected} and posts same quantity`, async ({ page }) => {
+    const state = await setupDashboardMocks(page, { services: CHARGE_SERVICES, balance: "100.00" });
+    await page.goto("/dashboard/new-order/");
+    await pickServiceBySearch(page, c.serviceId);
+    await page.locator("#order-link").fill("https://www.instagram.com/p/ABC123/");
+    await page.locator("#order-quantity").fill(String(c.quantity));
+    await expect(page.locator("#order-charge")).toHaveValue(c.expected);
+    await page.locator(".no-submit-btn").click();
+    await expect(page.getByRole("dialog")).toContainText("#88412");
+    expect(state.orderPosts).toHaveLength(1);
+    expect(state.orderPosts[0]).toMatchObject({ service_id: c.serviceId, quantity: c.quantity });
+  });
+}
+
+for (const c of CHARGE_CASES) {
+  test(`charge table (quote 500 fallback): rate ${rateOf(c.serviceId)} qty ${c.quantity} estimates ${c.expected} and order is still placeable`, async ({ page }) => {
+    const state = await setupDashboardMocks(page, { services: CHARGE_SERVICES, balance: "100.00", quoteStatus: 500 });
+    await page.goto("/dashboard/new-order/");
+    await pickServiceBySearch(page, c.serviceId);
+    await page.locator("#order-link").fill("https://www.instagram.com/p/ABC123/");
+    await page.locator("#order-quantity").fill(String(c.quantity));
+    await expect(page.locator("#order-charge")).toHaveValue(c.expected);
+    await expect(page.locator(".no-submit-btn")).toBeEnabled();
+    await page.locator(".no-submit-btn").click();
+    await expect(page.getByRole("dialog")).toContainText("#88412");
+    expect(state.orderPosts).toHaveLength(1);
+    expect(state.orderPosts[0]).toMatchObject({ service_id: c.serviceId, quantity: c.quantity });
+  });
+}
+
+test("quantity limits: 99 below min 100 and above max blocked with message, no POST; Min/Max buttons fill bounds", async ({ page }) => {
+  const services = [
+    { id: 4201, name: "Followers Bounded", category: "Instagram Followers | Refill", category_slug: "instagram-followers-refill", type: "Default", rate: "0.90", min: 100, max: 5000 },
+  ];
+  const state = await setupDashboardMocks(page, { services, balance: "100.00" });
+  await page.goto("/dashboard/new-order/");
+  await pickServiceBySearch(page, 4201);
+  await expect(page.locator("#order-quantity-meta")).toContainText("Min: 100 - Max: 5,000");
+  await page.locator("#order-link").fill("https://www.instagram.com/p/ABC123/");
+
+  await page.locator("#order-quantity").fill("99");
+  await expect(page.getByRole("alert").filter({ hasText: "Quantity must be between 100 and 5,000." })).toBeVisible();
+  await page.locator(".no-submit-btn").click();
+  await expect(page.getByRole("alert").filter({ hasText: "Quantity must be between 100 and 5,000." })).toBeVisible();
+  expect(state.orderPosts).toHaveLength(0);
+
+  await page.locator("#order-quantity").fill("5001");
+  await page.locator(".no-submit-btn").click();
+  await expect(page.getByRole("alert").filter({ hasText: "Quantity must be between 100 and 5,000." })).toBeVisible();
+  expect(state.orderPosts).toHaveLength(0);
+
+  await page.locator(".no-qty-quick-btn").first().click();
+  await expect(page.locator("#order-quantity")).toHaveValue("100");
+  await page.locator(".no-qty-quick-btn").last().click();
+  await expect(page.locator("#order-quantity")).toHaveValue("5000");
+});
+
+test("switching service re-validates quantity and Min/Max text against the new service", async ({ page }) => {
+  const services = [
+    { id: 4301, name: "Followers A", category: "Instagram Followers | Refill", category_slug: "instagram-followers-refill", type: "Default", rate: "0.90", min: 100, max: 5000 },
+    { id: 4302, name: "Followers B", category: "Instagram Followers | No Refill", category_slug: "instagram-followers-no-refill", type: "Default", rate: "0.90", min: 500, max: 20000 },
+  ];
+  const state = await setupDashboardMocks(page, { services, balance: "100.00" });
+  await page.goto("/dashboard/new-order/");
+  await pickServiceBySearch(page, 4301);
+  await expect(page.locator("#order-quantity-meta")).toContainText("Min: 100 - Max: 5,000");
+  await page.locator("#order-link").fill("https://www.instagram.com/p/ABC123/");
+  await page.locator("#order-quantity").fill("200");
+
+  await pickServiceBySearch(page, 4302);
+  await expect(page.locator("#order-quantity-meta")).toContainText("Min: 500 - Max: 20,000");
+  await expect(page.getByRole("alert").filter({ hasText: "Quantity must be between 500 and 20,000." })).toBeVisible();
+  await page.locator(".no-submit-btn").click();
+  expect(state.orderPosts).toHaveLength(0);
+});
+
+test("insufficient balance: wallet 1.00 and charge 3.00 blocks submit, no POST", async ({ page }) => {
+  const services = [
+    { id: 4401, name: "Followers Pricey", category: "Instagram Followers | Refill", category_slug: "instagram-followers-refill", type: "Default", rate: "1.50", min: 100, max: 100000 },
+  ];
+  const state = await setupDashboardMocks(page, { services, balance: "1.00" });
+  await page.goto("/dashboard/new-order/");
+  await pickServiceBySearch(page, 4401);
+  await page.locator("#order-link").fill("https://www.instagram.com/p/ABC123/");
+  await page.locator("#order-quantity").fill("2000");
+  await expect(page.locator("#order-charge")).toHaveValue("$3.00");
+  await expect(page.getByText("Not enough balance for this order.")).toBeVisible();
+  await expect(page.locator(".no-submit-btn")).toBeDisabled();
+  expect(state.orderPosts).toHaveLength(0);
+});
+
 test("server 500 error keeps values and can be retried successfully", async ({ page }) => {
   const state = await setupDashboardMocks(page, {
     orderStatus: 500,
