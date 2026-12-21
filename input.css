@@ -5408,3 +5408,25 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
     display: block;
   }
 }
+
+/* Public services page: platform box picker (compact explorer) */
+.catalog-platform-boxes { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .65rem; padding: 1rem; border-bottom: 1px solid rgba(255,255,255,.07); }
+.catalog-platform-box { display: flex; min-width: 0; min-height: 108px; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; border: 1px solid rgba(255,255,255,.09); border-radius: 14px; background: rgba(255,255,255,.025); padding: .8rem .55rem; color: #dce8df; text-align: center; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease; }
+.catalog-platform-box:hover { transform: translateY(-2px); border-color: rgba(71,223,160,.28); background: rgba(71,223,160,.05); }
+.catalog-platform-box.is-active { border-color: rgba(189,255,74,.4); background: linear-gradient(145deg, rgba(189,255,74,.1), rgba(71,223,160,.05)); box-shadow: 0 10px 24px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.05); }
+.catalog-platform-box:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.catalog-platform-box-mark { display: inline-flex; width: 40px; height: 40px; align-items: center; justify-content: center; }
+.catalog-platform-box-mark img { display: block; width: 36px; height: 36px; object-fit: contain; }
+.catalog-platform-box-all, .catalog-platform-box-fallback { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 10px; background: rgba(71,223,160,.1); color: #a8edc7; font-size: 11px; font-weight: 800; }
+.catalog-platform-box-name { max-width: 100%; overflow: hidden; color: #f1f6f3; font-size: 12px; font-weight: 700; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.catalog-platform-box-count { color: #8ea096; font-size: 10px; font-weight: 700; }
+.catalog-platform-box.is-active .catalog-platform-box-count { color: #cbe7b0; }
+.catalog-explorer-compact .catalog-controls { grid-template-columns: minmax(0,1fr) 220px; }
+@media (max-width: 760px) {
+  .catalog-platform-boxes { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .55rem; padding: .85rem; }
+  .catalog-platform-box { min-height: 96px; padding: .7rem .35rem; }
+  .catalog-explorer-compact .catalog-controls { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .catalog-platform-boxes { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

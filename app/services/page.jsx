@@ -1,7 +1,6 @@
 import PageScripts from "../../components/PageScripts";
 import Link from "next/link";
 import ServiceCatalogExplorer from "../../components/ServiceCatalogExplorer";
-import ServicesCatalog from "../../components/services/ServicesCatalog";
 
 import { BrandLogoLink } from "../../components/site/BrandLogo";
 import { SiteFooter } from "../../components/site/SiteFooter";
@@ -208,8 +207,8 @@ export default function Page() {
                   Search by service name or ID and compare rates and order limits.
                 </p>
               </div>
-              <a href="#catalog" className="btn-secondary min-h-10 px-4 text-sm">
-                Browse platforms <span aria-hidden="true">↓</span>
+              <a href="#service-catalog" className="btn-secondary min-h-10 px-4 text-sm">
+                Browse services <span aria-hidden="true">↓</span>
               </a>
             </div>
           </section>
@@ -222,16 +221,6 @@ export default function Page() {
               Advanced filters and sorting <span className="ml-1" aria-hidden="true">↗</span>
             </Link>
           </div>
-          <section
-            id="catalog"
-            className="section-divider site-container scroll-mt-24 py-10 sm:py-14"
-            aria-labelledby="catalog-title"
-          >
-            <h2 id="catalog-title" className="section-title">
-              Browse by <span className="text-lime">platform</span>
-            </h2>
-            <ServicesCatalog />
-          </section>
           <section
             id="service-signup"
             className="site-container pb-12 sm:pb-16"

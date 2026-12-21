@@ -4,9 +4,23 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { findPlatform, serviceBadge, serviceCategoryTitle, serviceDisplayName, servicePlatformMismatch } from "../lib/platforms";
+import { detectServiceType } from "./dashboard/NewOrderPlatforms";
 
 const PAGE_SIZE = 100;
 const ALL = "all";
+const TYPE_OPTIONS = [
+  "Followers",
+  "Likes",
+  "Views",
+  "Comments",
+  "Shares",
+  "Saves",
+  "Subscribers",
+  "Watch Time",
+  "Members",
+  "Reactions",
+  "Other",
+];
 
 function formatRate(rate) {
   return new Intl.NumberFormat("en-US", {
@@ -87,6 +101,7 @@ export default function ServiceCatalogExplorer({
   const [search, setSearch] = useState("");
   const [activePlatform, setActivePlatform] = useState(initialPlatform);
   const [activeCategory, setActiveCategory] = useState(ALL);
+  const [activeType, setActiveType] = useState(ALL);
   const [sortOrder, setSortOrder] = useState("featured");
   const [expandedId, setExpandedId] = useState(null);
   const [reloadToken, setReloadToken] = useState(0);
@@ -158,6 +173,7 @@ export default function ServiceCatalogExplorer({
             categorySlug: row.category_slug,
             categoryTitle: serviceCategoryTitle(row.category),
             category: serviceBadge({ name, category: row.category }),
+            type: detectServiceType(`${row.category || ""} ${name}`),
             rate: Number(row.rate) || 0,
             min: Number(row.min) || 0,
             max: Number(row.max) || 0,
@@ -181,9 +197,16 @@ export default function ServiceCatalogExplorer({
   }, [services]);
 
   const filteredServices = useMemo(() => {
-    const results = services.filter((service) =>
-      compact || activeCategory === ALL || service.category === activeCategory,
-    );
+    const results = services.filter((service) => {
+      if (!compact && activeCategory !== ALL && service.category !== activeCategory) {
+        return false;
+      }
+      if (compact && activeCategory !== ALL && service.categorySlug !== activeCategory) {
+        return false;
+      }
+      if (activeType !== ALL && service.type !== activeType) return false;
+      return true;
+    });
 
     if (sortOrder === "rate-asc") {
       results.sort((a, b) => a.rate - b.rate);
@@ -194,7 +217,7 @@ export default function ServiceCatalogExplorer({
     }
 
     return results;
-  }, [services, activeCategory, sortOrder, compact]);
+  }, [services, activeCategory, activeType, sortOrder, compact]);
 
   const groups = useMemo(() => {
     if (!compact) return [{ services: filteredServices }];
@@ -220,11 +243,15 @@ export default function ServiceCatalogExplorer({
   const activePlatformName =
     platformOptions.find((platform) => platform.key === activePlatform)?.name ??
     "All platforms";
+  const activeTypeName = activeType === ALL ? "" : activeType;
 
   function updatePlatform(value) {
     if (value === activePlatform) return;
     setActivePlatform(value);
-    if (compact) setActiveCategory(ALL);
+    if (compact) {
+      setActiveCategory(ALL);
+      setActiveType(ALL);
+    }
     setPage(1);
     setServices([]);
     setExpandedId(null);
@@ -234,6 +261,11 @@ export default function ServiceCatalogExplorer({
     setActiveCategory(value);
     if (compact) setServices([]);
     setPage(1);
+    setExpandedId(null);
+  }
+
+  function updateType(value) {
+    setActiveType(value);
     setExpandedId(null);
   }
 
@@ -249,6 +281,7 @@ export default function ServiceCatalogExplorer({
     setSearch("");
     setActivePlatform(ALL);
     setActiveCategory(ALL);
+    setActiveType(ALL);
     setSortOrder("featured");
     setPage(1);
     setServices([]);
@@ -256,30 +289,16 @@ export default function ServiceCatalogExplorer({
   }
 
   const hasActiveFilters =
-    Boolean(search) || activePlatform !== ALL || activeCategory !== ALL;
+    Boolean(search) ||
+    activePlatform !== ALL ||
+    activeCategory !== ALL ||
+    activeType !== ALL;
 
-  const platformFilter = (
-    <label className="catalog-select-label" htmlFor="catalog-platform-filter">
-      Platform
-      <select
-        id="catalog-platform-filter"
-        value={activePlatform}
-        onChange={(event) => updatePlatform(event.target.value)}
-      >
-        <option value={ALL}>All platforms</option>
-        {platformOptions.map((platform) => (
-          <option key={platform.key} value={platform.key}>
-            {platform.name}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
+  const platformFilter = null;
 
   return (
     <div className={compact ? "catalog-explorer catalog-explorer-compact" : "catalog-explorer"}>
       {!compact && <div className="catalog-mobile-filters" aria-label="Service filters">
-        {platformFilter}
         <label className="catalog-select-label" htmlFor="catalog-category-filter">
           Service type
           <select
@@ -361,6 +380,53 @@ export default function ServiceCatalogExplorer({
         </aside>}
 
         <section className="catalog-results" aria-label="Service results">
+          {compact ? (
+            <div className="catalog-platform-boxes" aria-label="Browse by platform">
+              <button
+                type="button"
+                className={`catalog-platform-box${activePlatform === ALL ? " is-active" : ""}`}
+                aria-pressed={activePlatform === ALL}
+                onClick={() => updatePlatform(ALL)}
+              >
+                <span className="catalog-platform-box-mark" aria-hidden="true">
+                  <span className="catalog-platform-box-all">All</span>
+                </span>
+                <span className="catalog-platform-box-name">All platforms</span>
+                <span className="catalog-platform-box-count">
+                  {totalServices.toLocaleString("en-US")}
+                </span>
+              </button>
+              {platformOptions.map((platform) => (
+                <button
+                  type="button"
+                  key={platform.key}
+                  className={`catalog-platform-box${activePlatform === platform.key ? " is-active" : ""}`}
+                  aria-pressed={activePlatform === platform.key}
+                  onClick={() => updatePlatform(platform.key)}
+                >
+                  <span className="catalog-platform-box-mark" aria-hidden="true">
+                    {platform.icon ? (
+                      <Image
+                        src={`/assets/platform-icons/${platform.icon}`}
+                        width={36}
+                        height={36}
+                        alt=""
+                        loading="lazy"
+                      />
+                    ) : (
+                      <span className="catalog-platform-box-fallback">
+                        {platform.name.charAt(0)}
+                      </span>
+                    )}
+                  </span>
+                  <span className="catalog-platform-box-name">{platform.name}</span>
+                  <span className="catalog-platform-box-count">
+                    {platform.count.toLocaleString("en-US")}
+                  </span>
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div className="catalog-controls">
             <label className="catalog-search-label" htmlFor="catalog-search">
               Search services
@@ -397,28 +463,21 @@ export default function ServiceCatalogExplorer({
               </span>
             </label>
             {compact && (
-              <>
-                {platformFilter}
-                <label className="catalog-select-label" htmlFor="catalog-category">
-                  Category
-                  <select
-                    id="catalog-category"
-                    value={activeCategory}
-                    onChange={(event) => updateCategory(event.target.value)}
-                  >
-                    <option value={ALL}>All categories</option>
-                    {categoryPlatforms.map((platform) => (
-                      <optgroup key={platform.key} label={platform.name}>
-                        {platform.categories.map((category) => (
-                          <option key={category.slug} value={category.slug}>
-                            {serviceCategoryTitle(category.name)}
-                          </option>
-                        ))}
-                      </optgroup>
-                    ))}
-                  </select>
-                </label>
-              </>
+              <label className="catalog-select-label" htmlFor="catalog-category">
+                Category
+                <select
+                  id="catalog-category"
+                  value={activeType}
+                  onChange={(event) => updateType(event.target.value)}
+                >
+                  <option value={ALL}>All categories</option>
+                  {TYPE_OPTIONS.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </label>
             )}
             {!compact && <label className="catalog-sort-label" htmlFor="catalog-sort">
               Sort by
@@ -445,6 +504,7 @@ export default function ServiceCatalogExplorer({
               </p>
               <span>
                 {activePlatformName}
+                {activeTypeName ? ` · ${activeTypeName}` : ""}
                 {selectedCategory ? ` · ${serviceCategoryTitle(selectedCategory.name)}` : ""}
                 {!compact && activeCategory !== ALL ? ` · ${activeCategory}` : ""}
               </span>
