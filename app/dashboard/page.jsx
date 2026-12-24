@@ -176,7 +176,7 @@ export default function DashboardOverviewPage() {
   const totalOrders = orders?.meta?.total ?? null;
   const balance = wallet?.balance ?? me?.balance ?? 0;
   const currency = me?.currency ?? "USD";
-  const username = me?.username || "shawon_mahmud";
+  const username = me?.username?.trim() || "unknown";
 
   return (
     <div className="dash-page">

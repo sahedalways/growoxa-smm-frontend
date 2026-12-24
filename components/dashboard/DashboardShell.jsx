@@ -38,6 +38,8 @@ const NAV_ITEMS = [
   { href: "/dashboard/account/", label: "Account", icon: SettingsIcon },
 ];
 
+const FALLBACK_USERNAME = "unknown";
+
 export default function DashboardShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -152,10 +154,10 @@ export default function DashboardShell({ children }) {
         {user ? (
           <div className="dash-user">
             <span className="dash-user-avatar" aria-hidden="true">
-              {(user.username || "?").charAt(0).toUpperCase()}
+              {(user.username?.trim() || FALLBACK_USERNAME).charAt(0).toUpperCase()}
             </span>
             <div className="dash-user-meta">
-              <span className="dash-user-name">{user.username}</span>
+              <span className="dash-user-name">{user.username?.trim() || FALLBACK_USERNAME}</span>
               <span className="dash-user-balance">
                 {user.tier ? <span className="dash-user-tier">{user.tier}</span> : null}
               </span>
