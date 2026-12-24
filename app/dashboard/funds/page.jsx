@@ -12,6 +12,7 @@ import {
 import StatusBadge from "../../../components/dashboard/StatusBadge";
 import PaymentInstructions from "../../../components/dashboard/PaymentInstructions";
 import { ArrowIcon, DepositIcon } from "../../../components/dashboard/icons";
+import { amountChips, depositMinimums, MIN_DEPOSIT_TAKA } from "../../../lib/deposit";
 
 /* Shown only while the method APIs are unreachable. These entries carry no
  * id, so the wizard stops before the form — filing needs a real method. */
@@ -21,12 +22,6 @@ const STEPS = [
   { label: "Method", hint: "How you'll pay" },
   { label: "Details", hint: "Amount & proof" },
 ];
-
-/* Quick amounts, per currency the customer can type in. */
-const AMOUNT_CHIPS = {
-  BDT: [500, 1000, 2500, 5000],
-  USD: [5, 10, 25, 50],
-};
 
 /* Fallback only: the live rate is managed in the admin panel (Exchange Rates)
  * and read from /api/exchange-rates. This keeps the form usable — in Taka —
@@ -285,9 +280,26 @@ export default function FundsPage() {
     fieldHints.transaction_id === true || ["bkash", "nagad", "bank"].includes(methodType);
   const wantsSenderAccount = fieldHints.sender_account === true;
 
-  const chips = AMOUNT_CHIPS[amountCurrency] || AMOUNT_CHIPS.BDT;
+  /* Minimum deposit: 1,000 Taka, or the dollar value of 1,000 Taka for a USD
+   * method (rounded up to the cent). A method's own minimum can be higher. */
+  const minimum = depositMinimums({
+    methodCurrency,
+    methodMin: minLimit,
+    takaPerUsd: bdtRate,
+  });
+  const minimumMethod = minimum.method ?? (methodCurrency === "BDT" ? MIN_DEPOSIT_TAKA : 0);
+  /* The minimum written in the currency the customer is typing in, with the
+   * other currency alongside so "1,000 Taka" and "$8.34" always make sense. */
+  const minimumHelp =
+    minimum.taka !== null && minimum.usd !== null
+      ? amountCurrency === "BDT"
+        ? `${formatMoney(minimum.taka, "BDT")} (about ${formatMoney(minimum.usd, "USD")})`
+        : `${formatMoney(minimum.usd, "USD")} (about ${formatMoney(minimum.taka, "BDT")})`
+      : null;
+
+  const chips = amountChips(amountCurrency, minimum);
   const limitText = [
-    minLimit !== null ? `Min ${formatMoney(minLimit, methodCurrency)}` : null,
+    minimum.method !== null ? `Min ${formatMoney(minimum.method, methodCurrency)}` : null,
     maxLimit !== null ? `Max ${formatMoney(maxLimit, methodCurrency)}` : null,
   ]
     .filter(Boolean)
@@ -313,14 +325,18 @@ export default function FundsPage() {
   };
 
   /* Switching currency keeps the MONEY the same, not the digits: 1,000 Taka
-   * becomes 8.33 dollars, because it is the same amount being paid. */
+   * becomes $8.34. Dollars are rounded UP to the cent so exactly 1,000 Taka
+   * does not become $8.33 and fall under the dollar minimum. */
   const switchCurrency = (next) => {
     if (next === amountCurrency) return;
 
     const current = form.amount === "" ? null : Number(form.amount);
 
     if (current !== null && Number.isFinite(current) && current > 0) {
-      const converted = next === "BDT" ? current * bdtRate : current / bdtRate;
+      const converted =
+        next === "BDT"
+          ? current * bdtRate
+          : Math.ceil((current / bdtRate) * 100 - 1e-9) / 100;
 
       setForm((prev) => ({ ...prev, amount: String(Number(converted.toFixed(2))) }));
     }
@@ -390,8 +406,9 @@ export default function FundsPage() {
     if (!creditReady) {
       next.amount = `Enter the amount you're sending in ${amountCurrency === "BDT" ? "Taka" : "dollars"}.`;
     } else if (checkLimits) {
-      if (minLimit !== null && paidAmount < minLimit) {
-        next.amount = `The minimum deposit for ${selectedMethod?.name} is ${formatMoney(minLimit, methodCurrency)}.`;
+      if (minimumMethod > 0 && paidAmount + 1e-9 < minimumMethod) {
+        const shown = minimumHelp || formatMoney(minimumMethod, methodCurrency);
+        next.amount = `The minimum deposit for ${selectedMethod?.name} is ${shown}.`;
       } else if (maxLimit !== null && paidAmount > maxLimit) {
         next.amount = `The maximum deposit for ${selectedMethod?.name} is ${formatMoney(maxLimit, methodCurrency)}.`;
       }
@@ -622,15 +639,26 @@ export default function FundsPage() {
                     {methodOptions.map((method) => {
                       const active =
                         form.method === method.name || form.payment_method_id === method.id;
-                      const min = Number.isFinite(Number(method.min)) && method.min != null ? Number(method.min) : null;
+                      const min = method.min != null && method.min !== "" && Number.isFinite(Number(method.min))
+                        ? Number(method.min)
+                        : null;
                       const max = method.max != null && method.max !== "" && Number.isFinite(Number(method.max))
                         ? Number(method.max)
                         : null;
+                      /* The card advertises the same floor the form enforces:
+                       * 1,000 Taka, or its dollar value for a USD method. */
+                      const cardCurrency = method.currency || "USD";
+                      const methodMinimum = depositMinimums({
+                        methodCurrency: cardCurrency,
+                        methodMin: min,
+                        takaPerUsd: bdtRate,
+                      });
+                      const cardMin = methodMinimum.method ?? min;
                       const meta = [
-                        min !== null || max !== null
+                        cardMin !== null || max !== null
                           ? [
-                              min !== null ? `Min ${formatMoney(min, method.currency || "USD")}` : null,
-                              max !== null ? `Max ${formatMoney(max, method.currency || "USD")}` : null,
+                              cardMin !== null ? `Min ${formatMoney(cardMin, cardCurrency)}` : null,
+                              max !== null ? `Max ${formatMoney(max, cardCurrency)}` : null,
                             ]
                               .filter(Boolean)
                               .join(" · ")
@@ -764,7 +792,13 @@ export default function FundsPage() {
                     value={amountValue}
                     onChange={(event) => onAmountChange(event.target.value)}
                     aria-invalid={errors.amount ? true : undefined}
-                    aria-describedby={errors.amount ? "deposit-amount-error" : "deposit-amount-help"}
+                    aria-describedby={
+                      errors.amount
+                        ? "deposit-amount-error"
+                        : minimumHelp
+                          ? "deposit-min-help deposit-amount-help"
+                          : "deposit-amount-help"
+                    }
                   />
                   <div className="dash-qty-chips">
                     {chips.map((value) => (
@@ -775,11 +809,16 @@ export default function FundsPage() {
                         onClick={() => onAmountChange(String(value))}
                       >
                         {amountCurrency === "BDT"
-                          ? `৳ ${value.toLocaleString("en-US")}`
-                          : `$ ${value.toLocaleString("en-US")}`}
+                          ? `৳ ${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}`
+                          : `$ ${value.toLocaleString("en-US", { maximumFractionDigits: 2 })}`}
                       </button>
                     ))}
                   </div>
+                  {minimumHelp ? (
+                    <p className="pg-help" id="deposit-min-help">
+                      <strong>Minimum deposit:</strong> {minimumHelp}
+                    </p>
+                  ) : null}
                   <p className="pg-help" id="deposit-amount-help">
                     {otherAmount !== null ? (
                       <>
