@@ -47,20 +47,27 @@ test("funds: method cards show 1,000 Taka and its $8.34 dollar equivalent", asyn
   await expect(crypto).toContainText("Min $8.34");
 });
 
-test("funds: bKash with USD selected shows $8.34 minimum and rejects $8.33", async ({ page }) => {
+test("funds: bKash with USD selected shows only the $8.34 minimum and rejects $8.33", async ({ page }) => {
   await mockFunds(page);
   await page.goto("/dashboard/funds/");
 
   await page.locator(".dash-service", { hasText: "bKash" }).click();
   await page.getByRole("button", { name: /Continue/ }).click();
 
-  await expect(page.locator("#deposit-min-help")).toContainText("৳1000.00");
-  await expect(page.locator("#deposit-min-help")).toContainText("$8.34");
+  // Taka selected: the minimum is written in Taka only.
+  await expect(page.locator("#deposit-min-help")).toHaveText("Minimum deposit: ৳1000.00");
 
   await page.getByRole("button", { name: "$ USD", exact: true }).click();
-  await expect(page.locator("#deposit-min-help")).toContainText("Minimum deposit:");
-  await expect(page.locator("#deposit-min-help")).toContainText("$8.34");
-  await expect(page.locator("#deposit-min-help")).toContainText("৳1000.00");
+
+  // Dollar selected: the minimum is written in dollars only — no Taka beside it.
+  await expect(page.locator("#deposit-min-help")).toHaveText("Minimum deposit: $8.34");
+  await expect(page.locator("#deposit-min-help")).not.toContainText("৳");
+  await expect(page.locator(".dash-qty-chips")).not.toContainText("৳");
+  await expect(page.locator("#deposit-amount-help")).toHaveCount(0);
+
+  // The limit line above the field follows the selected currency too.
+  await expect(page.locator(".dash-selected-service")).toContainText("Min $8.34");
+  await expect(page.locator(".dash-selected-service")).not.toContainText("৳");
 
   // Quick chips must not offer amounts below the floor.
   const chips = (await page.locator(".dash-qty-chip").allInnerTexts()).map((text) => text.trim());
@@ -68,8 +75,7 @@ test("funds: bKash with USD selected shows $8.34 minimum and rejects $8.33", asy
 
   await page.locator("#deposit-amount").fill("8.33");
   await page.locator('button[type="submit"]').click();
-  await expect(page.locator("#deposit-amount-error")).toContainText("The minimum deposit for bKash is $8.34");
-  await expect(page.locator("#deposit-amount-error")).toContainText("৳1000.00");
+  await expect(page.locator("#deposit-amount-error")).toHaveText("The minimum deposit for bKash is $8.34.");
 
   // $8.34 × 120 = 1,000.80 Taka — clears the 1,000 Taka floor.
   await page.locator("#deposit-amount").fill("8.34");
@@ -79,34 +85,40 @@ test("funds: bKash with USD selected shows $8.34 minimum and rejects $8.33", asy
   await expect(page.locator("#deposit-transaction-error")).toBeVisible();
 });
 
-test("funds: crypto (USD method) floors at $8.34 / ৳1,001 and rejects 8.33", async ({ page }) => {
+test("funds: crypto (USD method) shows $8.34 and rejects 8.33; in Taka the floor is ৳1,001", async ({ page }) => {
   await mockFunds(page);
   await page.goto("/dashboard/funds/");
 
   await page.locator(".dash-service", { hasText: "Crypto" }).click();
   await page.getByRole("button", { name: /Continue/ }).click();
 
-  // Picking the USD gateway switches the amount field to dollars.
-  await expect(page.locator("#deposit-min-help")).toContainText("$8.34");
-  await expect(page.locator("#deposit-min-help")).toContainText("৳1001.00");
+  // Picking the USD gateway switches the amount field to dollars; no Taka shown.
+  await expect(page.locator("#deposit-min-help")).toHaveText("Minimum deposit: $8.34");
+  await expect(page.locator("#deposit-min-help")).not.toContainText("৳");
+  await expect(page.locator(".dash-qty-chips")).not.toContainText("৳");
+  await expect(page.locator(".dash-selected-service")).not.toContainText("৳");
+  await expect(page.locator("#deposit-amount-help")).toHaveCount(0);
   const chips = (await page.locator(".dash-qty-chip").allInnerTexts()).map((text) => text.trim());
   expect(chips).toEqual(["$ 8.34", "$ 10", "$ 25", "$ 50"]);
 
   await page.locator("#deposit-amount").fill("8.33");
   await page.locator('button[type="submit"]').click();
-  await expect(page.locator("#deposit-amount-error")).toContainText("The minimum deposit for Crypto is $8.34");
-  await expect(page.locator("#deposit-amount-error")).toContainText("৳1001.00");
+  await expect(page.locator("#deposit-amount-error")).toHaveText("The minimum deposit for Crypto is $8.34.");
 
   // $8.34 clears the floor; the crypto fields are what is missing next.
   await page.locator("#deposit-amount").fill("8.34");
   await page.locator('button[type="submit"]').click();
   await expect(page.locator("#deposit-amount-error")).toHaveCount(0);
+  // USD gateway into a USD wallet: no exchange-rate note about Taka.
+  await expect(page.locator(".dash-quote")).toContainText("$8.34");
+  await expect(page.locator(".dash-quote")).not.toContainText("Taka");
 
-  // In Taka the smallest amount that still covers $8.34 is 1,001.
+  // Switch to Taka: the smallest amount that still covers $8.34 is 1,001.
   await page.getByRole("button", { name: "৳ Taka", exact: true }).click();
+  await expect(page.locator("#deposit-min-help")).toHaveText("Minimum deposit: ৳1001.00");
   await page.locator("#deposit-amount").fill("1000");
   await page.locator('button[type="submit"]').click();
-  await expect(page.locator("#deposit-amount-error")).toContainText("৳1001.00");
+  await expect(page.locator("#deposit-amount-error")).toHaveText("The minimum deposit for Crypto is ৳1001.00.");
 
   await page.locator("#deposit-amount").fill("1001");
   await page.locator('button[type="submit"]').click();

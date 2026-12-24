@@ -288,22 +288,42 @@ export default function FundsPage() {
     takaPerUsd: bdtRate,
   });
   const minimumMethod = minimum.method ?? (methodCurrency === "BDT" ? MIN_DEPOSIT_TAKA : 0);
-  /* The minimum written in the currency the customer is typing in, with the
-   * other currency alongside so "1,000 Taka" and "$8.34" always make sense. */
-  const minimumHelp =
-    minimum.taka !== null && minimum.usd !== null
-      ? amountCurrency === "BDT"
-        ? `${formatMoney(minimum.taka, "BDT")} (about ${formatMoney(minimum.usd, "USD")})`
-        : `${formatMoney(minimum.usd, "USD")} (about ${formatMoney(minimum.taka, "BDT")})`
-      : null;
+  /* The minimum written in the currency the customer chose — 1,000 Taka in
+   * Taka, or the dollar value of 1,000 Taka in dollars ($8.34 at 120). A
+   * customer paying in dollars never needs to see a Taka figure. */
+  const minimumInEntry = amountCurrency === "BDT" ? minimum.taka : minimum.usd;
+  const minimumHelp = minimumInEntry !== null ? formatMoney(minimumInEntry, amountCurrency) : null;
+
+  /* Limits in the currency the customer is typing in, for the same reason. */
+  const maxInEntry =
+    maxLimit === null
+      ? null
+      : methodCurrency === amountCurrency
+        ? maxLimit
+        : methodCurrency === "BDT"
+          ? maxLimit / bdtRate
+          : maxLimit * bdtRate;
 
   const chips = amountChips(amountCurrency, minimum);
   const limitText = [
-    minimum.method !== null ? `Min ${formatMoney(minimum.method, methodCurrency)}` : null,
-    maxLimit !== null ? `Max ${formatMoney(maxLimit, methodCurrency)}` : null,
+    minimumInEntry !== null
+      ? `Min ${formatMoney(minimumInEntry, amountCurrency)}`
+      : minimum.method !== null
+        ? `Min ${formatMoney(minimum.method, methodCurrency)}`
+        : null,
+    maxInEntry !== null ? `Max ${formatMoney(maxInEntry, amountCurrency)}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
+
+  /* The rate line under the amount field is for Taka payers only; someone
+   * typing dollars is not shown Taka at all. */
+  const showRateLine = amountCurrency === "BDT";
+  const amountDescribedBy = errors.amount
+    ? "deposit-amount-error"
+    : [minimumHelp ? "deposit-min-help" : null, showRateLine ? "deposit-amount-help" : null]
+        .filter(Boolean)
+        .join(" ") || undefined;
 
   /* First load hands the visitor a preselected method (the old default), but
    * never overrides a choice they already made. */
@@ -792,13 +812,7 @@ export default function FundsPage() {
                     value={amountValue}
                     onChange={(event) => onAmountChange(event.target.value)}
                     aria-invalid={errors.amount ? true : undefined}
-                    aria-describedby={
-                      errors.amount
-                        ? "deposit-amount-error"
-                        : minimumHelp
-                          ? "deposit-min-help deposit-amount-help"
-                          : "deposit-amount-help"
-                    }
+                    aria-describedby={amountDescribedBy}
                   />
                   <div className="dash-qty-chips">
                     {chips.map((value) => (
@@ -819,22 +833,24 @@ export default function FundsPage() {
                       <strong>Minimum deposit:</strong> {minimumHelp}
                     </p>
                   ) : null}
-                  <p className="pg-help" id="deposit-amount-help">
-                    {otherAmount !== null ? (
-                      <>
-                        {`1 USD = ${bdtRate.toFixed(2)} Taka · that is `}
-                        <strong>
-                          {otherCurrency === "BDT" ? "৳" : "$"}
-                          {otherAmount.toLocaleString("en-US", {
-                            minimumFractionDigits: 2,
-                            maximumFractionDigits: 2,
-                          })}
-                        </strong>
-                      </>
-                    ) : (
-                      `1 USD = ${bdtRate.toFixed(2)} Taka`
-                    )}
-                  </p>
+                  {showRateLine ? (
+                    <p className="pg-help" id="deposit-amount-help">
+                      {otherAmount !== null ? (
+                        <>
+                          {`1 USD = ${bdtRate.toFixed(2)} Taka · that is `}
+                          <strong>
+                            {otherCurrency === "BDT" ? "৳" : "$"}
+                            {otherAmount.toLocaleString("en-US", {
+                              minimumFractionDigits: 2,
+                              maximumFractionDigits: 2,
+                            })}
+                          </strong>
+                        </>
+                      ) : (
+                        `1 USD = ${bdtRate.toFixed(2)} Taka`
+                      )}
+                    </p>
+                  ) : null}
                   {errors.amount ? (
                     <p className="pg-help pg-help-error" id="deposit-amount-error" role="alert">
                       {errors.amount}
@@ -859,9 +875,11 @@ export default function FundsPage() {
                         <span>You receive</span>
                         <strong>{formatMoney(creditAmount, baseCurrency)}</strong>
                       </p>
-                      <p className="dash-quote-note">
-                        {`Credited at 1 USD = ${bdtRate.toFixed(2)} Taka`}
-                      </p>
+                      {methodCurrency !== baseCurrency ? (
+                        <p className="dash-quote-note">
+                          {`Credited at 1 USD = ${bdtRate.toFixed(2)} Taka`}
+                        </p>
+                      ) : null}
                     </>
                   ) : (
                     <p className="dash-quote-line dash-quote-idle">Enter an amount above.</p>
