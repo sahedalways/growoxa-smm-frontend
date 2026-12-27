@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import { dashboardFetch, formatMoney } from "../../lib/client-api";
 import { getSettingsSync, clearSettingsCache } from "../../lib/settings";
+import { NEW_ORDER_ENABLED } from "../../lib/new-order";
 import { useSite } from "../site/SiteContext";
 import {
   CartIcon,
@@ -129,6 +130,36 @@ export default function DashboardShell({ children }) {
             exact
               ? pathname === href
               : pathname === href || pathname.startsWith(href.replace(/\/$/, ""));
+          /* When ordering is paused (NEW_ORDER_ENABLED = false), the New order
+           * entry stays visible but disabled instead of navigating to the form. */
+          const disabled = href === "/dashboard/new-order/" && !NEW_ORDER_ENABLED;
+          const labelNode = (
+            <>
+              <ItemIcon className="h-[20px] w-[20px]" />
+              <span
+                className="dash-nav-link-label"
+                aria-hidden={sidebarCollapsed}
+              >
+                {label}
+              </span>
+            </>
+          );
+
+          if (disabled) {
+            return (
+              <button
+                key={href}
+                type="button"
+                disabled
+                className="dash-nav-link is-disabled"
+                aria-label={sidebarCollapsed ? label : undefined}
+                title={sidebarCollapsed ? `${label} (temporarily disabled)` : "New orders are temporarily disabled"}
+              >
+                {labelNode}
+              </button>
+            );
+          }
+
           return (
             <Link
               key={href}
@@ -138,13 +169,7 @@ export default function DashboardShell({ children }) {
               aria-label={sidebarCollapsed ? label : undefined}
               title={sidebarCollapsed ? label : undefined}
             >
-              <ItemIcon className="h-[20px] w-[20px]" />
-              <span
-                className="dash-nav-link-label"
-                aria-hidden={sidebarCollapsed}
-              >
-                {label}
-              </span>
+              {labelNode}
             </Link>
           );
         })}

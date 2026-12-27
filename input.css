@@ -1865,6 +1865,8 @@ a.blog-card:hover .blog-read-link svg, .blog-card-link:hover .blog-read-link svg
 .dash-nav-link { display: flex; align-items: center; gap: .7rem; border: 1px solid transparent; border-radius: .8rem; padding: .65rem .8rem; color: #9db1a5; font-size: 16px; font-weight: 600; transition: color .18s ease, background .18s ease, border-color .18s ease, padding .22s ease; }
 .dash-nav-link-label { max-width: 120px; overflow: hidden; white-space: nowrap; transition: max-width .3s ease, opacity .18s ease, transform .3s ease, visibility 0s linear 0s; }
 .dash-nav-link:hover { color: #eafff2; background: rgba(255,255,255,.035); }
+.dash-nav-link:disabled, .dash-nav-link.is-disabled { opacity: .45; cursor: not-allowed; }
+.dash-nav-link:disabled:hover, .dash-nav-link.is-disabled:hover { color: #9db1a5; background: transparent; }
 .dash-nav-link.is-active { position: relative; color: #fff; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 0 20px rgba(189,255,74,0.18), inset 0 1px 0 rgba(255,255,255,0.35); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 /* Collapsed sidebar: icon-only rail, labels hidden */
 .dash-sidebar.is-collapsed .dash-nav-link { gap: 0; padding: .65rem 0; justify-content: center; }

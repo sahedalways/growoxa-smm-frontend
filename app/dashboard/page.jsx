@@ -10,6 +10,7 @@ import {
 } from "../../lib/client-api";
 import StatusBadge from "../../components/dashboard/StatusBadge";
 import { ArrowIcon, RefreshIcon, WalletIcon } from "../../components/dashboard/icons";
+import { NEW_ORDER_ENABLED } from "../../lib/new-order";
 
 export function ChartSparkline({ color = "var(--lime)", className = "" }) {
   const gradientId = useId().replaceAll(":", "");
@@ -202,9 +203,20 @@ export default function DashboardOverviewPage() {
             <Link href="/dashboard/funds/" className="btn-secondary dash-hero-btn dash-hero-btn-dark">
               <WalletIcon className="h-4 w-4" /> Add funds
             </Link>
-            <Link href="/dashboard/new-order/" className="btn-primary dash-hero-btn">
-              New order <ArrowIcon className="inline h-4 w-4" />
-            </Link>
+            {NEW_ORDER_ENABLED ? (
+              <Link href="/dashboard/new-order/" className="btn-primary dash-hero-btn">
+                New order <ArrowIcon className="inline h-4 w-4" />
+              </Link>
+            ) : (
+              <button
+                type="button"
+                className="btn-primary dash-hero-btn"
+                disabled
+                title="New orders are temporarily disabled"
+              >
+                New order <ArrowIcon className="inline h-4 w-4" />
+              </button>
+            )}
           </div>
           <div className="dash-hero-chart" aria-hidden="true">
             <HeroCandlestickChart color="var(--lime)" className="dash-hero-chart-candle" />
@@ -350,9 +362,20 @@ export default function DashboardOverviewPage() {
                 <p className="dash-empty-copy">
                   Place your first order to get started.
                 </p>
-                <Link href="/dashboard/new-order/" className="btn-primary dash-empty-btn">
-                  Place your first order <ArrowIcon className="inline h-4 w-4" />
-                </Link>
+                {NEW_ORDER_ENABLED ? (
+                  <Link href="/dashboard/new-order/" className="btn-primary dash-empty-btn">
+                    Place your first order <ArrowIcon className="inline h-4 w-4" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn-primary dash-empty-btn"
+                    disabled
+                    title="New orders are temporarily disabled"
+                  >
+                    Place your first order <ArrowIcon className="inline h-4 w-4" />
+                  </button>
+                )}
               </div>
             ) : (
               <div className="pg-table-wrap">
